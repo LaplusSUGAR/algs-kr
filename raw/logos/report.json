@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-21T18:49:29.338Z",
+  "at": "2026-11-29T11:49:49.411Z",
   "teams": [
     {
       "key": "id:01KHPREWRGXCYNBGJVNSGD6ZBY",
@@ -1203,9 +1203,9 @@
       "region": "americas",
       "src": null,
       "lp": {
-        "why": "선수 3명이 겹치지만 이름이 다름 (팀 이름 변경 가능성)",
+        "why": "선수 2명이 겹치지만 이름이 다름 (팀 이름 변경 가능성)",
         "name": "Seventh Letter",
-        "overlap": 3
+        "overlap": 2
       }
     },
     {
