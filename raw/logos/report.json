@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30T17:37:42.583Z",
+  "at": "2026-11-30T23:37:34.213Z",
   "teams": [
     {
       "key": "id:01KHPREWRGXCYNBGJVNSGD6ZBY",
@@ -59,12 +59,13 @@
     {
       "key": "id:01KHPREVRNJA90XSYQQ4NBG32E",
       "short": "WOL",
-      "name": "Wolves Esports",
+      "name": "GuangZhou Wolves",
       "region": "apac-s",
-      "src": "lp",
+      "src": "official",
       "lp": {
+        "why": "선수 3명이 겹치지만 이름이 다름 (팀 이름 변경 가능성)",
         "name": "Wolves Esports",
-        "by": "이름 같음 · 선수 3명 겹침"
+        "overlap": 3
       }
     },
     {
