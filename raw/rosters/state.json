@@ -391,16 +391,6 @@
     "LZH"
    ]
   },
-  "WAR": {
-   "region": "emea",
-   "name": "Team WaR",
-   "players": [
-    "ihtw-www-",
-    "Uxako",
-    "Guts"
-   ],
-   "coaches": []
-  },
   "WRLD": {
    "region": "americas",
    "name": "World Wide",
@@ -409,6 +399,16 @@
     "Nait",
     "Vaxlon",
     "Emtee"
+   ],
+   "coaches": []
+  },
+  "WAR": {
+   "region": "emea",
+   "name": "Team WaR",
+   "players": [
+    "ihtw-www-",
+    "Uxako",
+    "Guts"
    ],
    "coaches": []
   },
@@ -864,17 +864,6 @@
     "LangLang"
    ]
   },
-  "INF": {
-   "region": "emea",
-   "name": "Infinite",
-   "players": [
-    "Kizaron",
-    "ryuszen",
-    "Reaper7",
-    "YeQiu"
-   ],
-   "coaches": []
-  },
   "HAB": {
    "region": "apac-s",
    "name": "HAB",
@@ -885,19 +874,6 @@
     "Tastingblood"
    ],
    "coaches": []
-  },
-  "SH": {
-   "region": "emea",
-   "name": "Summer Haze",
-   "players": [
-    "hypero7",
-    "Atinum",
-    "Taxington",
-    "CalamityVX"
-   ],
-   "coaches": [
-    "sh00k"
-   ]
   },
   "TBSU": {
    "region": "apac-s",
@@ -923,19 +899,6 @@
    "coaches": [
     "Yoshida",
     "SYACHI"
-   ]
-  },
-  "3MEN": {
-   "region": "emea",
-   "name": "3 MEN",
-   "players": [
-    "tyhr",
-    "LivaiiApex",
-    "Tayko",
-    "BaByLoNs"
-   ],
-   "coaches": [
-    "Sanka"
    ]
   },
   "CPR": {
@@ -973,18 +936,6 @@
    ],
    "coaches": []
   },
-  "BEN": {
-   "region": "emea",
-   "name": "Ben",
-   "players": [
-    "hlkaruuu",
-    "4Miskam",
-    "vasate"
-   ],
-   "coaches": [
-    "Wibbo"
-   ]
-  },
   "RR": {
    "region": "apac-n",
    "name": "RED Rams",
@@ -995,19 +946,6 @@
    ],
    "coaches": [
     "Vulcan300"
-   ]
-  },
-  "DN": {
-   "region": "emea",
-   "name": "DN",
-   "players": [
-    "xWinkler",
-    "Arran",
-    "Ju1cy_o",
-    "tsuki"
-   ],
-   "coaches": [
-    "Rainer Luckshot"
    ]
   },
   "UBI": {
@@ -1079,6 +1017,19 @@
     "Fzr"
    ]
   },
+  "SH": {
+   "region": "emea",
+   "name": "Summer Haze",
+   "players": [
+    "hypero7",
+    "Atinum",
+    "Taxington",
+    "CalamityVX"
+   ],
+   "coaches": [
+    "sh00k"
+   ]
+  },
   "PXL": {
    "region": "emea",
    "name": "Pixel Lumina",
@@ -1141,6 +1092,78 @@
     "sigluss"
    ]
   },
+  "BEN": {
+   "region": "emea",
+   "name": "Ben",
+   "players": [
+    "hlkaruuu",
+    "4Miskam",
+    "vasate"
+   ],
+   "coaches": [
+    "Wibbo"
+   ]
+  },
+  "3MEN": {
+   "region": "emea",
+   "name": "3 MEN",
+   "players": [
+    "tyhr",
+    "LivaiiApex",
+    "Tayko",
+    "BaByLoNs"
+   ],
+   "coaches": [
+    "Sanka"
+   ]
+  },
+  "INF": {
+   "region": "emea",
+   "name": "Infinite",
+   "players": [
+    "Kizaron",
+    "ryuszen",
+    "Reaper7",
+    "YeQiu"
+   ],
+   "coaches": []
+  },
+  "DN": {
+   "region": "emea",
+   "name": "DN",
+   "players": [
+    "xWinkler",
+    "Arran",
+    "Ju1cy_o",
+    "tsuki"
+   ],
+   "coaches": [
+    "Rainer Luckshot"
+   ]
+  },
+  "SO": {
+   "region": "americas",
+   "name": "Sesame oil",
+   "players": [
+    "PlutoReality",
+    "Fredstxr",
+    "Awons"
+   ],
+   "coaches": []
+  },
+  "PRES": {
+   "region": "americas",
+   "name": "W Press",
+   "players": [
+    "RJ",
+    "Charmander",
+    "Dexican",
+    "Cloaked"
+   ],
+   "coaches": [
+    "WabiSabi"
+   ]
+  },
   "FNC": {
    "region": "apac-n",
    "name": "FNATIC",
@@ -1166,6 +1189,17 @@
     "ReZumi2"
    ]
   },
+  "DRK": {
+   "region": "americas",
+   "name": "Team Darkspire",
+   "players": [
+    "Lugenta",
+    "Why Envy",
+    "777Fuhhnq",
+    "entityracer"
+   ],
+   "coaches": []
+  },
   "VR": {
    "region": "americas",
    "name": "EBOYS",
@@ -1177,19 +1211,6 @@
    ],
    "coaches": []
   },
-  "PRES": {
-   "region": "americas",
-   "name": "W Press",
-   "players": [
-    "RJ",
-    "Charmander",
-    "Dexican",
-    "Cloaked"
-   ],
-   "coaches": [
-    "WabiSabi"
-   ]
-  },
   "XECT": {
    "region": "apac-n",
    "name": "XECT",
@@ -1199,19 +1220,6 @@
     "Co2"
    ],
    "coaches": []
-  },
-  "FCN": {
-   "region": "apac-n",
-   "name": "FCN YAMABUN",
-   "players": [
-    "Duckz",
-    "yamatai",
-    "chikochandao",
-    "LumiNouS"
-   ],
-   "coaches": [
-    "kou6764"
-   ]
   },
   "RD": {
    "region": "emea",
@@ -1249,15 +1257,31 @@
     "sk"
    ]
   },
-  "SO": {
-   "region": "americas",
-   "name": "Sesame oil",
+  "BPR": {
+   "region": "emea",
+   "name": "BPR",
    "players": [
-    "PlutoReality",
-    "Fredstxr",
-    "Awons"
+    "BloomingFlower1",
+    "N1ks",
+    "9bongo",
+    "fish"
    ],
-   "coaches": []
+   "coaches": [
+    "AJXNTHI"
+   ]
+  },
+  "FCN": {
+   "region": "apac-n",
+   "name": "FCN YAMABUN",
+   "players": [
+    "Duckz",
+    "yamatai",
+    "chikochandao",
+    "LumiNouS"
+   ],
+   "coaches": [
+    "kou6764"
+   ]
   },
   "VOID": {
    "region": "apac-s",
@@ -1270,17 +1294,6 @@
    "coaches": [
     "BalvarineFPS"
    ]
-  },
-  "TF": {
-   "region": "emea",
-   "name": "Take Flyte",
-   "players": [
-    "PabloMinecraft2011",
-    "henryojlk",
-    "Vaifs",
-    "MaTaFe"
-   ],
-   "coaches": []
   },
   "SLG": {
    "region": "americas",
@@ -1306,30 +1319,27 @@
    ],
    "coaches": []
   },
-  "FTL": {
+  "TF": {
    "region": "emea",
-   "name": "Fear the Lamb",
+   "name": "Take Flyte",
    "players": [
-    "G3nnesis",
-    "ed",
-    "Gelekoek"
+    "PabloMinecraft2011",
+    "henryojlk",
+    "Vaifs",
+    "MaTaFe"
    ],
-   "coaches": [
-    "mathias"
-   ]
+   "coaches": []
   },
-  "BPR": {
+  "SO9": {
    "region": "emea",
-   "name": "BPR",
+   "name": "Shadows Of Nine",
    "players": [
-    "BloomingFlower1",
-    "N1ks",
-    "9bongo",
-    "fish"
+    "Grzybek",
+    "rondonstreams",
+    "Zeeko",
+    "mioseNN"
    ],
-   "coaches": [
-    "AJXNTHI"
-   ]
+   "coaches": []
   },
   "GCR": {
    "region": "emea",
@@ -1363,16 +1373,17 @@
    ],
    "coaches": []
   },
-  "SO9": {
+  "FTL": {
    "region": "emea",
-   "name": "Shadows Of Nine",
+   "name": "Fear the Lamb",
    "players": [
-    "Grzybek",
-    "rondonstreams",
-    "Zeeko",
-    "mioseNN"
+    "G3nnesis",
+    "ed",
+    "Gelekoek"
    ],
-   "coaches": []
+   "coaches": [
+    "mathias"
+   ]
   },
   "UFZ": {
    "region": "apac-n",
@@ -1403,17 +1414,6 @@
     "knoqd",
     "Floating",
     "Jxmo"
-   ],
-   "coaches": []
-  },
-  "DRK": {
-   "region": "americas",
-   "name": "Team Darkspire",
-   "players": [
-    "Lugenta",
-    "Why Envy",
-    "777Fuhhnq",
-    "entityracer"
    ],
    "coaches": []
   },
