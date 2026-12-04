@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T18:35:18.966Z",
+  "at": "2026-12-04T18:36:52.524Z",
   "teams": [
     {
       "key": "id:01KHPREWRGXCYNBGJVNSGD6ZBY",
@@ -592,17 +592,6 @@
       }
     },
     {
-      "key": "id:01KTSJN9FCV6Q57S7410RHJC1Z",
-      "short": "NE",
-      "name": "noEND",
-      "region": "apac-n",
-      "src": "lp",
-      "lp": {
-        "name": "noEND",
-        "by": "이름 같음 · 선수 4명 겹침"
-      }
-    },
-    {
       "key": "id:01KHPREVKC6EEY344B6ENY3GHM",
       "short": "SWQ",
       "name": "SaWeiQi",
@@ -806,29 +795,6 @@
       }
     },
     {
-      "key": "id:01KME2AH0B3CKM5VXXCHSH3G3M",
-      "short": "HAB",
-      "name": "HAB",
-      "region": "apac-s",
-      "src": "official",
-      "lp": {
-        "why": "선수 4명이 겹치지만 이름이 다름 (팀 이름 변경 가능성)",
-        "name": "HABNW",
-        "overlap": 4
-      }
-    },
-    {
-      "key": "id:01KTSJN9HZF6VQ73RXXTM4XPS9",
-      "short": "TBSU",
-      "name": "TuBoShu",
-      "region": "apac-s",
-      "src": "lp",
-      "lp": {
-        "name": "TuBoShu",
-        "by": "이름 같음 · 선수 4명 겹침"
-      }
-    },
-    {
       "key": "id:01KHPREXVANAQTNCBJWW7TNBY1",
       "short": "FL",
       "name": "FENNEL",
@@ -928,6 +894,17 @@
       }
     },
     {
+      "key": "id:01KTSJN9HZF6VQ73RXXTM4XPS9",
+      "short": "TBSU",
+      "name": "TuBoShu",
+      "region": "apac-s",
+      "src": "lp",
+      "lp": {
+        "name": "TuBoShu",
+        "by": "이름 같음 · 선수 4명 겹침"
+      }
+    },
+    {
       "key": "id:01KME2AHCFT4C53BNA6E2Z9FD6",
       "short": "ARAM",
       "name": "ARAM",
@@ -1018,6 +995,18 @@
       }
     },
     {
+      "key": "id:01KME2AH0B3CKM5VXXCHSH3G3M",
+      "short": "HAB",
+      "name": "HAB",
+      "region": "apac-s",
+      "src": "official",
+      "lp": {
+        "why": "선수 4명이 겹치지만 이름이 다름 (팀 이름 변경 가능성)",
+        "name": "HABNW",
+        "overlap": 4
+      }
+    },
+    {
       "key": "id:01KHPREW26WW7WFZ1H5YMJXWN2",
       "short": "BEN",
       "name": "Ben",
@@ -1095,6 +1084,17 @@
       }
     },
     {
+      "key": "id:01KTSJNA3H7NEGVZK3D60YX1PB",
+      "short": "XECT",
+      "name": "XECT",
+      "region": "apac-n",
+      "src": "lp",
+      "lp": {
+        "name": "XECT",
+        "by": "이름 같음 · 선수 3명 겹침"
+      }
+    },
+    {
       "key": "id:01KHPREWEXHYMAN629M2QBZTB8",
       "short": "ASC3",
       "name": "ASC3NT",
@@ -1104,6 +1104,17 @@
         "why": "선수 3명이 겹치지만 이름이 다름 (팀 이름 변경 가능성)",
         "name": "Aelix",
         "overlap": 3
+      }
+    },
+    {
+      "key": "id:01KTSJN9HSBXC8Y8JF0FW1WHGC",
+      "short": "VOID",
+      "name": "Void Esports OCE",
+      "region": "apac-s",
+      "src": "manual",
+      "lp": {
+        "name": "Void Esports OCE",
+        "by": "이름 같음 · 선수 3명 겹침"
       }
     },
     {
@@ -1127,17 +1138,6 @@
         "why": "Liquipedia 표에서 같은 이름·선수를 찾지 못함",
         "name": null,
         "overlap": null
-      }
-    },
-    {
-      "key": "id:01KTSJNA3H7NEGVZK3D60YX1PB",
-      "short": "XECT",
-      "name": "XECT",
-      "region": "apac-n",
-      "src": "lp",
-      "lp": {
-        "name": "XECT",
-        "by": "이름 같음 · 선수 3명 겹침"
       }
     },
     {
@@ -1198,17 +1198,6 @@
       }
     },
     {
-      "key": "id:01KTSJN9HSBXC8Y8JF0FW1WHGC",
-      "short": "VOID",
-      "name": "Void Esports OCE",
-      "region": "apac-s",
-      "src": "manual",
-      "lp": {
-        "name": "Void Esports OCE",
-        "by": "이름 같음 · 선수 3명 겹침"
-      }
-    },
-    {
       "key": "id:01KTSJN9NNNMNFHY2H1EMVSD27",
       "short": "SLG",
       "name": "SLG",
@@ -1221,6 +1210,18 @@
       }
     },
     {
+      "key": "id:01KTSJNA2Y21PNF3VHANB97EMK",
+      "short": "UFZ",
+      "name": "UNFAZED",
+      "region": "apac-n",
+      "src": "official",
+      "lp": {
+        "why": "선수 3명이 겹치지만 이름이 다름 (팀 이름 변경 가능성)",
+        "name": "REIGA",
+        "overlap": 3
+      }
+    },
+    {
       "key": "id:01KTSJNA9YTACQ35510GKMSRK2",
       "short": "BCL",
       "name": "Bacalhau",
@@ -1229,6 +1230,28 @@
       "lp": {
         "name": "Bacalhau",
         "by": "이름 같음 · 선수 3명 겹침"
+      }
+    },
+    {
+      "key": "id:01KTSJN9FK1SE98BD2N5JM97ZZ",
+      "short": "4QUA",
+      "name": "4QuattroFormaggi",
+      "region": "apac-n",
+      "src": "official",
+      "lp": {
+        "name": "4QuattroFormaggi",
+        "by": "이름 같음 · 선수 3명 겹침"
+      }
+    },
+    {
+      "key": "id:01KTSJNA886ZZ7GB2SV5EK08R1",
+      "short": "FURY",
+      "name": "FURY",
+      "region": "apac-s",
+      "src": "lp",
+      "lp": {
+        "name": "FURY",
+        "by": "이름 같음 · 선수 2명 겹침"
       }
     },
     {
@@ -1265,25 +1288,14 @@
       }
     },
     {
-      "key": "id:01KTSJN9FK1SE98BD2N5JM97ZZ",
-      "short": "4QUA",
-      "name": "4QuattroFormaggi",
+      "key": "id:01KTSJN9FCV6Q57S7410RHJC1Z",
+      "short": "NE",
+      "name": "noEND",
       "region": "apac-n",
-      "src": "official",
-      "lp": {
-        "name": "4QuattroFormaggi",
-        "by": "이름 같음 · 선수 3명 겹침"
-      }
-    },
-    {
-      "key": "id:01KTSJNA886ZZ7GB2SV5EK08R1",
-      "short": "FURY",
-      "name": "FURY",
-      "region": "apac-s",
       "src": "lp",
       "lp": {
-        "name": "FURY",
-        "by": "이름 같음 · 선수 2명 겹침"
+        "name": "noEND",
+        "by": "이름 같음 · 선수 4명 겹침"
       }
     },
     {
@@ -1295,18 +1307,6 @@
       "lp": {
         "why": "선수 3명이 겹치지만 이름이 다름 (팀 이름 변경 가능성)",
         "name": "GEI",
-        "overlap": 3
-      }
-    },
-    {
-      "key": "id:01KTSJNA2Y21PNF3VHANB97EMK",
-      "short": "UFZ",
-      "name": "UNFAZED",
-      "region": "apac-n",
-      "src": "official",
-      "lp": {
-        "why": "선수 3명이 겹치지만 이름이 다름 (팀 이름 변경 가능성)",
-        "name": "REIGA",
         "overlap": 3
       }
     },

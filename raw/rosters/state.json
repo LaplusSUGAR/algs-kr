@@ -644,19 +644,6 @@
     "iPN"
    ]
   },
-  "NE": {
-   "region": "apac-n",
-   "name": "noEND",
-   "players": [
-    "Gsnkryu",
-    "tap",
-    "AyanaMeMy",
-    "c4lmerq"
-   ],
-   "coaches": [
-    "kota"
-   ]
-  },
   "SWQ": {
    "region": "apac-s",
    "name": "SaWeiQi",
@@ -864,30 +851,6 @@
     "LangLang"
    ]
   },
-  "HAB": {
-   "region": "apac-s",
-   "name": "HAB",
-   "players": [
-    "Ahao",
-    "Nonameguy",
-    "BlackRoad",
-    "Tastingblood"
-   ],
-   "coaches": []
-  },
-  "TBSU": {
-   "region": "apac-s",
-   "name": "TuBoShu",
-   "players": [
-    "g8",
-    "Tu1rbo",
-    "Rchwerht",
-    "KINGMSG"
-   ],
-   "coaches": [
-    "BUSYJUSTIN"
-   ]
-  },
   "FL": {
    "region": "apac-n",
    "name": "FENNEL",
@@ -994,6 +957,19 @@
     "Anemone"
    ]
   },
+  "TBSU": {
+   "region": "apac-s",
+   "name": "TuBoShu",
+   "players": [
+    "g8",
+    "Tu1rbo",
+    "Rchwerht",
+    "KINGMSG"
+   ],
+   "coaches": [
+    "BUSYJUSTIN"
+   ]
+  },
   "ARAM": {
    "region": "apac-s",
    "name": "ARAM",
@@ -1092,6 +1068,17 @@
     "sigluss"
    ]
   },
+  "HAB": {
+   "region": "apac-s",
+   "name": "HAB",
+   "players": [
+    "Ahao",
+    "Nonameguy",
+    "BlackRoad",
+    "Tastingblood"
+   ],
+   "coaches": []
+  },
   "BEN": {
    "region": "emea",
    "name": "Ben",
@@ -1177,6 +1164,16 @@
     "YunD"
    ]
   },
+  "XECT": {
+   "region": "apac-n",
+   "name": "XECT",
+   "players": [
+    "Koron",
+    "Onnelu",
+    "Co2"
+   ],
+   "coaches": []
+  },
   "ASC3": {
    "region": "apac-s",
    "name": "ASC3NT",
@@ -1187,6 +1184,18 @@
    ],
    "coaches": [
     "ReZumi2"
+   ]
+  },
+  "VOID": {
+   "region": "apac-s",
+   "name": "Void Esports OCE",
+   "players": [
+    "yukoi",
+    "Middoh",
+    "Swarkst3r"
+   ],
+   "coaches": [
+    "BalvarineFPS"
    ]
   },
   "DRK": {
@@ -1208,16 +1217,6 @@
     "JamesFearless",
     "LBux",
     "Hoplodamus"
-   ],
-   "coaches": []
-  },
-  "XECT": {
-   "region": "apac-n",
-   "name": "XECT",
-   "players": [
-    "Koron",
-    "Onnelu",
-    "Co2"
    ],
    "coaches": []
   },
@@ -1283,18 +1282,6 @@
     "kou6764"
    ]
   },
-  "VOID": {
-   "region": "apac-s",
-   "name": "Void Esports OCE",
-   "players": [
-    "yukoi",
-    "Middoh",
-    "Swarkst3r"
-   ],
-   "coaches": [
-    "BalvarineFPS"
-   ]
-  },
   "SLG": {
    "region": "americas",
    "name": "SLG",
@@ -1308,6 +1295,17 @@
     "InZaneyy"
    ]
   },
+  "UFZ": {
+   "region": "apac-n",
+   "name": "UNFAZED",
+   "players": [
+    "Re1qz",
+    "kumaryu",
+    "SyanaMu",
+    "vicky"
+   ],
+   "coaches": []
+  },
   "BCL": {
    "region": "emea",
    "name": "Bacalhau",
@@ -1316,6 +1314,27 @@
     "Senzz",
     "rst-ttv",
     "ESK"
+   ],
+   "coaches": []
+  },
+  "4QUA": {
+   "region": "apac-n",
+   "name": "4QuattroFormaggi",
+   "players": [
+    "RingoOisi7",
+    "ayakiku",
+    "cxxihua",
+    "Xexarzv"
+   ],
+   "coaches": []
+  },
+  "FURY": {
+   "region": "apac-s",
+   "name": "FURY",
+   "players": [
+    "Noble",
+    "Lochchan",
+    "Lexxen"
    ],
    "coaches": []
   },
@@ -1352,26 +1371,18 @@
    ],
    "coaches": []
   },
-  "4QUA": {
+  "NE": {
    "region": "apac-n",
-   "name": "4QuattroFormaggi",
+   "name": "noEND",
    "players": [
-    "RingoOisi7",
-    "ayakiku",
-    "cxxihua",
-    "Xexarzv"
+    "Gsnkryu",
+    "tap",
+    "AyanaMeMy",
+    "c4lmerq"
    ],
-   "coaches": []
-  },
-  "FURY": {
-   "region": "apac-s",
-   "name": "FURY",
-   "players": [
-    "Noble",
-    "Lochchan",
-    "Lexxen"
-   ],
-   "coaches": []
+   "coaches": [
+    "kota"
+   ]
   },
   "FTL": {
    "region": "emea",
@@ -1384,17 +1395,6 @@
    "coaches": [
     "mathias"
    ]
-  },
-  "UFZ": {
-   "region": "apac-n",
-   "name": "UNFAZED",
-   "players": [
-    "Re1qz",
-    "kumaryu",
-    "SyanaMu",
-    "vicky"
-   ],
-   "coaches": []
   },
   "SHIN": {
    "region": "americas",
