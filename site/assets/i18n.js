@@ -31,6 +31,23 @@
 
   // ---------------- 사전 ----------------
   const D = [
+    ["이적시장","移籍市場","Transfers"],
+    ["이번 시즌 팀 명단에 기록된 이동입니다. 이탈만으로 FA나 계약 종료를 판단하지 않습니다.","今季のチーム名簿に基づく記録です。脱退だけでFAや契約終了とは判断しません。","Based on this season’s team rosters. A departure alone does not confirm free agency or contract expiry."],
+    ["이적 유형","移籍の種類","Move type"],
+    ["한국인만","韓国人のみ","Korean nationals"],
+    ["응원 팀만","応援チームのみ","Favorites only"],
+    ["영입","加入","Joined"],
+    ["이적","移籍","Transfer"],
+    ["이탈","脱退","Left"],
+    ["은퇴","引退","Retired"],
+    ["이전 소속 미확인","前所属未確認","Previous team unknown"],
+    ["새 소속 미확인","新所属未確認","Next team unknown"],
+    ["이전 팀","前チーム","Old team"],
+    ["새 팀","新チーム","New team"],
+    ["스태프","スタッフ","Staff"],
+    ["출처","出典","Source"],
+    ["조건에 맞는 이동 기록이 없습니다.","該当する移籍記録はありません。","No matching moves."],
+    ["확인된 이동 기록이 없습니다.","確認済みの移籍記録はありません。","No verified moves yet."],
     ["응원 팀", "応援チーム", "Favorites"],
     ["스크림","スクリム","Scrims"],
     ["전체 일정","全日程","All dates"],

@@ -12,7 +12,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, readJson, writeText, hash, normRegion, REGION_LABEL, nameKey } from './lib.mjs';
 import { nk as logoKey } from './lp-teams-parse.mjs';
-import { createRosterWatch, squadDepartures } from './rosters.mjs';
+import { transferMarket } from './transfers.mjs';
+import { createRosterWatch, squadDepartures, squadPage } from './rosters.mjs';
 import { seasonName, buildTimeline, lpYear, lpSeasonPage } from './season.mjs';
 import { loadRules, scoringOf, rulesBrief, lcqRuleStart, LCQ_ORDER, lcqStage } from './rules.mjs';
 import { buildSharePages, writeSharePages } from './share.mjs';
@@ -171,6 +172,7 @@ RW.manual(ov.rosterMoves);
 //   팀 CP(현재 로스터 상위 3인)는 화면이 cpRosterOut·cpRosterAdd로 다시 계산한다
 const rosterMoves = [...(ov.rosterMoves || []).filter((m) => m.team).map((m) => ({ ...m })), ...autoMoves];
 const unresolved = []; // 팀을 찾지 못해 반영하지 못한 이동 (빌드 기록과 logs/에 남김)
+let market;
 const cpRosterOut = {}, cpRosterAdd = Object.fromEntries(Object.entries(ov.cpRosterAdd || {}).map(([k, v]) => [k, [...v]]));
 {
   const known = new Map();
@@ -200,15 +202,19 @@ const cpRosterOut = {}, cpRosterAdd = Object.fromEntries(Object.entries(ov.cpRos
   const start = algs.events.map(e => e[4]?.slice(0, 10)).filter(Boolean).sort()[0];
   const today = new Date(NOW).toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
   const departures = [];
+  const codes = new Map();
   for (const t of Object.values(teams)) {
     if (!currentIds.has(t.id)) continue;
-    for (const m of squadDepartures(t, squads, start, today, ignored, RW.joined)) {
+    const page = squadPage(t, squads, start);
+    if (page && t.short) codes.set(page, codes.has(page) ? null : t.short);
+    for (const m of squadDepartures(t, squads, start, today, ignored, RW.joined, page)) {
       t.roster = t.roster.filter(p => !m.out.includes(p.n));
       (cpRosterOut[t.short] ||= []).push(...m.out);
       cpRosterAdd[t.short] = (cpRosterAdd[t.short] || []).filter(n => !m.out.includes(n));
       departures.push(m);
     }
   }
+  market = transferMarket(squads, start, today, Object.fromEntries([...codes].filter(([, code]) => code)));
   RW.departures(departures);
   rosterMoves.push(...departures);
 }
@@ -630,6 +636,7 @@ const data = {
   shortFix: algs.lcqShortFix || {},
   cpRosterAdd, cpRosterOut,
   rosterMoves: rosterMoves.map((m) => ({ team: m.team, out: m.out || [], in: m.in || [], date: m.date || null, ...(m.auto ? { auto: 1 } : {}) })),
+  market,
   rosterLog: rosterLog.slice(0, 200),
   // 대회별 선수 출전 경기 수 { eventId: { 선수ID: 경기 수 } } — 12경기 이상이어야 그 대회 CP를 받음
   mc: (() => { const m = {}; for (const { e, c } of Object.values(readJson('raw/algs/matchcounts.json', { series: {} }).series)) { const t = (m[e] ||= {}); for (const [pid, n] of Object.entries(c)) t[pid] = (t[pid] || 0) + n; } return m; })(), series, intl, past, lcq, xteams, kr, streams, conflicts,

@@ -97,6 +97,23 @@ export function transferKey(html) {
   return hash(JSON.stringify(entries));
 }
 
+// 팀을 떠난 선수의 옛 닉네임도 확인한다. 선수 본문을 다시 받지 않고 넘겨주기만 조회한다.
+async function transferRedirects(teams) {
+  const names = [...new Set(Object.values(teams).flat().filter(r => r.status === 'former' && r.newteam)
+    .map(r => r.link || r.n).filter(n => n && !n.includes('|')))];
+  const aliases = {};
+  for (let i = 0; i < names.length; i += 50) {
+    const data = await api({ action: 'query', redirects: '1', titles: names.slice(i, i + 50).join('|') });
+    if (!data.query?.pages?.length || data.continue) throw new Error('incomplete redirect response');
+    const normalized = new Map((data.query.normalized || []).map(n => [n.to, n.from]));
+    const valid = new Set(data.query.pages.filter(p => p.ns === 0 && !p.missing).map(p => p.title));
+    for (const r of data.query.redirects || []) {
+      if (valid.has(r.to)) aliases[normalized.get(r.from) || r.from] = r.to;
+    }
+  }
+  return aliases;
+}
+
 async function main() {
   const prev = readJson(OUT, null);
   let transfers = prev?.transfers;
@@ -105,7 +122,7 @@ async function main() {
     transfers = transferKey(page.parse?.text);
   } catch (e) { console.warn('[lp-squads] 이적 표 확인 실패:', e.message); }
   const full = force || !prev || !(Date.now() - Date.parse(prev.at) < WEEK);
-  if (!full && transfers === prev.transfers && Date.now() - Date.parse(prev.teamsAt) < 6 * 3600_000) return;
+  if (!full && prev.transferRedirects && transfers === prev.transfers && Date.now() - Date.parse(prev.teamsAt) < 6 * 3600_000) return;
   // 팀 페이지: Liquipedia 프로리그·서킷 표에 걸린 팀 페이지 + LCQ 참가 팀 이름
   const src = readJson('raw/lp/teams-src.json', { pages: {} });
   const teamTitles = new Set();
@@ -145,8 +162,11 @@ async function main() {
     throw new Error('incomplete team list');
   const players = full ? {} : prev.players;
   for (const [title, text] of Object.entries(P?.out || {})) { const p = playerOf(text); if (p) players[title] = p; }
+  let aliases = prev?.transferRedirects || {};
+  try { aliases = await transferRedirects(teams); }
+  catch (e) { console.warn('[lp-squads] 이적 별명 확인 실패:', e.message); }
   const teamsAt = new Date().toISOString();
-  const out = { season: snap.seasonSlug, at: full ? teamsAt : prev.at, teamsAt, transfers, teamRedirects: T.redirects, playerRedirects: P?.redirects || prev.playerRedirects, teams, players };
+  const out = { season: snap.seasonSlug, transferRedirects: aliases, at: full ? teamsAt : prev.at, teamsAt, transfers, teamRedirects: T.redirects, playerRedirects: P?.redirects || prev.playerRedirects, teams, players };
   if (keepRaw) {
     // 원문은 지금 묶음(active·inactive·staff)과 최근 1년 안에 나간 기록이 있는 묶음만
     const cut = (t) => squadBlocks(t).filter((b) => b.status !== 'former' || [...b.body.matchAll(/leavedate\s*=\s*(\d{4}-\d\d-\d\d)/g)].some((m) => m[1] >= yearAgo)).map((b) => b.body).join('\n');

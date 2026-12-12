@@ -2,6 +2,7 @@
 import { loadSeason, createVersionPoller } from './modules/data.js';
 import { store } from './modules/storage.js';
 import { parseHash, qsLink, sharePath } from './modules/router.js';
+import { marketView, bindMarket } from './modules/market.js';
 import { scrimsView } from './modules/scrims.js';
 import { SCH_REG, scheduleView } from './modules/schedule.js';
 import { createReplay } from './modules/replay.js';
@@ -491,7 +492,7 @@ function render() {
   if (tab === 'standings' && location.hash === lastHash && app.firstChild && patchApp(html)) { lastHtml = html; LAZY = lazyNext; fitRing(); setPageTitle(parts, q); markNewPins(true); return; }
   lastTpl = null;
   lastHtml = html; lastHash = location.hash; LAZY = lazyNext;
-  const keep = ['teamSearch', 'favSearch'].map((id) => [id, document.getElementById(id)?.value]).filter(([, v]) => v);
+  const keep = ['marketSearch', 'teamSearch', 'favSearch'].map((id) => [id, document.getElementById(id)?.value]).filter(([, v]) => v);
   // 가로로 스크롤되는 줄(세부 메뉴·보기 버튼·팀 칩): 같은 탭 안에서 다시 그릴 때 스크롤 위치를 유지한다 (휴대폰에서 메뉴를 밀어 둔 뒤 누르면 처음으로 돌아가던 문제)
   const sameTab = navTab === lastNav; lastNav = navTab;
   const sameAddr = location.hash === lastHashPrev; lastHashPrev = location.hash;
@@ -534,7 +535,7 @@ function subtabs(tab, parts, q) {
         ...(champsTab() ? [['챔피언십', '#/standings/champs', parts[1] === 'champs']] : []), ['이전 결과', '#/standings/past', parts[1] === 'past']]
       : [[standingsMain() === 'lcq' ? 'LCQ' : '진행 중', '#/standings', !['past', 'champs'].includes(parts[1])], ...(champsTab() ? [['챔피언십', '#/standings/champs', parts[1] === 'champs']] : []), ['이전 결과', '#/standings/past', parts[1] === 'past']],
     points: [['챔피언십 포인트', '#/points/cp', !['pl', 'events'].includes(parts[1])], ['대회별 CP 내역', '#/points/events', parts[1] === 'events'], ['프로리그 포인트', '#/points/pl', parts[1] === 'pl']],
-    teams: [['전체', '#/teams', !parts[1] && g === 'all'], [ML().group, '#/teams?g=kr', g === 'kr'], ...['apac-n', 'apac-s', 'emea', 'americas'].filter((r) => r !== ML().region).map((r) => [REGION[r], `#/teams?g=${r}`, g === r]), ['로스터 변경', '#/teams?g=moves', g === 'moves']],
+    teams: [['전체', '#/teams', !parts[1] && g === 'all'], [ML().group, '#/teams?g=kr', g === 'kr'], ['이적시장', '#/teams?g=market', g === 'market'], ...['apac-n', 'apac-s', 'emea', 'americas'].filter((r) => r !== ML().region).map((r) => [REGION[r], `#/teams?g=${r}`, g === r]), ['로스터 변경', '#/teams?g=moves', g === 'moves']],
     streams: [['전체', '#/streams', sv === 'all'], ...(C.streamsUrl ? [['방송 중·영상', '#/streams?s=live', sv === 'live'], ...(povOn() || sv === 'pov' ? [['개인화면', '#/streams?s=pov', sv === 'pov']] : [])] : []), ['ALGS 멀티뷰', '#/streams?s=mv', sv === 'mv'], ['공식 중계', '#/streams?s=official', sv === 'official'], ['선수·코치', '#/streams?s=players', sv === 'players'], ...(A.streams.creators?.length ? [['스트리머', '#/streams?s=creators', sv === 'creators']] : [])],
     rules: [['전체', '#/rules', sv === 'all'], ['영상', '#/rules?s=video', sv === 'video'], ['대회 방식', '#/rules?s=format', sv === 'format'], ['점수·포인트', '#/rules?s=points', sv === 'points']],
   }[tab];
@@ -2754,6 +2755,7 @@ function teams(parts, q) {
   if (parts[1]) return teamDetail(decodeURIComponent(parts[1]));
   const g = q.get('g') || 'all';
   if (g === 'kr') return krTeams();
+  if (g === 'market') return marketView(A.market);
   if (g === 'moves') return rosterLogView(q);
   const all = Object.values(A.teams);
   const stOf = teamStatusMap();
@@ -3678,6 +3680,7 @@ function streams(parts, q) {
 
 /* ---------- 이벤트 연결 ---------- */
 function bind() {
+  bindMarket(app, A, opt.fav, teamLink, playerLink, I.tree);
   app.querySelectorAll('[data-toggle]').forEach((tr) => {
     const go = () => { const d = document.getElementById(tr.dataset.toggle); if (d.hidden) fillLazy(d); d.hidden = !d.hidden; tr.setAttribute('aria-expanded', String(!d.hidden)); if (!d.hidden) pulseCls(d, 'anim-open', 400); };
     tr.addEventListener('click', (e) => { if (e.target.closest('a')) return; go(); });

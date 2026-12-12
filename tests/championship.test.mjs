@@ -34,6 +34,14 @@ function tournament() {
       timeline: [{ key: 'champs', start: '2027-01-28', end: '2027-01-31', where: 'LAN' }] },
     teams: Object.fromEntries(cp.map(team => [team.short, team])),
     champsSeeds: seeds, cp, lcq, series: [...finals, ...series],
+    market: {
+      checked: '2026-12-01T00:00:00Z', teamCodes: { Alpha:'T1', Bravo:'T2' },
+      moves: [
+        { name:'Player', country:'KR', date:'2026-11-23', from:'Bravo', kind:'out' },
+        { name:'Player', previous:'Former', country:'KR', date:'2026-11-10', from:'Alpha', to:'Bravo', kind:'transfer' },
+        { name:'Other', country:'JP', date:'2026-11-01', to:'Beta', kind:'in' },
+      ],
+    },
     scrims: {
       checked: '2026-12-01T00:00:00Z', source: 'https://example.org/',
       rows: [
@@ -240,6 +248,22 @@ for (const width of [390, 1366]) {
     await page.locator('.sc-card .spoil-btn').click();
     await page.waitForSelector('.sc-results:not(.spoil-hidden *)');
     assert.equal(await page.locator('.sc-results tbody td:last-child').innerText(), '44');
+    await page.goto('http://localhost/?market#/teams?g=market');
+    await page.waitForSelector('.mk-card');
+    const market = page.locator('.mk-card');
+    assert.equal(await market.count(), 3);
+    await page.locator('#mkFav').check();
+    assert.equal(await market.count(), 2);
+    await page.locator('#mkKR').check();
+    await page.locator('#marketSearch').fill('former');
+    assert.equal(await market.count(), 1);
+    assert.equal(await market.locator('.mk-src a').count(), 2);
+    await page.locator('#marketSearch').fill('T2');
+    await page.locator('.market [data-kind="out"]').click();
+    assert.equal(await market.count(), 1);
+    assert.match(await market.innerText(), /새 소속 미확인/);
+    await page.locator('.market [data-kind="fa"]').click();
+    assert.equal(await market.count(), 0);
     assert.deepEqual(errors, []);
   });
 }

@@ -51,8 +51,8 @@ export function lcqOpponents(text) {
 
 // 팀명이 다르면 조직 이름과 분대 표기가 일치하고 같은 선수가 2명 이상일 때만 연결한다.
 // 이전 계약 기록, 복귀, 날짜 미상, 비활성, 이후 수동 영입은 제외한다.
-export function squadDepartures(t, squads, start, today, ignored, joined = () => null) {
-  if (!start || !squads?.teams || !t.roster.length) return [];
+export function squadPage(t, squads, start) {
+  if (!start || !squads?.teams) return null;
   const players = new Set(t.roster.filter(p => p.r !== 'k').map(p => nk(p.n)).filter(Boolean));
   const pages = Object.entries(squads.teams);
   const exact = pages.filter(([title]) => nk(title) === nk(t.name));
@@ -63,8 +63,12 @@ export function squadDepartures(t, squads, start, today, ignored, joined = () =>
     return new Set(rows.filter(r => !r.staff && players.has(nk(r.n)) && (r.status !== 'former' || r.leave >= start))
       .map(r => nk(r.n))).size >= 2;
   });
-  if (matches.length !== 1) return [];
-  const [page, rows] = matches[0];
+  return matches.length === 1 ? matches[0][0] : null;
+}
+
+export function squadDepartures(t, squads, start, today, ignored, joined = () => null, page = squadPage(t, squads, start)) {
+  if (!page) return [];
+  const rows = squads.teams[page];
   const byDate = new Map();
   for (const p of t.roster) {
     const key = nk(p.n);

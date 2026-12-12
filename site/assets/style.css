@@ -2421,3 +2421,30 @@ table.rl tr.rl-day th { text-align: left; padding: 14px 2px 6px; font: 800 12px/
 .sc-results :is(td,th):last-child { text-align:right; }
 .sc-foot a,.sc-card>a { text-decoration:underline; text-underline-offset:3px; display:inline-block; padding:8px 0; }
 .sc-foot a+a { margin-left:10px; }
+
+/* 이적시장 */
+.market .mk-controls { display:grid; gap:12px; margin:18px 0; }
+.market .search { width:100%; min-width:0; }
+.market .sch-chips { flex-wrap:wrap; }
+.market .sch-chips button { background:var(--card); color:var(--ink); font:inherit; font-size:13px; font-weight:700; padding:7px 13px; border-radius:24px; border:1px solid var(--rule); cursor:pointer; }
+.market .sch-chips [aria-pressed="true"] { background:var(--ink); color:var(--paper); }
+.mk-scope,.mk-scope label,.mk-summary,.mk-head,.mk-club,.mk-src { display:flex; align-items:center; gap:8px; }
+.mk-scope { gap:18px; font-size:14px; }
+.mk-scope input { width:16px; height:16px; margin:0; accent-color:var(--ring); }
+.mk-summary { justify-content:space-between; color:var(--steel); font-size:13px; }
+.mk-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr)); gap:10px; }
+.mk-card { padding:15px; border-radius:var(--r-sm); background:var(--card); border:1px solid var(--rule); overflow-wrap:anywhere; }
+.mk-head strong { font-size:18px; }
+.mk-head small,.mk-src { color:var(--steel); font-size:12px; }
+.mk-head small:last-child { margin-left:auto; font-weight:750; }
+.mk-head .mk-korea { color:var(--ring); }
+.mk-type { background:var(--paper); font-size:12px; padding:4px 8px; border-radius:5px; font-weight:750; flex:none; }
+.mk-transfer { color:var(--ring); background:var(--ring-soft); }
+.mk-in { color:var(--ok); }
+.mk-path { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; margin:15px 0 10px; font-size:13px; color:var(--steel); }
+.mk-path>:last-child { text-align:right; justify-content:flex-end; }
+.mk-club { min-width:0; color:var(--ink); font-weight:700; gap:3px; }
+.mk-club .tl { white-space:normal; min-width:0; }
+.mk-src { justify-content:flex-end; gap:14px; }
+.mk-src a,.mk-summary a { text-underline-offset:3px; text-decoration:underline; padding:4px 0; }
+.market #mkMore[hidden] { display:none; }
