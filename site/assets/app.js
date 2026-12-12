@@ -2,6 +2,8 @@
 import { loadSeason, createVersionPoller } from './modules/data.js';
 import { store } from './modules/storage.js';
 import { parseHash, qsLink, sharePath } from './modules/router.js';
+import { watchView, onAir } from './modules/watch.js';
+import { simulator, bindSimulator, scenarioRule } from './modules/simulator.js';
 import { formView } from './modules/form.js';
 import { centerView, playerDirectory, followButton } from './modules/players.js';
 import { marketView, bindMarket } from './modules/market.js';
@@ -201,6 +203,14 @@ function gameTie(sa, ida, sb, idb) {
   return 0;
 }
 // 동점을 가르려고 게임별 기록이 필요할 때만 받는다(끝난 시리즈는 브라우저에 저장돼 다시 받지 않는다). 받으면 화면을 다시 그린다
+function watchGames(x) {
+  GWATCH.set(x.id, x);
+  if (!GAMES[x.id] && !gamesStored(x.id)) {
+    GAMES[x.id] = { by: {}, settled: false };
+    setTimeout(() => loadGames(x).catch(() => {}), 50);
+  }
+  return GAMES[x.id].by;
+}
 function gamesNeed(ss) {
   if (FROZEN) return;
   for (const x of ss) if (x?.id && x.status === 'completed' && !GAMES[x.id] && !gamesStored(x.id)) { GAMES[x.id] = { by: {}, settled: false }; setTimeout(() => loadGames(x).catch(() => {}), 50); }
@@ -209,9 +219,7 @@ function gamesNeed(ss) {
 // x: 시리즈, final: 결승이면 true. 열 정의 { n, th, td(short) } 또는 null(좁은 화면·아직 받지 못함·시작 전)
 function gameCols(x, final) {
   if (!x?.id || FROZEN || !gamesOk(x) || !gamesWant(x)) return null;
-  GWATCH.set(x.id, x);
-  if (!GAMES[x.id] && !gamesStored(x.id)) { GAMES[x.id] = { by: {}, settled: false }; setTimeout(() => loadGames(x).catch(() => {}), 50); } // 처음 보면 바로 한 번 받는다
-  const by = GAMES[x.id].by, nums = Object.keys(by).map(Number).sort((a, b) => a - b);
+  const by = watchGames(x), nums = Object.keys(by).map(Number).sort((a, b) => a - b);
   if (!nums.length) return null;
   const N = final ? nums.at(-1) : Math.min(12, Math.max(x.matches || 6, nums.at(-1)));
   const idOf = (sh) => team(sh)?.id || A.xteams?.[sh]?.id || null;
@@ -509,7 +517,7 @@ function render() {
   const sameAddr = location.hash === lastHashPrev; lastHashPrev = location.hash;
   const hx = sameTab ? H_SCROLL.map((sel) => [...app.querySelectorAll(sel)].map((el) => el.scrollLeft)) : null;
   app.innerHTML = html;
-  if (tab === 'standings') { lastTpl = document.createElement('template'); lastTpl.innerHTML = html; }
+  if (tab === 'standings' && parts[1] !== 'sim') { lastTpl = document.createElement('template'); lastTpl.innerHTML = html; }
   if (hx) H_SCROLL.forEach((sel, i) => app.querySelectorAll(sel).forEach((el, j) => { if (hx[i][j]) el.scrollLeft = hx[i][j]; }));
   // 고른 세부 메뉴가 화면 밖이면 보이는 곳까지만 민다
   { const on = app.querySelector('.subtabs [aria-current="page"]'), bar = on?.closest('.subtabs-in');
@@ -538,7 +546,7 @@ function render() {
 function subtabs(tab, parts, q) {
   const g = q.get('g') || 'all', sv = q.get('s') || 'all';
   const SUB = {
-    schedule: [['예정 경기', '#/schedule', !parts[1] && q.get('view') !== 'results'], ['스크림', '#/schedule/scrims', parts[1] === 'scrims'], ['지난 결과', '#/schedule?view=results', !parts[1] && q.get('view') === 'results'], ['게임 다시보기', '#/schedule/replay', parts[1] === 'replay']],
+    schedule: [['예정 경기', '#/schedule', !parts[1] && q.get('view') !== 'results'], ['LIVE 관전', '#/schedule/watch', parts[1] === 'watch'], ['스크림', '#/schedule/scrims', parts[1] === 'scrims'], ['지난 결과', '#/schedule?view=results', !parts[1] && q.get('view') === 'results'], ['게임 다시보기', '#/schedule/replay', parts[1] === 'replay']],
     standings: champsMain()
       ? (() => { const past = parts[1] === 'past' || (champsWait() && !parts[1] && lcqEvents().some((e) => e.region === q.get('r'))); return [['챔피언십', '#/standings', !past], ['이전 결과', '#/standings/past', past]]; })()
       : intlCurrent()
@@ -550,6 +558,11 @@ function subtabs(tab, parts, q) {
     streams: [['전체', '#/streams', sv === 'all'], ...(C.streamsUrl ? [['방송 중·영상', '#/streams?s=live', sv === 'live'], ...(povOn() || sv === 'pov' ? [['개인화면', '#/streams?s=pov', sv === 'pov']] : [])] : []), ['ALGS 멀티뷰', '#/streams?s=mv', sv === 'mv'], ['공식 중계', '#/streams?s=official', sv === 'official'], ['선수·코치', '#/streams?s=players', sv === 'players'], ...(A.streams.creators?.length ? [['스트리머', '#/streams?s=creators', sv === 'creators']] : [])],
     rules: [['전체', '#/rules', sv === 'all'], ['영상', '#/rules?s=video', sv === 'video'], ['대회 방식', '#/rules?s=format', sv === 'format'], ['점수·포인트', '#/rules?s=points', sv === 'points']],
   }[tab];
+  if (tab === 'standings') {
+    const active = parts[1] === 'sim';
+    if (active) for (const item of SUB) item[2] = false;
+    SUB.splice(1, 0, ['진출 계산기', '#/standings/sim', active]);
+  }
   if (!SUB) return { html: '', cur: '' };
   const cur = (SUB.find((x) => x[2]) || [])[0] || '';
   return { cur, html: `<nav class="subtabs" aria-label="세부 메뉴"><div class="subtabs-in">${SUB.map(([n, h, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${esc(n)}</a>`).join('')}</div></nav>` };
@@ -736,7 +749,7 @@ function home() {
   const upList = `<div class="up-list">${upMix.map((o) => o.h()).join('') || '<p class="empty">예정된 경기가 없습니다.</p>'}</div>`;
   const modeBar = `<div class="mode-bar">${modeSwitch()}${opt.mode === 'custom' ? `<a class="more" href="#/teams/pick">${opt.fav.length ? '응원 팀 바꾸기' : '응원 팀 고르기'}</a>` : ''}</div>`;
   if (opt.mode === 'custom' && !opt.fav.length) return modeBar + `<section class="sec"><h1 class="title">내 응원 팀</h1>${favPicker()}</section>`;
-  return `${modeBar}${liveStrip()}${nextCard(upcoming)}${seasonEnd()}${evHome}${showFlow ? `<section class="sec flow-sec" aria-labelledby="h-up">
+  return `${modeBar}${upcoming.some(onAir) ? '<a class="arena-enter" href="#/schedule/watch">LIVE 관전</a>' : ''}${liveStrip()}${nextCard(upcoming)}${seasonEnd()}${evHome}${showFlow ? `<section class="sec flow-sec" aria-labelledby="h-up">
       <div class="sec-head"><h2 class="h2" id="h-up">${esc(ko(A.intl.name, EVENT_KO))} 진출 구조</h2><a class="more" href="#/standings">전체 순위</a></div>
       <div class="flow-grid"><div>${spoil(bracketFlow(B), intlKey(), '진출 결과')}</div><div><h3 class="h3 up-h">다가오는 경기</h3>${upList}<a class="more" href="#/schedule">경기 전체</a></div></div>
     </section>` : ''}
@@ -1385,7 +1398,7 @@ function matchItem(s, o = {}) {
   const state = o.cd ? '' : seriesState(s);
   // 경기 탭(o.cd): 이름이 '매치 포인트 결승'이면 '매치 포인트' 표, 관심 팀 줄이 있으면 '한국' 표는 겹쳐서 뺀다
   const nm = ko(s.name, PHASE_KO), krLine = o.cd && !s.results?.length && krIn(lineup).length;
-  const tags = [s.mp && !(o.cd && /매치 포인트/.test(nm)) ? '<span class="tag mp">매치 포인트</span>' : '', s.live ? `<span class="tag live">LIVE</span> ${gameNow(s)}${watchBtn(s.region)}` : '', s.liveFinal ? '<span class="tag">공식 결과 반영</span>' : '', isKrSeries(s) && !krLine ? `<span class="tag kr">${ML().tag}</span>` : ''].join(' ');
+  const tags = [s.mp && !(o.cd && /매치 포인트/.test(nm)) ? '<span class="tag mp">매치 포인트</span>' : '', onAir(s) ? `<a class="tag live" href="#/schedule/watch?s=${encodeURIComponent(s.id)}">LIVE 관전</a> ${gameNow(s)}${watchBtn(s.region)}` : '', s.liveFinal ? '<span class="tag">공식 결과 반영</span>' : '', isKrSeries(s) && !krLine ? `<span class="tag kr">${ML().tag}</span>` : ''].join(' ');
   let res = '';
   if (s.results?.length) {
     const top = s.results[0];
@@ -1473,6 +1486,16 @@ function replayView(q) {
     </section>`;
 }
 function schedule(parts, q) {
+  if (parts[1] === 'watch') return watchView(A,q,{
+    now: now(), frozen: FROZEN, follow: isKrSeries, game: gameNow, broadcast: watchBtn,
+    priority: sh => mainTeam()?.short === sh ? 3 : opt.fav.includes(team(sh)?.id) ? 2 : isF(sh) ? 1 : 0,
+    chips: s => focusChips(seriesLineup(s)), protect: (html,s) => spoil(html,seriesKey(s),'경기 결과'),
+    games: (s,sh) => {
+      if (FROZEN) return [];
+      const by = watchGames(s), id = team(sh)?.id || A.xteams?.[sh]?.id;
+      return Object.entries(by).filter(([,g]) => id && g.st === 'completed' && g.t[id]).map(([n,g]) => [Number(n),g.t[id]]);
+    },
+  });
   if (parts[1] === 'scrims') return scrimsView(A.scrims, q, { teams: A.teams, favorites: opt.fav, teamLink, spoil, now: FROZEN ? Date.parse(A.generated) : Date.now() });
   if (parts[1] === 'replay') return replayView(q);
   return scheduleView(q, {
@@ -1486,7 +1509,16 @@ function schedule(parts, q) {
 function finalsFirstTab() { const B = A.intl ? bracket() : null; return !!B?.f?.s && (B.f.status === 'live' || B.f.status === 'completed'); }
 // 진행 중인 국제전: 결승이 끝나기 전까지. 끝나면 순위 탭은 다음 대회(LCQ)로 넘어가고, 이 대회는 '이전 결과'로 간다
 function intlCurrent() { if (!A.intl?.eventId) return false; return bracket()?.f?.status !== 'completed'; }
+const simState = {};
+function simLink(s) {
+  return s && scenarioRule(s,A.season) && (s.live || s.status === 'live' || s.status === 'completed')
+    ? `<a class="sim-link" href="#/standings/sim?s=${encodeURIComponent(s.id)}">진출 계산기</a>` : '';
+}
 function standings(parts, q) {
+  if (parts[1] === 'sim') return simulator(A, q, {
+    state: simState, favorite: short => opt.fav.includes(team(short)?.id) || short === mainTeam()?.short,
+    protect: (html,s,cp) => spoil(html, s ? seriesKey(s) : cp ? intlKey() : null, '경기 결과'),
+  });
   if (parts[1] === 'past') return pastView(q);
   // 대기 중 예전 LCQ 주소(…/standings?r=emea&m=f, 공유 링크 포함)는 이전 결과의 LCQ 로
   if (champsWait() && !parts[1] && lcqEvents().some((e) => e.region === q.get('r'))) { const q2 = new URLSearchParams(q); q2.set('e', 'lcq'); return pastView(q2); }
@@ -1799,7 +1831,7 @@ function stageMatch(B, st) {
   const from = st.from || (flow ? flow.map(([k, a, b]) => `<span>${esc(`${B[k].tab} ${a}~${b}위`)}</span>`).join(' + ') : '');
   const rule = st.key === 'f' ? `매치 포인트 ${x?.mpThreshold || 50}점 도달 후 게임 1위를 하면 우승${st.top ? ` · 상위 ${st.top}팀 챔피언십 진출` : ''}` : st.cut ? `1~${st.cut}위 → ${st.up} · ${st.cut + 1}~${st.n}위 → ${st.down}` : '';
   const main = `<section class="sec lcq-m"><div class="bk-stage-h"><h2 class="h2">${x?.id ? olink(officialUrl(x), esc(st.ko)) : esc(st.ko)}</h2> ${tag}${x?.mp ? ' <span class="tag mp">매치 포인트</span>' : ''}<span class="when">${esc(stWhen(st))}</span></div>
-    ${from || rule ? `<p class="bk-rule lcq-rule">${from ? `<span>출전: ${from}</span>` : ''}${rule ? `<span>${esc(rule)}</span>` : ''}</p>` : ''}${stageGrid(B, st)}</section>`;
+    ${from || rule ? `<p class="bk-rule lcq-rule">${from ? `<span>출전: ${from}</span>` : ''}${rule ? `<span>${esc(rule)}</span>` : ''}</p>` : ''}${simLink(x)}${stageGrid(B, st)}</section>`;
   const poi = poiSection(B, st);
   // 넓은 화면(본문 1160px 이상)에서는 점수표 왼쪽, POI 지도 오른쪽 (CSS 컨테이너 쿼리). 좁으면 지금처럼 위아래
   return poi ? `<div class="st-split"><div class="st-split-in">${main}${poi}</div></div>` : main;
@@ -2247,7 +2279,7 @@ function stageTable(st) {
       <div class="lineup-grid">${ts.map((r) => `<span class="lu ${rowCls(r)}">${krDot(r.kr, r.short)}${teamLink(r.short)}${coachBadge(r.kr, r.short)}<small>${r.g ? esc(r.g.label) : ''}</small></span>`).join('')}</div>`;
   } else body = '<p class="empty">앞 단계가 끝나면 출전 팀이 정해집니다.</p>';
   const rule = st.cut ? `<p class="bk-rule">상위 ${st.cut}팀 ${esc(st.up)} · 하위 ${st.n - st.cut}팀 ${esc(st.down)}</p>` : st.key === 'f' ? `<p class="bk-rule">매치 포인트 ${x?.mpThreshold || 50}점 도달 후 게임 1위를 하면 우승${st.top ? ` · 상위 ${st.top}팀 챔피언십 진출` : ''}</p>` : '';
-  return `<div class="bk-stage ${st.status}">${top}${rule}${body}</div>`;
+  return `<div class="bk-stage ${st.status}">${top}${rule}${simLink(x)}${body}</div>`;
 }
 
 /* ---------- 포인트 ---------- */
@@ -3699,6 +3731,9 @@ function streams(parts, q) {
 
 /* ---------- 이벤트 연결 ---------- */
 function bind() {
+  const watchSeries = document.getElementById('watchSeries');
+  if (watchSeries) watchSeries.onchange = () => { location.hash = '/schedule/watch?s=' + encodeURIComponent(watchSeries.value); };
+  bindSimulator(app, simState, render, () => standings(['standings', 'sim'], parseHash().q), I.tree);
   app.querySelectorAll('[data-player-follow]').forEach(b => b.onclick = () => {
     const person = directory()[Number(b.dataset.playerFollow)];
     if (!person) return;
