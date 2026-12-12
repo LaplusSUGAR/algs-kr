@@ -22,6 +22,7 @@ const slug = (x) => String(x || '').toLowerCase().replace(/['’]/g, '').replace
 // ---------- 공유 페이지 목록 ----------
 const PAGES = [ // [화면 경로, 제목, 설명]
   ['schedule', '경기 일정·결과', 'ALGS 예정 경기와 지난 결과, 게임 다시보기를 한국 팀 중심으로 확인합니다.'],
+  ['schedule/scrims', '스크림', '연습 경기 일정과 참가 팀, 확인된 결과를 살펴봅니다.'],
   ['schedule/replay', '게임 다시보기', '경기별 게임 결과로 탈락 순서를 재생해 봅니다.'],
   ['standings', '순위', '진행 중인 국제전·LCQ 순위와 진출선, 조 편성, POI 드래프트를 확인합니다.'],
   ['standings/finals', '결승', 'ALGS 국제전 결승 진행 상황과 순위를 확인합니다.'],

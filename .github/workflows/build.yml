@@ -73,6 +73,9 @@ jobs:
       - name: LCQ POI 드래프트
         continue-on-error: true
         run: node scripts/poi-maps.mjs
+      - name: 스크림 일정 (6시간마다, 실패하면 이전 자료 유지)
+        continue-on-error: true
+        run: node scripts/fetch-scrims.mjs
       - name: 병합·빌드
         run: node scripts/build-data.mjs
       - name: 규칙 파일(config/rules)과 실제 데이터 대조 (어긋나도 멈추지 않고 경고만)

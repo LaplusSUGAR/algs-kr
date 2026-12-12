@@ -10,6 +10,7 @@ ALGS(Apex Legends Global Series) 결과를 한국 팀 중심으로 보여주는 
 | --- | --- |
 | `#/` | 한국 팀 카드, CP 순위 위의 한국 팀 위치, 한국 선수 소속 팀, 진행 중 국제전 요약, 다가오는 경기, 시즌 일정 |
 | `#/schedule` | 예정/결과, 한국 팀 경기만 보기, 시리즈별 1위와 한국 팀 결과, 국제전 전체 결과 |
+| `#/schedule/scrims` | 스크림 일정, 한국 관련·응원 팀 필터, 출처가 확인된 결과 |
 | `#/standings` | 진행 중 국제전 단계 순위와 진출선, LCQ(지역별 · 경기별 탭), `#/standings/champs` 챔피언십(조 편성 · 조별 리그 6경기 · 조별 순위 · 브래킷 · 결승 탭, 앞 단계 결과로 다음 단계 칸 자동 배정) |
 | `#/points/cp` | 챔피언십 포인트 (팀/선수, 지역 필터, 32위 직행선, 합산 선수 펼치기) |
 | `#/points/pl` | 지역별 프로리그 포인트 (Split 1/2, 최종/정규 시즌 정렬, 진출선) |
@@ -81,6 +82,27 @@ worker/live-worker.js → /live.json     (선택: 방문자가 많아지면 서�
 - 시즌에 묶인 설정은 그 시즌에만 쓴다: `config/season.json`은 `slug`가 메인 시즌과 같을 때만 이름·일정표 장소·규정 영상과 링크를 쓰고, 다르면 일정표를 공식 대회 목록에서 만든다(날짜·이름·공식 링크). `config/overrides.json`은 `season`이 같을 때만 로스터 이동·대체 출전·LCQ 시각 보정·2부 팀 이름 변경을 쓴다. 점수표·방송·직행 자리 수는 그대로 쓰므로 새 시즌 규정이 바뀌면 고친다.
 - Split도 스스로 넘어간다: 시작 14일 전을 지난 가장 늦은 Split을 최신으로 쓰고(출전 팀 명단이 아직 없으면 앞 Split 유지), CP 순위·동률 기준·프로리그 일정·Liquipedia 페이지 이름(`Apex_Legends_Global_Series/<연도>/Split_<n>/…`)이 그 Split을 따른다.
 - 강제로 고르기: 저장소 Settings → Variables에 `ALGS_SEASON = year-6`(시즌 slug). 전환 시점을 바꾸려면 `ALGS_SEASON_LEAD_DAYS`(기본 14).
+
+## 스크림 센터
+
+빌드에서 `npm run fetch:scrims`로 6시간마다 [The Drop](https://apexdrop.gg/schedule)의 SCRIM 행을 `raw/scrims.json`에 수집한다. 실패하면 이전 자료를 남기고, 24시간이 지나면 화면에 안내한다. 두 시각 후보가 한 시간 차이이고 한국 날짜가 같으면 날짜만 사용한다. 마운틴 타임과 UTC 시각이 일치해도 잠정 시각으로 표시한다. 공식 일정, CP와 알림에는 넣지 않는다.
+
+일정 출처에는 참가 명단·개별 결과가 없다. 별도로 확인한 자료만 선택 파일 `config/scrims.json`에 아래 형식으로 연결할 수 있다. 키는 수집된 일정의 id이며, 팀은 현재 약칭을 쓴다. 예시 값은 가상이다.
+
+```json
+{"season":"year-6","matches":{"경기id":{"source":"https://example.org/results","participants":["T1","T2"],"results":[{"short":"T1","rank":1,"points":41},{"short":"T2","rank":2,"points":35}]}}}
+```
+
+명단만 확인했으면 results를 생략한다. 확인된 경기 결과가 있으면 결과 탭에만 표시한다. 지난 일정은 뒤늦게 결과를 연결할 수 있도록 같은 시즌 원본에 보관한다.
+
+### 스크림 일정 검증 (개발용)
+
+`npm run check:scrims`는 [The Drop 공개 일정표](https://apexdrop.gg/schedule)의 SCRIM 행만 읽어 지역·대진과 시각 후보를 출력한다. 운영 빌드와 분리되어 있고 파일을 갱신하지 않는다.
+
+- `provisional`은 화면의 MT(America/Denver)와 UTC가 일치한 후보이며 주최 측 확정은 아니다.
+- `time-conflict`는 두 시각이 달라 시작 시각을 비운다. `unverified`는 시간 정보가 누락되거나 모호한 경우다. 이때 `candidateKst`는 검증용으로만 사용한다.
+- 2026-12-13 확인한 12월 14~18일 국제 스크림 9건은 모두 1시간 차이가 있었다. [EEC 일정](https://eternalesports.club/pro/calendar)과 교차 확인하기 전에는 시간 알림을 보내지 않는다.
+- 참가 명단과 결과는 별도 근거가 필요하다. 조 편성만으로 한국 팀 출전이나 불참을 단정하지 않는다. [스크림 안내 사례](https://www.reddit.com/r/CompetitiveApex/comments/1yiaysm/year_6_championship_scrims_december_11_2026/)에서는 시작 직전 명단이 정해진다. [Overstat](https://overstat.gg/)의 일반 HTML에서는 결과를 확인할 수 없었다.
 
 ## 갱신 주기
 

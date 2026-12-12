@@ -31,6 +31,23 @@
 
   // ---------------- 사전 ----------------
   const D = [
+    ["응원 팀", "応援チーム", "Favorites"],
+    ["스크림","スクリム","Scrims"],
+    ["전체 일정","全日程","All dates"],
+    ["확인된 결과","確認済み結果","Verified results"],
+    ["국제 스크림","国際スクリム","International scrims"],
+    ["잠정","暫定","Provisional"],
+    ["마지막 확인","最終確認","Last checked"],
+    ["날짜 미정","日付未定","Date TBD"],
+    ["참가 명단 미확인","参加チーム未確認","Participants unconfirmed"],
+    ["근거 보기","出典を見る","View source"],
+    ["출처가 확인된 결과가 아직 없습니다.","確認済みの結果はまだありません。","No verified results yet."],
+    ["팀 탭에서 응원 팀을 먼저 선택해 주세요.","チームタブで応援チームを選んでください。","Choose a favorite in Teams first."],
+    ["참가가 확인된 경기가 없습니다. 명단 미확인은 불참을 뜻하지 않습니다.","参加が確認された試合はありません。未確認は不参加を意味しません。","No confirmed appearances yet. Teams may still be playing."],
+    ["등록된 스크림 일정이 없습니다.","スクリムの予定はありません。","No scrims scheduled."],
+    ["연습 경기입니다. 공식 순위와 포인트에는 반영되지 않습니다.","練習試合です。公式順位とポイントには反映されません。","Practice matches do not count toward official standings or points."],
+    ["마지막 확인 후 하루가 지났습니다. 최신 일정은 출처에서 확인하세요.","最終確認から1日以上経過しました。最新の日程は出典をご確認ください。","Last checked over a day ago. Check the source for updates."],
+    ["출처의 시각 표기가 서로 달라 시작 시간을 보류했습니다. 날짜는 한국 시간 기준입니다.","出典の時刻が一致しないため開始時刻は未定です。日付は日本時間です。","Start times are hidden because the source lists conflicting times. Dates use KST."],
     // 메뉴·공통
     ['홈', 'ホーム', 'Home'], ['경기', '試合', 'Matches'], ['순위', '順位', 'Standings'], ['포인트', 'ポイント', 'Points'], ['팀', 'チーム', 'Team'], ['방송', '配信', 'Streams'], ['규칙', 'ルール', 'Rules'],
     ['본문 바로가기', '本文へ移動', 'Skip to content'], ['주 메뉴', 'メインメニュー', 'Main menu'], ['세부 메뉴', 'サブメニュー', 'Sub menu'],

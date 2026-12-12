@@ -34,6 +34,15 @@ function tournament() {
       timeline: [{ key: 'champs', start: '2027-01-28', end: '2027-01-31', where: 'LAN' }] },
     teams: Object.fromEntries(cp.map(team => [team.short, team])),
     champsSeeds: seeds, cp, lcq, series: [...finals, ...series],
+    scrims: {
+      checked: '2026-12-01T00:00:00Z', source: 'https://example.org/',
+      rows: [
+        { id: 'a', matchup: 'AvB', status: 'time-conflict', region: 'INTERNATIONAL', participants: ['T3','T1'] },
+        { id: 'b', matchup: 'CvD', region: 'INTERNATIONAL', participants: ['T2'] },
+        { id: 'c', matchup: 'TBD', region: 'INTERNATIONAL' },
+        { id: 'd', matchup: 'Winner Round', region: 'INTERNATIONAL', results: [{ short: 'T2', rank: 1, points: 44 }] },
+      ],
+    },
     kr: [], pl: {}, past: [], cpEvents: [], extras: [], xteams: {}, streams: [],
   };
 }
@@ -214,6 +223,23 @@ for (const width of [390, 1366]) {
     await page.locator('.sch-dates a').first().click();
     await page.waitForSelector('.sch-dates a:first-child[aria-current="date"]');
     assert.equal(await page.locator('.match').count(), 5);
+    await page.evaluate(() => localStorage.setItem('algskr.spoiler', 'true'));
+    await page.goto('http://localhost/?scrims#/schedule/scrims');
+    await page.waitForSelector('.sc-card');
+    const cards = page.locator('.sc-card');
+    assert.equal(await cards.count(), 3);
+    assert.equal(await page.locator('.sc-tbd').count(), 3);
+    assert.equal(await page.locator('.sc-star').count(), 2);
+    await page.locator('.sc-center a[href$="show=kr"]').click();
+    await page.waitForSelector('.sc-center a[href$="show=kr"][aria-current=true]');
+    assert.equal(await cards.count(), 1);
+    await page.locator('.sc-center a[href$="show=fav"]').click();
+    await page.waitForSelector('.sc-center a[href$="show=fav"][aria-current=true]');
+    assert.equal(await cards.count(), 2);
+    await page.locator('.sc-center a[href$="show=scores"]').click();
+    await page.locator('.sc-card .spoil-btn').click();
+    await page.waitForSelector('.sc-results:not(.spoil-hidden *)');
+    assert.equal(await page.locator('.sc-results tbody td:last-child').innerText(), '44');
     assert.deepEqual(errors, []);
   });
 }

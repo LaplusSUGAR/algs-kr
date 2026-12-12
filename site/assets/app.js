@@ -2,6 +2,7 @@
 import { loadSeason, createVersionPoller } from './modules/data.js';
 import { store } from './modules/storage.js';
 import { parseHash, qsLink, sharePath } from './modules/router.js';
+import { scrimsView } from './modules/scrims.js';
 import { SCH_REG, scheduleView } from './modules/schedule.js';
 import { createReplay } from './modules/replay.js';
 import { esc, dayKey, hhmm, dayLabel, dateTime, sTime, fmt, REGION, PHASE_KO, EVENT_KO, ko } from './modules/format.js';
@@ -525,7 +526,7 @@ function render() {
 function subtabs(tab, parts, q) {
   const g = q.get('g') || 'all', sv = q.get('s') || 'all';
   const SUB = {
-    schedule: [['예정 경기', '#/schedule', parts[1] !== 'replay' && q.get('view') !== 'results'], ['지난 결과', '#/schedule?view=results', parts[1] !== 'replay' && q.get('view') === 'results'], ['게임 다시보기', '#/schedule/replay', parts[1] === 'replay']],
+    schedule: [['예정 경기', '#/schedule', !parts[1] && q.get('view') !== 'results'], ['스크림', '#/schedule/scrims', parts[1] === 'scrims'], ['지난 결과', '#/schedule?view=results', !parts[1] && q.get('view') === 'results'], ['게임 다시보기', '#/schedule/replay', parts[1] === 'replay']],
     standings: champsMain()
       ? (() => { const past = parts[1] === 'past' || (champsWait() && !parts[1] && lcqEvents().some((e) => e.region === q.get('r'))); return [['챔피언십', '#/standings', !past], ['이전 결과', '#/standings/past', past]]; })()
       : intlCurrent()
@@ -1459,6 +1460,7 @@ function replayView(q) {
     </section>`;
 }
 function schedule(parts, q) {
+  if (parts[1] === 'scrims') return scrimsView(A.scrims, q, { teams: A.teams, favorites: opt.fav, teamLink, spoil, now: FROZEN ? Date.parse(A.generated) : Date.now() });
   if (parts[1] === 'replay') return replayView(q);
   return scheduleView(q, {
     series: A.series, extrasUpcoming, isKrSeries, isKrExtra, timedItems,

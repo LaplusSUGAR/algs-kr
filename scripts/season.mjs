@@ -132,9 +132,9 @@ export const REGION_PAGE = { 'apac-n': 'APAC_North', 'apac-s': 'APAC_South', eme
 // 메인 시즌이 바뀔 때 한 번 부른다. 지난 시즌의 원본·설정·기록을 archive/<시즌>/ 에 복사하고,
 // 마지막으로 만든 화면 데이터를 site/data/seasons/<시즌>.js 로 얼린다(주소에 ?y=<시즌>을 붙이면 그 시즌 화면).
 // 그리고 시즌에 묶인 작업 파일을 비워 새 시즌이 빈 상태에서 시작하게 한다.
-const RESET = ['raw/algs/matchcounts.json', 'raw/lp/lcq.json', 'raw/lp/teams-src.json', 'raw/lp/squads.json',
+const RESET = ['raw/scrims.json', 'raw/algs/matchcounts.json', 'raw/lp/lcq.json', 'raw/lp/teams-src.json', 'raw/lp/squads.json',
   'raw/lp/placements.json', 'raw/lp/matches.json', 'raw/rosters/state.json', 'logs/roster-changes.json', 'logs/roster-changes.md'];
-const KEEP = ['raw/algs/snapshot.json', ...RESET, 'config/season.json', 'config/overrides.json', 'config/players.json'];
+const KEEP = ['raw/algs/snapshot.json', ...RESET, 'config/scrims.json', 'config/season.json', 'config/overrides.json', 'config/players.json'];
 export function archiveSeason(prev, at = new Date().toISOString()) {
   const slug = prev.seasonSlug;
   if (!slug) return false;

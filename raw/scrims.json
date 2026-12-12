@@ -1,0 +1,78 @@
+{
+  "season": "year-6",
+  "checked": "2026-12-12T16:03:13.432Z",
+  "rows": [
+    {
+      "id": "059a2d48",
+      "region": "INTERNATIONAL",
+      "matchup": "AvB (+CvD)",
+      "day": "2026-12-15",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "1f96f3c7",
+      "region": "INTERNATIONAL",
+      "matchup": "CvD (+AvB)",
+      "day": "2026-12-15",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "250f3add",
+      "region": "INTERNATIONAL",
+      "matchup": "BvD (+AvC)",
+      "day": "2026-12-16",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "4e5a475a",
+      "region": "INTERNATIONAL",
+      "matchup": "AvC (+BvD)",
+      "day": "2026-12-16",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "6f7d608a",
+      "region": "INTERNATIONAL",
+      "matchup": "BvC (+AvD)",
+      "day": "2026-12-17",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "bb14574d",
+      "region": "INTERNATIONAL",
+      "matchup": "AvD (+BvC)",
+      "day": "2026-12-17",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "d79e2b45",
+      "region": "INTERNATIONAL",
+      "matchup": "Winner Round",
+      "day": "2026-12-18",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "61841666",
+      "region": "INTERNATIONAL",
+      "matchup": "Elim Round",
+      "day": "2026-12-18",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "beb3c139",
+      "region": "INTERNATIONAL",
+      "matchup": "Match Point",
+      "day": "2026-12-19",
+      "start": null,
+      "status": "time-conflict"
+    }
+  ]
+}

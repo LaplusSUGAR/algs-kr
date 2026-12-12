@@ -6,6 +6,7 @@
 //   - 선수 국적(한국 판별): 공식 API country
 //   - Challenger Circuit·LCQ 참가 명단: Liquipedia 위키 원문(raw/lp/lcq.json, teams-src.json)
 //   - 수동 보정: config/overrides.json (팀 한글명, 색, 한국 판정 강제 등)
+import { scrimData } from './fetch-scrims.mjs';
 import { unpackIds } from '../site/assets/modules/data.js';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -605,6 +606,7 @@ const data = {
   generated: new Date().toISOString(),
   sources: { algs: algs.fetchedAt, lp: lpPlacements?.fetchedAt || null, lpLcq: lpLcq?.fetchedAt || null },
   seasonId: algs.seasonId,
+  scrims: scrimData(readJson('raw/scrims.json'), readJson('config/scrims.json'), seasonSlug),
   season, meta,
   // 지난 시즌(얼려 둔 화면 데이터, 주소 ?y=<slug>)과 다음 시즌 예고
   seasons: readJson('site/data/seasons/index.json', []).filter(x => x.file && x.slug !== seasonSlug).map(({ slug, name, from, to }) => ({ slug, name, from, to })),
