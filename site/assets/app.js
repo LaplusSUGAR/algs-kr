@@ -836,7 +836,7 @@ function nextCard(upcoming) {
   const days = calDays(first.start);
   const big = live ? 'LIVE' : days <= 0 ? '오늘' : `D-${days}`;
   // 공식 출전 명단이 나오기 전의 챔피언십 조별 리그는 사이트 계산 조로 관심 팀을 보여 준다
-  const rows = set.map((s) => { const fs = seriesLineup(s).filter(isF); return `<li><b>${esc(ko(s.name, PHASE_KO))}${s.live ? ` ${gameNow(s)}` : ''}</b>${fs.length ? `<span class="nx-teams">${fs.slice(0, 4).map((sh) => `<a class="nx-chip ${CAT[krOf(sh)] || ''}" href="#/teams/${encodeURIComponent(sh)}">${esc(sh)}</a>`).join('')}${fs.length > 4 ? `<small>+${fs.length - 4}</small>` : ''}</span>` : ''}</li>`; }).join('');
+  const rows = set.map((s) => `<li><b>${esc(ko(s.name, PHASE_KO))}${s.live ? ` ${gameNow(s)}` : ''}</b>${focusChips(seriesLineup(s))}</li>`).join('');
   return `<section class="nx${live ? ' live' : ''}" aria-labelledby="h-nx">
     <div class="nx-top"><h2 id="h-nx"><span>${live ? '진행 중' : '다음 경기'}</span> · <span>${esc(ko(first.event, EVENT_KO))}</span> <span>${esc(REGION[first.region] || '')}</span></h2>${live ? watchBtn(first.region) : ''}</div>
     <div class="nx-when"><strong>${big}</strong><span><b>${esc(dayLabel(dayKey(first.start)))}</b><b${first.timeTbd ? ' class="tbd"' : ''}>${first.timeTbd ? '시간 미정' : `${esc(hhmm(first.start))} <small class="nx-tz">${esc(TZL)}</small>`}</b>${live || first.timeTbd ? '' : `<small class="nx-rel">${rt(first.start, 'rel')}</small>`}</span></div>
@@ -1081,10 +1081,18 @@ function krStageInfo(short) {
   return { text: `${last.ko} ${last.src === 'projected' ? '진출 예정' : '출전'}, ${stageState(last)}`, next: last.s };
 }
 const krStage = (short) => krStageInfo(short).text;
+function focusTeams(lineup) {
+  return krIn(lineup).sort((a, b) => (team(b)?.id === mainId()) - (team(a)?.id === mainId()));
+}
+function focusChips(lineup) {
+  const fs = focusTeams(lineup);
+  return fs.length ? `<span class="nx-teams">${fs.slice(0, 4).map((sh) => `<a class="nx-chip ${CAT[krOf(sh)] || ''}" href="#/teams/${encodeURIComponent(sh)}">${esc(sh)}</a>`).join('')}${fs.length > 4 ? `<small>+${fs.length - 4}</small>` : ''}</span>` : '';
+}
+
 // short: 경기 탭 — '출전 N팀 확정'은 모든 카드에 같아 빼고 관심 팀만 (없으면 줄 없음)
 function lineupLine(s, lineup, compact = false) {
   if (!lineup.length) return '';
-  const ks = krIn(lineup).sort((a, b) => (team(b)?.id === mainId()) - (team(a)?.id === mainId()));
+  const ks = focusTeams(lineup);
   const short = compact || !s.lineup?.length;
   if (short && !ks.length) return '';
   return `<div class="meta lineup">${short ? '' : `출전 ${s.lineup.length}팀 확정`}${ks.length ? `${short ? '' : ' · '}${ML().group} ${ks.map((sh) => `${krDot(krOf(sh), sh)}${teamLink(sh)}${outTag(sh)}${coachBadge(krOf(sh), sh)}`).join(' ')}` : ''}</div>`;
@@ -1386,10 +1394,10 @@ function isKrSeries(s) {
   krsCache.set(s, { g: RGEN, v });
   return v;
 }
-// 공식 명단이 아직 없는 챔피언십 조별 경기는 대진표와 같은 조 편성을 사용한다.
+// 공식 명단이 아직 없으면 조 편성과 앞 라운드 결과로 채운 대진표를 사용한다.
 function seriesLineup(s) {
   if (s.lineup?.length) return s.lineup;
-  if (s.results?.length || s.status === 'completed' || !s.eventSlug?.startsWith('champs') || s.phase !== 'Group Stage') return [];
+  if (s.results?.length || s.status === 'completed' || !s.eventSlug?.startsWith('champs')) return [];
   return champsBracketR().list.find((stage) => stage.s?.id === s.id)?.teams || [];
 }
 function isKrSeries0(s) {
@@ -1766,7 +1774,7 @@ function lcqGroups(B) {
 // 일정표 (LCQ·챔피언십 조 편성 탭)
 const schedTable = (B) => `<section class="sec" aria-labelledby="h-st-sch"><h2 class="h2" id="h-st-sch">일정</h2>
   <div class="tbl-wrap"><table class="tbl lcq-sch"><thead><tr><th>경기</th><th>시각</th><th class="r">게임</th><th class="r">상태</th></tr></thead><tbody>
-  ${B.list.map((st) => `<tr class="${st.status === 'live' ? 'live' : st.status === 'completed' ? 'done' : ''}"><td class="sn"><a href="${qsLink(B.base, B.q, { m: st.key })}">${esc(st.ko)}</a></td><td class="num sw">${esc(stWhen(st))}</td><td class="r sg">${st.key === 'gs' ? '' : gameCount(st.s, st.key === 'f')}</td><td class="r small ss">${esc(stageState(st))}</td></tr>`).join('')}
+  ${B.list.map((st) => `<tr class="${st.status === 'live' ? 'live' : st.status === 'completed' ? 'done' : ''}"><td class="sn"><a href="${qsLink(B.base, B.q, { m: st.key })}">${esc(st.ko)}</a>${B.kind === 'champs' && st.key !== 'gs' ? focusChips(st.teams) : ''}</td><td class="num sw">${esc(stWhen(st))}</td><td class="r sg">${st.key === 'gs' ? '' : gameCount(st.s, st.key === 'f')}</td><td class="r small ss">${esc(stageState(st))}</td></tr>`).join('')}
   </tbody></table></div></section>`;
 
 // 점수창의 진행 상황: 'N매치 진행 중'(게임 중) / 'N매치 완료'(게임 사이·끝) — 게임별 상태를 아직 모르면 'N게임째'
@@ -2194,6 +2202,10 @@ const gsDay = (i, n) => { const D = CH_GS_DAYS; if (!D?.length) return i < n / 2
 const addDay = (ymd, n) => { const d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const champsSeries = () => A.series.filter((s) => (s.eventSlug || '').startsWith('champs'));
 const champsNow = () => intlCurrent() && /champs/.test(A.intl?.slug || '');
+function completeStandings(rows, size) {
+  return rows?.length === size && rows.every((r) => r.short && Number.isInteger(r.pos) && r.pos >= 1 && r.pos <= size)
+    && new Set(rows.map((r) => r.pos)).size === size && new Set(rows.map((r) => r.short)).size === size;
+}
 function champsBracket() {
   const tl = champsTimeline();
   const ss = champsSeries();
@@ -2205,10 +2217,12 @@ function champsBracket() {
   const offGs = ss.filter((x) => /^Group [A-D] vs [A-D]$/.test(x.name)).sort((a, b) => a.start.localeCompare(b.start));
   // 시작 전: 조별 리그 시리즈마다 공식 출전 명단이 나와 있으면 거기서 조를 읽는다 (A조 팀 = 'A vs …' 경기에만 나오는 팀)
   const lineG = (() => {
-    if (off || offGs.length < 3 || offGs.some((x) => !x.lineup?.length)) return null;
+    if (off || offGs.length < 3 || offGs.some((x) => new Set(x.lineup).size !== 20)) return null;
     const m = new Map();
     for (const x of offGs) { const gs = x.name.match(/^Group ([A-D]) vs ([A-D])$/).slice(1); for (const sh of x.lineup) m.set(sh, (m.get(sh) || GROUPS).filter((g) => gs.includes(g))); }
-    return [...m.values()].every((g) => g.length === 1) ? m : null;
+    if (m.size !== raw.length || !raw.every((t) => m.get(t.short)?.length === 1)) return null;
+    const assigned = [...m.values()].map(([group]) => group);
+    return GROUPS.every((group) => assigned.filter((g) => g === group).length === 10) ? m : null;
   })();
   const offG = (sh) => off?.find((r) => r.short === sh)?.group || lineG?.get(sh)?.[0];
   const seeds = raw.map((t) => (t.tbd ? t : { ...t, group: offG(t.short) || t.group }));
@@ -2239,7 +2253,10 @@ function champsBracket() {
     rows = vals.sort((a, b) => b.pts - a.pts || gameTie(ser, gid(a.short), ser, gid(b.short)) || b.kills - a.kills || (seed(a.short)?.n ?? 999) - (seed(b.short)?.n ?? 999)).map((o, i) => ({ ...o, pos: i + 1, kr: krOf(o.short) }));
     computed = true;
   }
-  const gsDone = gsl.length > 0 && gsl.every((st) => st.status === 'completed');
+  // 완료 상태가 결과보다 먼저 도착할 수 있다. 누락된 점수를 0으로 간주해 진출 팀을 배정하지 않는다.
+  const gsDone = gsl.length === CH_GS.length && gsl.every((st) => st.status === 'completed');
+  const completeGroups = !computed || (gsl.every((st) => completeStandings(st.s?.results, st.n))
+    && seeds.every((t) => gsl.filter((st) => st.s.results.some((r) => r.short === t.short)).length === GROUPS.length - 1));
   const gs = { key: 'gs', ko: '조별 리그 순위', tab: '조별 순위', n: 40, cut: 20, up: '승자 라운드', down: '패자 1R', computed,
     s: rows ? { results: rows, status: gsDone ? 'completed' : 'live' } : null,
     status: gsDone ? 'completed' : gsl.some((st) => st.status === 'live') ? 'live' : played.length ? 'pending' : 'none',
@@ -2249,12 +2266,16 @@ function champsBracket() {
   for (const st of gsl) B[st.key] = st;
   // 브래킷·결승
   for (const S of CH_BK) B[S.key] = stOf({ ...S, date: day(S.day) }, ss.find((y) => y.name === S.name || (S.key === 'f' && y.phase === 'Match Point Finals')));
-  const srcDone = (k) => (k === 'gs' ? gsDone && !!rows : B[k].status === 'completed');
-  const srcRes = (k) => (k === 'gs' ? rows : B[k].s?.results);
+  const qualified = new Map();
+  for (const stage of [gs, ...CH_BK.map((s) => B[s.key])]) {
+    if (stage.status !== 'completed' || (stage === gs && !completeGroups)) continue;
+    const results = stage.s?.results;
+    if (completeStandings(results, stage.n)) qualified.set(stage.key, new Map(results.map((r) => [r.pos, r.short])));
+  }
   for (const S of CH_BK) {
     B[S.key].slots = CH_FLOW[S.key].flatMap(([k, a, b]) => Array.from({ length: b - a + 1 }, (_, i) => {
-      const p = a + i, r = srcDone(k) ? srcRes(k)?.find((y) => y.pos === p) : null;
-      return { short: r?.short || null, label: `${k === 'gs' ? '조별' : B[k].tab} ${p}위` };
+      const p = a + i;
+      return { short: qualified.get(k)?.get(p) || null, label: `${k === 'gs' ? '조별' : B[k].tab} ${p}위` };
     }));
   }
   const bk = CH_BK.map((S) => B[S.key]);
@@ -2923,9 +2944,9 @@ function teamNext(short) {
     for (const x of B.list) if (x.teams?.includes(short) && x.status !== 'completed') { st = x; break; }
     if (st) return { name: `${REGION[e.region] || ''} LCQ · ${st.ko}`, when: stWhen(st), live: st.status === 'live', href: qsLink('/standings', new URLSearchParams({ r: e.region }), { m: st.key }), s: st.s };
   }
-  if (champsWait()) { // 시작 전 챔피언십: 사이트가 계산한(또는 공식) 조로 그 팀의 첫 조별 리그 경기
+  if (champsWait() || champsNow()) {
     const C = champsBracketR(), st = C.list.find((x) => x.key !== 'gs' && x.status !== 'completed' && (x.teams || []).includes(short));
-    if (st) return { name: `챔피언십 · ${st.ko}${C.official ? '' : ' (조 예상)'}`, when: stWhen(st), live: false, href: qsLink('/standings', new URLSearchParams(), { m: st.key }), s: st.s };
+    if (st) return { name: `챔피언십 · ${st.ko}${C.official ? '' : ' (조 예상)'}`, when: stWhen(st), live: st.status === 'live', href: qsLink('/standings', new URLSearchParams(), { m: st.key }), s: st.s };
   }
   const s = A.series.filter((x) => x.status !== 'completed' && (x.lineup || []).includes(short)).sort((a, b) => a.start.localeCompare(b.start))[0];
   return s ? { name: `${ko(s.event, EVENT_KO)} · ${ko(s.name, PHASE_KO)}`, when: `${dateTime(s.start)} ${TZL}`, live: !!s.live, href: officialUrl(s), ext: true, s } : null;

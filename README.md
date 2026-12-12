@@ -104,6 +104,12 @@ npm run serve      # http://localhost:5173
 npm run all        # 공식 API·Liquipedia 수집 후 빌드 (LCQ·로고 수집은 build.yml 순서 참고)
 ```
 
+### 자동 검사
+
+Node.js 22에서 `npm ci` 후 `npm test`를 실행한다. Windows는 Edge, 그 외 환경은 Chrome을 사용한다. 다른 Chromium 실행 파일은 `CHROME_PATH` 환경 변수로 지정한다.
+
+방송 Worker의 캐시 동작과 가상 40팀의 챔피언십 대진, 일정 필터, 결승 결과를 검사한다. 화면 검사는 390px와 1366px에서 실행한다. GitHub Actions의 `tests` 워크플로는 main 푸시와 PR에서 빌드와 규칙 검사도 실행한다. 규칙 불일치 경고는 로그에서 확인한다.
+
 `raw/algs/snapshot.json`에는 2026-11-01 01:00 KST에 공식 API에서 받은 실제 데이터가 들어 있어 바로 실행해 볼 수 있습니다.
 
 ## 배포
