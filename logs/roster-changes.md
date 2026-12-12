@@ -1,9 +1,23 @@
 # 로스터 변경 기록
 
-빌드(약 5분마다)가 공식 API 로스터와 Liquipedia LCQ 참가 명단을 확인해 자동으로 남기는 기록입니다. 새것이 위에 있습니다. 시각은 한국 시간(KST).
+빌드(약 5분마다)가 공식 API 로스터와 Liquipedia 이적 표·팀 명단·LCQ 참가 명단을 확인해 자동으로 남기는 기록입니다. 새것이 위에 있습니다. 시각은 한국 시간(KST).
 
 | 시각 (KST) | 종류 | 지역 | 팀 | 빠진 선수 | 들어온 선수 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | Americas | DKF (Geekay Esports) | Jxmo (2026-10-21) |  |
+| 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | Americas | DKF (Geekay Esports) | DROPPED, knoqd (2026-09-21) |  |
+| 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | EMEA | TF (Take Flyte) | PabloMinecraft2011 (2026-11-30) |  |
+| 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | APAC North | RLZ (REALIZE) | Fzr, SIZU, N1ght, simubo (2026-11-30) |  |
+| 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | APAC North | MTR (Meteor) | 983kuma, Anemone, Kuroton, Lible Ace (2026-11-27) |  |
+| 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | EMEA | BLSD (Blessed) | Sanya, MaxStrafe, Artyco (2026-11-16) |  |
+| 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | APAC North | SRL (SYRALE) | Shohei, Ail3iS, LEAH (2026-11-23) |  |
+| 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | APAC South | KKOI (KAKKOII) | wiffuu, Kisanss (2026-05-30) |  |
+| 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | APAC South | OTS (Outside) | FAFAFIF (2026-12-07) |  |
+| 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | APAC North | TIE | L1ng, Pinotr, UmichanLoveti, hikuman (2026-12-01) |  |
+| 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | Americas | URNM (Unreal Nightmare) | Qzier, Nano, bigluie (2026-10-17) |  |
+| 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | APAC South | KRS (Kirisame) | xinhai (2026-11-10) |  |
+| 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | APAC North | RID1 (RIDDLEORDER ONE) | KatsuKing, MUSCLE (2026-12-04) |  |
+| 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | APAC North | RID0 (RIDDLEORDER ZERO) | egoist (2026-12-04) |  |
 | 2026-11-23 05:31 | 자동 반영 끝 (공식 반영 또는 Liquipedia 되돌림) | EMEA | DN | Ju1cy_o |  |
 | 2026-11-23 05:31 | 자동 반영 (Liquipedia) | EMEA | DN | Ju1cy_o | ashiax |
 | 2026-11-22 22:31 | 2부 팀 명단 변경 | Americas | GC8 | wavius | KoZaGC8 |

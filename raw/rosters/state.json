@@ -3125,5 +3125,165 @@
   "FFS": "01KHPREX931TTBJDXH1AN6D121",
   "ASC3": "01KHPREWEXHYMAN629M2QBZTB8",
   "JOB": "01KTSJN9J6TVW8D1T8J1BS4MS0"
- }
+ },
+ "departures": [
+  {
+   "team": "RID0",
+   "page": "RIDDLE ZERO",
+   "out": [
+    "egoist"
+   ],
+   "in": [],
+   "date": "2026-12-04",
+   "auto": 1
+  },
+  {
+   "team": "RID1",
+   "page": "RIDDLE ONE",
+   "out": [
+    "KatsuKing",
+    "MUSCLE"
+   ],
+   "in": [],
+   "date": "2026-12-04",
+   "auto": 1
+  },
+  {
+   "team": "KRS",
+   "page": "Kirisame",
+   "out": [
+    "xinhai"
+   ],
+   "in": [],
+   "date": "2026-11-10",
+   "auto": 1
+  },
+  {
+   "team": "URNM",
+   "page": "Unreal Nightmare",
+   "out": [
+    "Qzier",
+    "Nano",
+    "bigluie"
+   ],
+   "in": [],
+   "date": "2026-10-17",
+   "auto": 1
+  },
+  {
+   "team": "TIE",
+   "page": "TIE",
+   "out": [
+    "L1ng",
+    "Pinotr",
+    "UmichanLoveti",
+    "hikuman"
+   ],
+   "in": [],
+   "date": "2026-12-01",
+   "auto": 1
+  },
+  {
+   "team": "OTS",
+   "page": "Outside",
+   "out": [
+    "FAFAFIF"
+   ],
+   "in": [],
+   "date": "2026-12-07",
+   "auto": 1
+  },
+  {
+   "team": "KKOI",
+   "page": "Kakkoii",
+   "out": [
+    "wiffuu",
+    "Kisanss"
+   ],
+   "in": [],
+   "date": "2026-05-30",
+   "auto": 1
+  },
+  {
+   "team": "SRL",
+   "page": "SYRALE",
+   "out": [
+    "Shohei",
+    "Ail3iS",
+    "LEAH"
+   ],
+   "in": [],
+   "date": "2026-11-23",
+   "auto": 1
+  },
+  {
+   "team": "BLSD",
+   "page": "Blessed",
+   "out": [
+    "Sanya",
+    "MaxStrafe",
+    "Artyco"
+   ],
+   "in": [],
+   "date": "2026-11-16",
+   "auto": 1
+  },
+  {
+   "team": "MTR",
+   "page": "Meteor",
+   "out": [
+    "983kuma",
+    "Anemone",
+    "Kuroton",
+    "Lible Ace"
+   ],
+   "in": [],
+   "date": "2026-11-27",
+   "auto": 1
+  },
+  {
+   "team": "RLZ",
+   "page": "REALIZE",
+   "out": [
+    "Fzr",
+    "SIZU",
+    "N1ght",
+    "simubo"
+   ],
+   "in": [],
+   "date": "2026-11-30",
+   "auto": 1
+  },
+  {
+   "team": "TF",
+   "page": "Take Flyte",
+   "out": [
+    "PabloMinecraft2011"
+   ],
+   "in": [],
+   "date": "2026-11-30",
+   "auto": 1
+  },
+  {
+   "team": "DKF",
+   "page": "Geekay Esports",
+   "out": [
+    "DROPPED",
+    "knoqd"
+   ],
+   "in": [],
+   "date": "2026-09-21",
+   "auto": 1
+  },
+  {
+   "team": "DKF",
+   "page": "Geekay Esports",
+   "out": [
+    "Jxmo"
+   ],
+   "in": [],
+   "date": "2026-10-21",
+   "auto": 1
+  }
+ ]
 }

@@ -1,5 +1,219 @@
 [
  {
+  "at": "2026-12-12T12:45:50.378Z",
+  "team": "DKF",
+  "page": "Geekay Esports",
+  "out": [
+   "Jxmo"
+  ],
+  "in": [],
+  "date": "2026-10-21",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "Geekay Esports",
+  "region": "americas"
+ },
+ {
+  "at": "2026-12-12T12:45:50.378Z",
+  "team": "DKF",
+  "page": "Geekay Esports",
+  "out": [
+   "DROPPED",
+   "knoqd"
+  ],
+  "in": [],
+  "date": "2026-09-21",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "Geekay Esports",
+  "region": "americas"
+ },
+ {
+  "at": "2026-12-12T12:45:50.378Z",
+  "team": "TF",
+  "page": "Take Flyte",
+  "out": [
+   "PabloMinecraft2011"
+  ],
+  "in": [],
+  "date": "2026-11-30",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "Take Flyte",
+  "region": "emea"
+ },
+ {
+  "at": "2026-12-12T12:45:50.378Z",
+  "team": "RLZ",
+  "page": "REALIZE",
+  "out": [
+   "Fzr",
+   "SIZU",
+   "N1ght",
+   "simubo"
+  ],
+  "in": [],
+  "date": "2026-11-30",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "REALIZE",
+  "region": "apac-n"
+ },
+ {
+  "at": "2026-12-12T12:45:50.378Z",
+  "team": "MTR",
+  "page": "Meteor",
+  "out": [
+   "983kuma",
+   "Anemone",
+   "Kuroton",
+   "Lible Ace"
+  ],
+  "in": [],
+  "date": "2026-11-27",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "Meteor",
+  "region": "apac-n"
+ },
+ {
+  "at": "2026-12-12T12:45:50.378Z",
+  "team": "BLSD",
+  "page": "Blessed",
+  "out": [
+   "Sanya",
+   "MaxStrafe",
+   "Artyco"
+  ],
+  "in": [],
+  "date": "2026-11-16",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "Blessed",
+  "region": "emea"
+ },
+ {
+  "at": "2026-12-12T12:45:50.378Z",
+  "team": "SRL",
+  "page": "SYRALE",
+  "out": [
+   "Shohei",
+   "Ail3iS",
+   "LEAH"
+  ],
+  "in": [],
+  "date": "2026-11-23",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "SYRALE",
+  "region": "apac-n"
+ },
+ {
+  "at": "2026-12-12T12:45:50.378Z",
+  "team": "KKOI",
+  "page": "Kakkoii",
+  "out": [
+   "wiffuu",
+   "Kisanss"
+  ],
+  "in": [],
+  "date": "2026-05-30",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "KAKKOII",
+  "region": "apac-s"
+ },
+ {
+  "at": "2026-12-12T12:45:50.378Z",
+  "team": "OTS",
+  "page": "Outside",
+  "out": [
+   "FAFAFIF"
+  ],
+  "in": [],
+  "date": "2026-12-07",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "Outside",
+  "region": "apac-s"
+ },
+ {
+  "at": "2026-12-12T12:45:50.378Z",
+  "team": "TIE",
+  "page": "TIE",
+  "out": [
+   "L1ng",
+   "Pinotr",
+   "UmichanLoveti",
+   "hikuman"
+  ],
+  "in": [],
+  "date": "2026-12-01",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "TIE",
+  "region": "apac-n"
+ },
+ {
+  "at": "2026-12-12T12:45:50.378Z",
+  "team": "URNM",
+  "page": "Unreal Nightmare",
+  "out": [
+   "Qzier",
+   "Nano",
+   "bigluie"
+  ],
+  "in": [],
+  "date": "2026-10-17",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "Unreal Nightmare",
+  "region": "americas"
+ },
+ {
+  "at": "2026-12-12T12:45:50.378Z",
+  "team": "KRS",
+  "page": "Kirisame",
+  "out": [
+   "xinhai"
+  ],
+  "in": [],
+  "date": "2026-11-10",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "Kirisame",
+  "region": "apac-s"
+ },
+ {
+  "at": "2026-12-12T12:45:50.378Z",
+  "team": "RID1",
+  "page": "RIDDLE ONE",
+  "out": [
+   "KatsuKing",
+   "MUSCLE"
+  ],
+  "in": [],
+  "date": "2026-12-04",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "RIDDLEORDER ONE",
+  "region": "apac-n"
+ },
+ {
+  "at": "2026-12-12T12:45:50.378Z",
+  "team": "RID0",
+  "page": "RIDDLE ZERO",
+  "out": [
+   "egoist"
+  ],
+  "in": [],
+  "date": "2026-12-04",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "RIDDLEORDER ZERO",
+  "region": "apac-n"
+ },
+ {
   "at": "2026-11-22T20:31:33.612Z",
   "kind": "auto-end",
   "team": "DN",
