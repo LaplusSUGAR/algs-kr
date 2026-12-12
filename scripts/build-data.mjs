@@ -142,6 +142,8 @@ for (const [id, s] of Object.entries(algs.rosters)) {
     const [n, c, r, rep] = x.split('|');
     const o = pcfg(n);
     const p = { n, c, r: ROLE_CODE[o.role] || r };
+    const pid = algs.krPlayerIds?.[id]?.find(([name]) => name === n)?.[1];
+    if (pid) p.pid = pid;
     // 한국계: 국적·대표 국가 중 하나만 KR이거나, 운영자가 heritage로 지정한 경우
     const krRep = rep === 'KR';
     if (rep) p.rep = rep;
@@ -330,13 +332,13 @@ for (const [key, rows] of Object.entries(algs.pl)) {
 // ---------- 이벤트·시리즈 ----------
 const lcqLineups = Object.assign({}, ...Object.values(algs.lcq || {}).map((x) => x.lineups || {}));
 const evById = Object.fromEntries(algs.events.map(([id, slug, name, region, start, end]) => [id, { id, slug, name, region: normRegion(region), start, end }]));
-const series = algs.series.map(([id, eventId, phase, name, status, start, regionName, mp, matches, res]) => {
+const series = algs.series.map(([id, eventId, phase, name, status, start, regionName, mp, matches, res, played]) => {
   const ev = evById[eventId] || { name: '', slug: '' };
   const region = normRegion(regionName) || ev.region;
   // 첫 게임이 끝나기 전 진행 중 시리즈는 순위(pos)가 비어 있다: 결과 없음으로 두고 출전 명단을 쓴다
   const results = res?.some((r) => r[0]) ? res.map(([pos, short, pts, kills, m]) => ({ pos, short, pts, kills, kr: teams[shortToId[short]]?.krLevel || 'none', ...(m === 2 ? { won: true, mpe: true } : m === 1 ? { mpe: true } : {}) })).sort((a, b) => a.pos - b.pos) : null;
   const lineup = algs.lineups?.[id] || lcqLineups[id] || null;
-  return { id, eventId, event: ev.name, eventSlug: ev.slug, phase, name, status, start, region, mp: !!mp, matches, results, lineup,
+  return { id, eventId, event: ev.name, eventSlug: ev.slug, phase, name, status, start, region, mp: !!mp, matches, played, results, lineup,
     kr: results ? results.filter((r) => r.kr !== 'none').map((r) => r.short) : [] };
 });
 // POI 드래프트 (scripts/poi-maps.mjs가 적은 site/data/poi-maps.json): 이 시즌 시리즈 것만 싣는다
@@ -612,6 +614,7 @@ const data = {
   generated: new Date().toISOString(),
   sources: { algs: algs.fetchedAt, lp: lpPlacements?.fetchedAt || null, lpLcq: lpLcq?.fetchedAt || null },
   seasonId: algs.seasonId,
+  plForm: algs.plForm || [],
   scrims: scrimData(readJson('raw/scrims.json'), readJson('config/scrims.json'), seasonSlug),
   season, meta,
   // 지난 시즌(얼려 둔 화면 데이터, 주소 ?y=<slug>)과 다음 시즌 예고

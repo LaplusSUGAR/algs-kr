@@ -24,11 +24,13 @@ function scheduleDates(dates, selected, q, translate) {
 }
 export function scheduleView(
   q,
-  { series, extrasUpcoming, isKrSeries, isKrExtra, timedItems, lazy, refreshNote, onlyLabel, translate },
+  { series, extrasUpcoming, followedIn, hasFollows, isKrSeries, isKrExtra, timedItems, lazy, refreshNote, onlyLabel, translate },
 ) {
   const view = q.get('view') === 'results' ? 'results' : 'upcoming';
-  const kronly = q.get('kr') === '1';
+  const playerOnly = view === 'upcoming' && q.get('following') === '1';
+  const kronly = !playerOnly && q.get('kr') === '1';
   let list = series.filter((s) => (view === 'results' ? s.status === 'completed' : s.status !== 'completed'));
+  if (playerOnly) list = list.filter(s => followedIn(s).length);
   if (kronly) list = list.filter(isKrSeries);
   // 지역 칩: 지금 목록에 있는 지역만 (한 지역뿐이면 칩을 내지 않는다)
   const regs = Object.keys(SCH_REG).filter((r) => list.some((s) => s.region === r));
@@ -38,7 +40,7 @@ export function scheduleView(
   const days = {},
     xdays = {};
   for (const s of list) (days[s.timeTbd && view !== 'results' ? 'tbd' : dayKey(s.start)] ||= []).push(s);
-  if (view === 'upcoming')
+  if (view === 'upcoming' && !playerOnly)
     for (const x of extrasUpcoming().filter(
       (x) => (!kronly || isKrExtra(x)) && (!reg || !x.region || x.region === reg),
     )) {
@@ -68,7 +70,7 @@ export function scheduleView(
     `<a${cls ? ` class="${cls}"` : ''} href="${esc(qsLink('/schedule', q, { date: null, ...patch }))}" aria-current="${on}">${label}</a>`;
   return `<h1 class="title">경기</h1>
     <div class="sch-bar">
-      <div class="sch-chips" role="group" aria-label="경기 필터">${chip({ kr: kronly ? null : '1' }, kronly, `<i aria-hidden="true">★</i> ${onlyLabel}`, 'kr')}${regs.length > 1 ? `<span class="sep" aria-hidden="true"></span>${chip({ r: null }, !reg, '전체 지역')}${regs.map((r) => chip({ r }, reg === r, SCH_REG[r])).join('')}` : ''}</div>
+      <div class="sch-chips" role="group" aria-label="경기 필터">${chip({ following: null, kr: kronly ? null : '1' }, kronly, `<i aria-hidden="true">★</i> ${onlyLabel}`, 'kr')}${view === 'upcoming' && (hasFollows || playerOnly) ? chip({ following: playerOnly ? null : '1', kr: null, r: null }, playerOnly, '응원 선수 소속 팀') : ''}${regs.length > 1 ? `<span class="sep" aria-hidden="true"></span>${chip({ r: null }, !reg, '전체 지역')}${regs.map((r) => chip({ r }, reg === r, SCH_REG[r])).join('')}` : ''}</div>
       <div class="sch-note"><span>한국 시간(KST) 기준 · 한 시리즈는 보통 6게임</span>${refreshNote(true)}</div>
       ${scheduleDates(dates, selected, q, translate)}
     </div>

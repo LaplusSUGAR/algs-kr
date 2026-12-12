@@ -110,6 +110,7 @@ async function collect(season, prev, sameSeason) {
   const plEvents = plAll.filter((x) => splitOf(x) <= latestSplit);
   const pl = {};
   const rosters = {};
+  const krPlayerIds = {};
   const plRes = await pmap(plEvents, ({ e }) => Promise.all([get(`/events/${e.id}/standings`), get(`/stats/phases/${e.phases[0].id}/standings`)]));
   for (const [k, { e }] of plEvents.entries()) {
     const split = 's' + e.slug.match(/^split-(\d)/)[1];
@@ -179,7 +180,7 @@ async function collect(season, prev, sameSeason) {
         console.warn('[algs] 완료 경기 통계 없음', s.id, res.length ? '이전 결과 유지' : '다음 수집에서 재시도');
       }
     }
-    series.push([s.id, s.event?.id, s.phase?.name, s.name, s.status, s.startsAt, s.region?.name || '', s.isMatchPointFormat ? 1 : 0, (s.matches || []).length, res]);
+    series.push([s.id, s.event?.id, s.phase?.name, s.name, s.status, s.startsAt, s.region?.name || '', s.isMatchPointFormat ? 1 : 0, (s.matches || []).length, res, (s.matches || []).filter(m => m.status === 'completed').length]);
   }
 
   // 최신 Split 프로리그 동점 기준 자료 (규정 부록 C7.2, CP 동점 C7.3 셋째 단계가 'Split 2만 놓고 C7.2'):
@@ -191,11 +192,27 @@ async function collect(season, prev, sameSeason) {
   const plTieSeries = { ...(prev?.plTieSeries || {}) };
   const plSer = allSeries.filter((s) => s.status === 'completed' && (s.event?.slug || '').startsWith(`split-${latestSplit}-pro-league-`));
   for (const k of Object.keys(plTieSeries)) if (!plSer.some((s) => s.id === k)) delete plTieSeries[k];
-  const plNew = plSer.filter((s) => !plTieSeries[s.id]);
-  const plSt = await pmap(plNew, (s) => get(`/stats/series/${s.id}`).catch(() => null));
+  // 요약 일정은 APAC North 일부 팀만 담으므로 분석용 기록은 네 지역 전체를 팀 ID로 저장한다.
+  const prior = new Map((prev.plForm || []).map(row => [row[0], row]));
+  const fetched = new Map(wanted.map((s, i) => [s.id, stats[i]]));
+  const completeStats = rows => rows?.length && rows.every(([,pos,pts,kills]) =>
+    Number.isInteger(pos) && pos > 0 && Number.isFinite(pts) && Number.isFinite(kills) && kills >= 0 && kills <= pts);
+  const plNew = plSer.filter(s => !plTieSeries[s.id] || !completeStats(prior.get(s.id)?.[5]));
+  const plSt = await pmap(plNew, s => fetched.get(s.id) || get(`/stats/series/${s.id}`));
   for (const [k, s] of plNew.entries()) {
     const rows = (plSt[k]?.teams || []).filter((t) => (t.teamId || t.id) && t.points != null).map((t) => [t.teamId || t.id, t.points, t.position]);
-    if (rows.length) plTieSeries[s.id] = rows;
+    if (rows.length && !plTieSeries[s.id]) plTieSeries[s.id] = rows;
+    if (plSt[k]?.teams?.length) fetched.set(s.id, plSt[k]);
+  }
+  const plForm = [];
+  for (const s of plSer) {
+    const games = (s.matches || []).filter(m => m.status === 'completed').length;
+    const old = prior.get(s.id);
+    const results = (fetched.get(s.id)?.teams || []).filter(t => t.teamId || t.id)
+      .map(t => [t.teamId || t.id, t.position, t.points, t.kills]);
+    if (games && completeStats(results) && results.length >= Math.max(plTieSeries[s.id]?.length || 0, old?.[5]?.length || 0)) {
+      plForm.push([s.id, s.event.id, s.startsAt, s.name, games, results]);
+    } else if (old) plForm.push(old);
   }
   // 게임 기록이 아직 없는 시리즈(행 길이 3)를 예산만큼 채운다
   const plNoGames = plSer.filter((s) => plTieSeries[s.id]?.[0]?.length === 3).slice(0, PL_GAME_BUDGET);
@@ -247,6 +264,7 @@ async function collect(season, prev, sameSeason) {
     for (const tm of teams) {
       if (tm.logoLight || tm.logoDark) logos[tm.teamId] = [tm.logoLight || null, tm.logoDark || null];
       rosters[tm.teamId] = tm.players.map((p) => {
+        if (p.country === KR && p.id) (krPlayerIds[tm.teamId] ||= []).push([p.name.trim(), p.id]);
         const rep = p.countryOfRepresentation && p.countryOfRepresentation !== p.country ? p.countryOfRepresentation : '';
         return `${p.name.trim()}|${p.country || ''}|${roleCode(p.role)}${rep ? '|' + rep : ''}`;
       }).join(';');
@@ -415,7 +433,7 @@ async function collect(season, prev, sameSeason) {
     for (const v of tvRes[k]?.versions || []) addLogo(id, v.logoLight, v.logoDark);
   }
 
-  const body = { events, cp, cpEventIds, cpEvents, poRosters, pl, plTie, plTieSeries, rosters, logos, lineups, series, poGroup, poGroups, lcq, lcqShortFix: dupShort, lcqShortFixNames: dupName, krStreams, allStreams, partnerStreams,
+  const body = { events, cp, cpEventIds, cpEvents, poRosters, pl, plTie, plTieSeries, plForm, rosters, krPlayerIds, logos, lineups, series, poGroup, poGroups, lcq, lcqShortFix: dupShort, lcqShortFixNames: dupName, krStreams, allStreams, partnerStreams,
     officialStreams: prev.officialStreams || [['Main Broadcast', 'twitch', 'playapex']] };
   return { body, matchCounts };
 }

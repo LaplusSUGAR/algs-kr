@@ -58,6 +58,7 @@ function tournament() {
 // 테스트 브라우저에서만 모듈에 접근한다. 외부 API와 실제 데이터 파일은 사용하지 않는다.
 async function openTournament(page) {
   const data = tournament();
+  data.teams.T1.roster = [{ n:'Player', pid:'p1', r:'p', c:'KR' }];
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
     if (url.origin !== 'http://localhost') return route.abort();
@@ -264,6 +265,31 @@ for (const width of [390, 1366]) {
     assert.match(await market.innerText(), /새 소속 미확인/);
     await page.locator('.market [data-kind="fa"]').click();
     assert.equal(await market.count(), 0);
+    await page.goto('http://localhost/?center#/teams?g=players');
+    await page.locator('.pc-follow').click();
+    await page.reload();
+    await page.waitForSelector('.pc-follow[aria-pressed=true]');
+    await page.locator('.pc-go').click();
+    await page.waitForSelector('.pc-match');
+    assert.equal(await page.locator('.pc-match').count(), 3);
+    assert.match(await page.locator('.pc-match').first().innerText(), /Player \(T1\)/);
+    await page.evaluate(() => {
+      const { A, render } = window.sim;
+      A.teams.T2.roster = A.teams.T1.roster;
+      A.teams.T1.roster = [];
+      render();
+    });
+    assert.equal(await page.locator('.pc-match').count(), 3);
+    assert.match(await page.locator('.pc-match').first().innerText(), /Player \(T2\)/);
+    await page.evaluate(() => {
+      window.sim.A.teams.T2.roster = [];
+      window.sim.render();
+    });
+    assert.equal(await page.locator('.pc-match').count(), 0);
+    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('algskr.fav'))), ['T1','T2']);
+    await page.goto('http://localhost/?center#/teams?g=players&show=fav');
+    await page.locator('.pc-follow').click();
+    await page.waitForSelector('.pc-center .empty');
     assert.deepEqual(errors, []);
   });
 }

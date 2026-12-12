@@ -2,6 +2,8 @@
 import { loadSeason, createVersionPoller } from './modules/data.js';
 import { store } from './modules/storage.js';
 import { parseHash, qsLink, sharePath } from './modules/router.js';
+import { formView } from './modules/form.js';
+import { centerView, playerDirectory, followButton } from './modules/players.js';
 import { marketView, bindMarket } from './modules/market.js';
 import { scrimsView } from './modules/scrims.js';
 import { SCH_REG, scheduleView } from './modules/schedule.js';
@@ -387,6 +389,15 @@ let LAZY = [], lazyNext = [];
 let RGEN = 0; // 그리기 번호 (render 마다 1씩): 한 번 그리는 동안만 쓰는 계산 저장용
 // 한 번 그리는 동안 같은 값을 여러 번 묻는 무거운 계산(LCQ 대진, 챔피언십 시드)을 그리기마다 한 번만 한다. 데이터를 통째로 바꾸면(A) 다시 계산
 const perRender = (f, keyOf = () => '') => { const m = new Map(); let g = -1, a = null; return (...xs) => { if (g !== RGEN || a !== A) { m.clear(); g = RGEN; a = A; } const k = keyOf(...xs); if (!m.has(k)) m.set(k, f(...xs)); return m.get(k); }; };
+const savedPlayers = store.get('followPlayers', []);
+let followed = Array.isArray(savedPlayers) ? savedPlayers.filter(p => typeof p?.name === 'string') : [];
+const directory = perRender(() => playerDirectory(A, followed));
+const playerTeams = perRender(() => directory().filter(p => p.follow.length && p.short));
+function followedIn(s) {
+  if (!followed.length || s.status === 'completed') return [];
+  const lineup = seriesLineup(s);
+  return playerTeams().filter(p => lineup.includes(p.short));
+}
 const lazy = (make) => ` data-lazy="${lazyNext.push(make) - 1}"`;
 // 접힌 <details class="lz"> 는 펼칠 때 채운다 (toggle 은 거품이 안 올라와 잡기 단계에서 받는다)
 app.addEventListener('toggle', (e) => { if (e.target.open && e.target.matches?.('details.lz')) fillLazy(e.target); }, true);
@@ -535,7 +546,7 @@ function subtabs(tab, parts, q) {
         ...(champsTab() ? [['챔피언십', '#/standings/champs', parts[1] === 'champs']] : []), ['이전 결과', '#/standings/past', parts[1] === 'past']]
       : [[standingsMain() === 'lcq' ? 'LCQ' : '진행 중', '#/standings', !['past', 'champs'].includes(parts[1])], ...(champsTab() ? [['챔피언십', '#/standings/champs', parts[1] === 'champs']] : []), ['이전 결과', '#/standings/past', parts[1] === 'past']],
     points: [['챔피언십 포인트', '#/points/cp', !['pl', 'events'].includes(parts[1])], ['대회별 CP 내역', '#/points/events', parts[1] === 'events'], ['프로리그 포인트', '#/points/pl', parts[1] === 'pl']],
-    teams: [['전체', '#/teams', !parts[1] && g === 'all'], [ML().group, '#/teams?g=kr', g === 'kr'], ['이적시장', '#/teams?g=market', g === 'market'], ...['apac-n', 'apac-s', 'emea', 'americas'].filter((r) => r !== ML().region).map((r) => [REGION[r], `#/teams?g=${r}`, g === r]), ['로스터 변경', '#/teams?g=moves', g === 'moves']],
+    teams: [['전체', '#/teams', !parts[1] && g === 'all'], [ML().group, '#/teams?g=kr', g === 'kr'], ['한국 선수', '#/teams?g=players', g === 'players'], ['이적시장', '#/teams?g=market', g === 'market'], ...['apac-n', 'apac-s', 'emea', 'americas'].filter((r) => r !== ML().region).map((r) => [REGION[r], `#/teams?g=${r}`, g === r]), ['로스터 변경', '#/teams?g=moves', g === 'moves']],
     streams: [['전체', '#/streams', sv === 'all'], ...(C.streamsUrl ? [['방송 중·영상', '#/streams?s=live', sv === 'live'], ...(povOn() || sv === 'pov' ? [['개인화면', '#/streams?s=pov', sv === 'pov']] : [])] : []), ['ALGS 멀티뷰', '#/streams?s=mv', sv === 'mv'], ['공식 중계', '#/streams?s=official', sv === 'official'], ['선수·코치', '#/streams?s=players', sv === 'players'], ...(A.streams.creators?.length ? [['스트리머', '#/streams?s=creators', sv === 'creators']] : [])],
     rules: [['전체', '#/rules', sv === 'all'], ['영상', '#/rules?s=video', sv === 'video'], ['대회 방식', '#/rules?s=format', sv === 'format'], ['점수·포인트', '#/rules?s=points', sv === 'points']],
   }[tab];
@@ -1391,7 +1402,8 @@ function matchItem(s, o = {}) {
       <div class="meta">${o.cd
         ? `${REGION[s.region] && s.region === 'global' ? `<span class="mreg r-${esc(s.region)}">${esc(REGION[s.region])}</span>` : ''}${esc([ko(s.event, EVENT_KO), s.name === 'Regional Finals' || /Bracket Stage|Match Point Finals/.test(s.phase || '') ? '' : ko(s.phase, PHASE_KO)].filter(Boolean).join(' · '))}` // 지역을 맨 앞 작은 표로, 이름과 겹치는 단계(브래킷·매치 포인트 결승)는 뺀다
         : esc([ko(s.event, EVENT_KO), s.name === 'Regional Finals' ? '' : ko(s.phase, PHASE_KO), REGION[s.region], s.status !== 'completed' ? state : ''].filter(Boolean).join(', '))}</div>
-      ${res || lineupLine(s, lineup, !!o.cd)}</div>
+      ${res || lineupLine(s, lineup, !!o.cd)}
+      ${o.cd && followedIn(s).length ? `<div class="pc-match"><a href="#/teams?g=players&amp;show=fav">★ <span>응원 선수 소속 팀</span></a> ${followedIn(s).map(p => esc(p.name) + ' (' + esc(p.short) + ')').join(', ')}</div>` : ''}</div>
   </article>`;
 }
 
@@ -1464,7 +1476,7 @@ function schedule(parts, q) {
   if (parts[1] === 'scrims') return scrimsView(A.scrims, q, { teams: A.teams, favorites: opt.fav, teamLink, spoil, now: FROZEN ? Date.parse(A.generated) : Date.now() });
   if (parts[1] === 'replay') return replayView(q);
   return scheduleView(q, {
-    series: A.series, extrasUpcoming, isKrSeries, isKrExtra, timedItems,
+    series: A.series, extrasUpcoming, followedIn, hasFollows: !!followed.length, isKrSeries, isKrExtra, timedItems,
     lazy, refreshNote, onlyLabel: ML().only, translate: I.t,
   });
 }
@@ -2752,9 +2764,13 @@ function teamNext(short) {
 }
 function teams(parts, q) {
   if (parts[1] === 'pick') return `<h1 class="title">응원 팀 고르기</h1>${favPicker()}`;
-  if (parts[1]) return teamDetail(decodeURIComponent(parts[1]));
+  if (parts[1]) return teamDetail(decodeURIComponent(parts[1]), q);
   const g = q.get('g') || 'all';
   if (g === 'kr') return krTeams();
+  if (g === 'players') return centerView(directory(), q, {
+    teamLink, next: perRender(teamNext, short => short),
+    channels: p => `<div class="chips">${liveTag(p.name, p.team)}${PLATFORM_KEYS.map(k => chip(k, p.links?.[k])).join('')}</div>`,
+  });
   if (g === 'market') return marketView(A.market);
   if (g === 'moves') return rosterLogView(q);
   const all = Object.values(A.teams);
@@ -2838,10 +2854,12 @@ function playerView(parts) {
   const roleKo = { p: '선수', c: '주장', k: '코치' };
   const isCoach = rp?.r === 'k';
   const st = A.streams.players.find((p) => p.name.toLowerCase() === name.toLowerCase());
+  const person = directory().find(p => p.id === pid);
   const teamsSeen = [...new Map(h.map((x) => [x.r.short || x.r.name, x])).values()];
   return `<p style="margin:14px 0 0"><a class="more" href="${cur ? `#/teams/${encodeURIComponent(cur.short)}` : '#/teams'}">${cur ? esc(cur.name) : '팀 목록'}</a></p>
     <div class="detail-id">${cur ? logo(cur.short, 'xl') : ''}<h1 class="title">${esc(name)}</h1></div>
     <p class="lead">${cur ? `${teamLink(cur.short, cur.name)} · ${esc(REGION[cur.region] || '')}` : '현재 소속 정보 없음'}${rp ? ` · ${esc(rp.c || '')}${rp.rep ? ` (대표 ${esc(rp.rep)})` : ''} · ${esc(rp.title || roleKo[rp.r] || '')}` : ''}${rp?.mix ? ' · <span class="tag kr k-member">한국계</span>' : rp && isKrP(rp) ? ' · <span class="tag kr k-team">한국</span>' : ''}</p>
+    ${person ? followButton(person, directory()) : ''}
     ${liveFor((l) => l.who.toLowerCase() === name.toLowerCase() && (!cur || !l.team || l.team === cur.short))}
     ${spoil(`${isCoach && !h.length ? '' : `<section class="sec"><h2 class="h2">챔피언십 포인트</h2>${cpP ? `<p class="lead">${esc(cpRow.name)}의 팀 CP 합산에 들어가는 상위 3인입니다.</p>` : isCoach ? '<p class="lead">지금은 코치라 팀 CP 합산에 들어가지 않습니다. 아래는 선수로 뛸 때 얻은 CP입니다.</p>' : '<p class="lead">현재 팀 CP 합산(상위 3인)에는 들어가지 않는 선수입니다.</p>'}${cpBreak(pid, name, cpP ? cpP[1] : null, cur?.short)}</section>`}
     <section class="sec"><h2 class="h2">${esc(yearLabel())} 대회 기록</h2>${h.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>대회</th><th>팀</th><th class="r">순위</th><th class="r">CP</th></tr></thead><tbody>
@@ -2870,7 +2888,7 @@ function recentSeries(series, short) {
   return spoil(`<section class="td-form"><h2 class="h2">최근 경기</h2><div>${cards.join('')}</div></section>`, hidden, '경기 결과');
 }
 
-function teamDetail(short) {
+function teamDetail(short, q) {
   const t = team(short);
   if (!t) return `<h1 class="title">팀</h1><p class="empty">${esc(short)} 팀을 찾지 못했습니다. <a href="#/teams">팀 목록</a>에서 다시 고르세요.</p>`;
   const plRows = Object.entries(A.pl).map(([k, P]) => [P, P.rows.find((r) => r.id === t.id)]).filter(([, r]) => r);
@@ -2889,6 +2907,7 @@ function teamDetail(short) {
     ${si?.text ? spoil(`<p class="lead"><b>${esc(ko(A.intl.name, EVENT_KO))}</b> · ${esc(si.text)}</p>`, intlKey(), '대회 성적') : ''}
     ${liveFor((l) => l.team === short)}
     ${recentSeries(ss, short)}
+    ${formView(A, t, q, (html, sample) => spoil(html, sample.map(seriesKey).find(k => k && !revealed.has(k)), '경기 결과'))}
     <div class="td-cols"><div class="td-col">
     ${t.roster?.length ? `<section class="sec"><h2 class="h2">로스터</h2><ul class="roster-list">${t.roster.map((p) => `<li><span>${isKrP(p) ? `<span class="krdot ${p.r === 'k' ? 'k-coach' : 'k-team'}"></span>` : ''}${playerLink(p.n, pName(p))}${liveTag(p.n, short)}</span><span class="muted small">${esc(p.c || '')}${p.rep ? ` (대표 ${esc(p.rep)})` : ''}${roleKo[p.r] ? ', ' + (p.title || roleKo[p.r]) : ''}${p.mix ? ', 한국계' : ''}</span></li>`).join('')}</ul></section>` : ''}
     ${spoil(`${(() => { const c = A.cp.find((r) => r.id === t.id); return c ? `<section class="sec"><h2 class="h2">챔피언십 포인트 내역</h2><p class="lead">팀 CP ${fmt(c.total)} = 상위 3인 합</p>${c.players.map(([n, p, id]) => cpBreak(id, n, p, t.short)).join('')}</section>` : ''; })()}`, ir ? intlKey() : null, '챔피언십 포인트')}
@@ -3680,6 +3699,14 @@ function streams(parts, q) {
 
 /* ---------- 이벤트 연결 ---------- */
 function bind() {
+  app.querySelectorAll('[data-player-follow]').forEach(b => b.onclick = () => {
+    const person = directory()[Number(b.dataset.playerFollow)];
+    if (!person) return;
+    followed = person.follow.length ? followed.filter((_, i) => !person.follow.includes(i)) :
+      [...followed, { id: person.id || null, name: person.name }];
+    store.set('followPlayers', followed);
+    render();
+  });
   bindMarket(app, A, opt.fav, teamLink, playerLink, I.tree);
   app.querySelectorAll('[data-toggle]').forEach((tr) => {
     const go = () => { const d = document.getElementById(tr.dataset.toggle); if (d.hidden) fillLazy(d); d.hidden = !d.hidden; tr.setAttribute('aria-expanded', String(!d.hidden)); if (!d.hidden) pulseCls(d, 'anim-open', 400); };

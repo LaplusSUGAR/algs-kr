@@ -2448,3 +2448,49 @@ table.rl tr.rl-day th { text-align: left; padding: 14px 2px 6px; font: 800 12px/
 .mk-src { justify-content:flex-end; gap:14px; }
 .mk-src a,.mk-summary a { text-underline-offset:3px; text-decoration:underline; padding:4px 0; }
 .market #mkMore[hidden] { display:none; }
+
+/* 한국 선수 · 팀 응원과 독립된 선수 응원 */
+.pc-center .sch-chips { margin:16px 0; flex-wrap:wrap; }
+.pc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr)); gap:12px; }
+.pc-card { border:1px solid var(--rule); border-radius:var(--r-lg); padding:16px; background:var(--card); min-width:0; overflow-wrap:anywhere; }
+.pc-line,.pc-team,.pc-card .chips { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.pc-line { justify-content:space-between; }
+.pc-line h2 { font-size:20px; margin:0; }
+.pc-team,.pc-card .chips:not(:empty) { margin-top:12px; font-size:14px; }
+.pc-follow { font:inherit; font-size:13px; font-weight:700; cursor:pointer; border:1px solid var(--rule); background:var(--paper); color:var(--ink); padding:8px 12px; border-radius:20px; }
+.pc-follow[aria-pressed=true] { color:var(--ring); background:var(--ring-soft); border-color:var(--ring); }
+.pc-next { display:grid; gap:4px; margin-top:14px; border-inline-start:3px solid var(--ring); background:var(--paper); padding:10px 12px; text-decoration:none; font-size:14px; }
+.pc-next b,.pc-match a { color:var(--ring); font-size:13px; }
+.pc-next small,.pc-card time { color:var(--steel); font-size:13px; }
+.pc-go { display:inline-block; margin-bottom:16px; font-size:14px; font-weight:700; text-decoration:underline; }
+.pc-match { font-size:13px; margin-top:6px; overflow-wrap:anywhere; }
+.pc-card details { margin-top:14px; font-size:14px; border-top:1px solid var(--rule); padding-top:10px; }
+.pc-card summary { cursor:pointer; }
+.pc-card ul { padding:0; margin:0; }
+.pc-card li { display:grid; grid-template-columns:auto 1fr; gap:10px; margin-top:8px; }
+
+/* 팀 전력 분석 */
+.tf { --placement:#3475ae; --frag:#c2512a; }
+[data-theme="dark"] .tf { --placement:#78b9ee; --frag:#ff9867; }
+.tf-controls,.tf-legend { display:flex; align-items:center; flex-wrap:wrap; gap:8px; justify-content:space-between; }
+.tf-controls .sch-chips { flex-wrap:wrap; }
+.tf-board { background:var(--card); border:1px solid var(--rule); border-radius:var(--r-lg); padding:clamp(12px,2vw,22px); margin-top:10px; }
+.tf-metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.tf-metrics span,.tf-source,.tf-legend,.tf-diff { font-size:13px; color:var(--steel); }
+.tf-metrics strong { display:block; font-size:clamp(21px,3vw,28px); font-variant-numeric:tabular-nums; }
+.tf-metrics>div:first-child strong,.tf-diff b { color:var(--ring); }
+.tf-diff { margin:10px 0 0; }
+.tf-chart-title { font-size:13px; font-weight:700; margin:18px 0 0; }
+.tf-bars { display:flex; align-items:end; gap:4px; height:148px; background:repeating-linear-gradient(to top,transparent 0 31px,var(--rule) 31px 32px) 0 calc(100% - 21px) / 100% 100px no-repeat; margin:4px 0 6px; }
+.tf-col { flex:1; min-width:0; text-align:center; font-variant-numeric:tabular-nums; font-size:clamp(11px,2.8vw,14px); letter-spacing:-.04em; }
+.tf-bar { width:min(74%,54px); margin:4px auto; background:var(--placement); border-radius:4px 4px 0 0; overflow:hidden; display:flex; align-items:flex-end; }
+.tf-bar i { display:block; width:100%; background:var(--frag); }
+.tf-col small { font-size:12px; color:var(--steel); }
+.tf-legend span:first-child { margin-right:auto; }
+.tf-pp::before,.tf-kp::before { content:''; display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; background:var(--placement); }
+.tf-kp::before { background:var(--frag); }
+.tf-source { margin:14px 0; }
+.tf summary { border-top:1px solid var(--rule); padding-top:12px; cursor:pointer; font-size:14px; font-weight:700; }
+.tf .tbl td:first-child { white-space:normal; text-align:left; }
+.tf td small { color:var(--steel); display:block; }
+@media(max-width:570px){.tf-metrics { grid-template-columns:repeat(2,1fr); }.tf .tbl :is(th,td) { padding-inline:4px; }}
