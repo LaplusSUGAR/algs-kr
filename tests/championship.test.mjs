@@ -162,7 +162,7 @@ for (const width of [390, 1366]) {
       ? { executablePath: process.env.CHROME_PATH }
       : { channel: process.platform === 'win32' ? 'msedge' : 'chrome' });
     t.after(() => browser.close());
-    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    const page = await browser.newPage({ locale: 'ko-KR', viewport: { width, height: 900 } });
     page.setDefaultTimeout(5000);
     const errors = [];
     page.on('pageerror', error => { errors.push(error.message); console.error(error.stack); });
