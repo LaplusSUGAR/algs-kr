@@ -7,7 +7,8 @@
 //   - 자주 공유되는 화면(주요 화면, 팀, LCQ 지역×경기×지도 …)은 실제 파일(site/s/…/index.html)로 만든다: 미리보기 카드(og 태그)가 있고 정상(200)으로 열린다.
 //   - 그 밖의 상태(선수 화면, 대회 기록 …)는 site/404.html 이 같은 규칙으로 풀어 준다(GitHub Pages 는 없는 경로에 404.html 을 보여 준다).
 //   - 두 경우 모두 열면 곧바로 실제 화면(#/…)으로 이동한다. 예전 방식 링크(…/s/standings/?r=emea&m=a)도 그대로 열린다.
-// 경로 규칙(sharePath)은 site/assets/app.js 의 같은 이름 함수와 반드시 같아야 한다(둘 다 고칠 것).
+import { sharePath, segment as seg } from '../site/assets/modules/router.js';
+export { sharePath };
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, REGION_LABEL } from './lib.mjs';
@@ -16,13 +17,6 @@ export const SITE_URL = (process.env.SITE_URL || 'https://laplussugar.github.io/
 const SITE_PATH = new URL(SITE_URL).pathname;
 const BRAND = 'EASY ALGS KR';
 
-// ---------- 경로 규칙 (app.js 와 같게) ----------
-const ORDER = ['r', 'm', 'pm'];
-const seg = (s) => encodeURIComponent(String(s)).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
-export function sharePath(parts, pairs) {
-  const ps = pairs.slice().sort((a, b) => { const i = ORDER.indexOf(a[0]), j = ORDER.indexOf(b[0]); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0); });
-  return [...parts.map(seg), ...(ps.length ? ['-', ...ps.flatMap(([k, v]) => [seg(k), seg(v)])] : [])].join('/');
-}
 const slug = (x) => String(x || '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // ---------- 공유 페이지 목록 ----------

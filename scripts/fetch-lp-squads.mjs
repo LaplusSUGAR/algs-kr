@@ -1,9 +1,9 @@
 // Liquipedia 팀 페이지의 현재 로스터(Squad)와 선수 페이지 정보(현재 팀, 상태, 넘겨주기)를 받는다 → raw/lp/squads.json
 // 로스터 최신화 대조용. 위키 원문(action=query)만 쓰므로 2초 간격 규칙으로 충분하다.
-//   node scripts/fetch-lp-squads.mjs          (7일이 지났을 때만 받음)
+//   node scripts/fetch-lp-squads.mjs          (매 빌드 이적 표 확인, 팀 명단 6시간, 전체 7일)
 //   node scripts/fetch-lp-squads.mjs --force  (지금 받기)
 import { pathToFileURL } from 'node:url';
-import { UA, readJson, writeJson, sleep } from './lib.mjs';
+import { UA, hash, readJson, writeJson, sleep } from './lib.mjs';
 import { lcqOpponents } from './rosters.mjs';
 
 const API = 'https://liquipedia.net/apexlegends/api.php';
@@ -14,9 +14,11 @@ const keepRaw = process.argv.includes('--raw'); // 원문 조각도 저장(해�
 
 async function api(params) {
   await sleep(2100);
-  const res = await fetch(`${API}?${new URLSearchParams({ format: 'json', formatversion: '2', ...params })}`, { headers: { 'User-Agent': UA, 'Accept-Encoding': 'gzip' } });
+  const res = await fetch(`${API}?${new URLSearchParams({ format: 'json', formatversion: '2', ...params })}`, { headers: { 'User-Agent': UA, 'Accept-Encoding': 'gzip' }, signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`${res.status}`);
-  return res.json();
+  const data = await res.json();
+  if (data.error) throw new Error(data.error.code);
+  return data;
 }
 
 // 제목 여러 개의 원문을 50개씩 받는다. 넘겨주기(옛 이름 → 새 이름)와 표기 정리도 함께 돌려준다
@@ -25,6 +27,7 @@ async function texts(titles) {
   for (let i = 0; i < titles.length; i += 50) {
     const chunk = titles.slice(i, i + 50);
     const j = await api({ action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main', redirects: '1', titles: chunk.join('|') });
+    if (!j.query?.pages?.length || j.continue || j.warnings?.query) throw new Error('incomplete squad response');
     const norm = Object.fromEntries((j.query?.normalized || []).map((n) => [n.to, n.from]));
     for (const r of j.query?.redirects || []) redirects[norm[r.from] || r.from] = r.to;
     for (const p of j.query?.pages || []) out[p.title] = p.missing ? null : p.revisions?.[0]?.slots?.main?.content || '';
@@ -81,9 +84,28 @@ export function playerOf(text) {
   return { id: val(box, 'id'), team: val(box, 'team'), team2: val(box, 'team2'), status: val(box, 'status'), c: val(box, 'country'), role: val(box, 'role') };
 }
 
+// 포털 원문은 Transfer List 틀만 들어 있다. 렌더링된 이적 행을 비교하고
+// 날짜와 소속은 팀 페이지에서 검증한다. Rumours 탭과 이미지 변경은 무시한다.
+export function transferKey(html) {
+  const rows = (html || '').split(/<div class="divRow mainpage-transfer-[^"]*">/i).slice(1);
+  const entries = rows.map(row => {
+    const cells = row.split('<div class="divCell Ref">')[0];
+    return [cells.match(/class="divCell Date">([^<]+)/)?.[1],
+      ...Array.from(cells.matchAll(/href="\/apexlegends\/([^"]+)"/g), m => m[1])];
+  }).filter(row => row[0] && row.length > 1);
+  if (!entries.length) throw new Error('empty transfer table');
+  return hash(JSON.stringify(entries));
+}
+
 async function main() {
   const prev = readJson(OUT, null);
-  if (!force && prev && Date.now() - Date.parse(prev.at) < WEEK) { console.log('[lp-squads] 7일 안에 받음 → 건너뜀'); return; }
+  let transfers = prev?.transfers;
+  try {
+    const page = await api({ action: 'parse', page: 'Portal:Transfers', prop: 'text' });
+    transfers = transferKey(page.parse?.text);
+  } catch (e) { console.warn('[lp-squads] 이적 표 확인 실패:', e.message); }
+  const full = force || !prev || !(Date.now() - Date.parse(prev.at) < WEEK);
+  if (!full && transfers === prev.transfers && Date.now() - Date.parse(prev.teamsAt) < 6 * 3600_000) return;
   // 팀 페이지: Liquipedia 프로리그·서킷 표에 걸린 팀 페이지 + LCQ 참가 팀 이름
   const src = readJson('raw/lp/teams-src.json', { pages: {} });
   const teamTitles = new Set();
@@ -113,15 +135,18 @@ async function main() {
     for (const [k, v] of Object.entries(M.out)) if (v != null) T.out[k] = v;
     Object.assign(T.redirects, M.redirects);
   }
-  const P = await texts([...playerTitles].filter(Boolean));
+  const P = full ? await texts([...playerTitles].filter(Boolean)) : null;
   const teams = {};
   for (const [title, text] of Object.entries(T.out)) {
     const sq = squadOf(text)?.filter((r) => r.status !== 'former' || (r.leave || '') >= yearAgo);
     if (sq?.length) teams[title] = sq;
   }
-  const players = {};
-  for (const [title, text] of Object.entries(P.out)) { const p = playerOf(text); if (p) players[title] = p; }
-  const out = { at: new Date().toISOString(), teamRedirects: T.redirects, playerRedirects: P.redirects, teams, players };
+  if (!Object.keys(teams).length || Object.keys(teams).length < Object.keys(prev?.teams || {}).length * 0.8)
+    throw new Error('incomplete team list');
+  const players = full ? {} : prev.players;
+  for (const [title, text] of Object.entries(P?.out || {})) { const p = playerOf(text); if (p) players[title] = p; }
+  const teamsAt = new Date().toISOString();
+  const out = { at: full ? teamsAt : prev.at, teamsAt, transfers, teamRedirects: T.redirects, playerRedirects: P?.redirects || prev.playerRedirects, teams, players };
   if (keepRaw) {
     // 원문은 지금 묶음(active·inactive·staff)과 최근 1년 안에 나간 기록이 있는 묶음만
     const cut = (t) => squadBlocks(t).filter((b) => b.status !== 'former' || [...b.body.matchAll(/leavedate\s*=\s*(\d{4}-\d\d-\d\d)/g)].some((m) => m[1] >= yearAgo)).map((b) => b.body).join('\n');

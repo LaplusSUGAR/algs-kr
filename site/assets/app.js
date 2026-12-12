@@ -1,30 +1,21 @@
 // EASY ALGS KR — 화면 렌더링 (빌드 도구 없이 동작하는 ES 모듈)
-// 빌드가 용량을 줄이려고 공식 ID를 표(_u)의 순번 '~번호'로 바꿔 보낸다. 읽자마자 원래 ID로 되돌려, 아래 코드는 원래 값만 본다
-function unpack(d) {
-  const U = d?._u;
-  if (!U) return d;
-  const id = (x) => (x.charCodeAt(0) === 126 && /^~[0-9a-z]+$/.test(x) ? U[parseInt(x.slice(1), 36)] : x);
-  const dec = (v) => (typeof v === 'string' ? id(v) : Array.isArray(v) ? v.map(dec) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [id(k), dec(x)])) : v);
-  const { _u, ...rest } = d;
-  return dec(rest);
-}
-// 지난 시즌 보기: 주소에 ?y=year-6 처럼 시즌이 있으면 얼려 둔 그 시즌의 화면 데이터(data/seasons/<시즌>.js)를 대신 읽는다.
-// 목록(seasons)에 없는 값이거나 파일을 못 읽으면 현재 시즌 그대로 연다
-{
-  const y = new URLSearchParams(location.search).get('y'), cur = window.ALGS;
-  if (y && (cur?.seasons || []).some((x) => x.slug === y)) {
-    const ok = await new Promise((res) => { const el = document.createElement('script'); el.src = `data/seasons/${y}.js`; el.onload = () => res(true); el.onerror = () => res(false); document.head.appendChild(el); });
-    if (!ok || !window.ALGS?.archived) window.ALGS = cur;
-  }
-}
-let A = unpack(window.ALGS);
+import { loadSeason, createVersionPoller } from './modules/data.js';
+import { store } from './modules/storage.js';
+import { parseHash, qsLink, sharePath } from './modules/router.js';
+import { SCH_REG, scheduleView } from './modules/schedule.js';
+import { createReplay } from './modules/replay.js';
+import { esc, dayKey, hhmm, dayLabel, dateTime, sTime, fmt, REGION, PHASE_KO, EVENT_KO, ko } from './modules/format.js';
+import { ptsOf, ptsTd, ptsLine, PTS_TH, updateSeriesResults } from './modules/scores.js';
+import { GROUPS, snakeGroup, buildChampionship } from './modules/championship.js';
+
+let A = await loadSeason();
 // 대진 구조(단계·진출 규칙·진행 그림)는 규칙 파일(config/rules/<시즌>.json 의 brackets)에서 온다. 진행 방식이 바뀌면 그 파일만 고친다
-//   LCQ_STAGES·CH_BK: 단계 표 / LCQ_FLOW·CH_FLOW: 단계 ← [앞 단계, 몇 위부터, 몇 위까지] (다음 경기 점수표 칸) / *_FLOW_L: 진행 그림 / CH_GS: 조별 리그 대진 / PO_FLOW_L: 플레이오프 그림
-let LCQ_STAGES, LCQ_FLOW, LCQ_FLOW_L, CH_GS, CH_GS_DAYS, CH_BK, CH_FLOW, CH_FLOW_L, PO_FLOW_L;
+//   LCQ_STAGES: 단계 표 / LCQ_FLOW: 다음 경기 진출 조건 / *_FLOW_L: 진행 그림
+let LCQ_STAGES, LCQ_FLOW, LCQ_FLOW_L, CH_FLOW_L, PO_FLOW_L;
 function loadBrackets() {
   const K = A.season?.brackets || {}, L = K.lcq || {}, H = K.championship || {};
   LCQ_STAGES = L.stages || []; LCQ_FLOW = L.feeds || {}; LCQ_FLOW_L = L.flow || { h: 0, nodes: {}, edges: [] };
-  CH_GS = H.groupMatches || []; CH_GS_DAYS = H.groupDays || null; CH_BK = H.stages || []; CH_FLOW = H.feeds || {}; CH_FLOW_L = H.flow || { h: 0, nodes: {}, edges: [] };
+  CH_FLOW_L = H.flow || { h: 0, nodes: {}, edges: [] };
   PO_FLOW_L = K.playoffs?.flow || { nodes: {}, edges: [] };
 }
 loadBrackets();
@@ -38,12 +29,6 @@ const yearLabel = () => String(A.season?.name || 'ALGS').replace(/^ALGS\s+/, '')
 const C = window.ALGS_CONFIG || {};
 const app = document.getElementById('app');
 
-/* ---------- 설정 (브라우저별 저장, 실패해도 동작) ---------- */
-const mem = {};
-const store = {
-  get(k, d) { try { const v = localStorage.getItem('algskr.' + k); return v === null ? d : JSON.parse(v); } catch { return k in mem ? mem[k] : d; } },
-  set(k, v) { mem[k] = v; try { localStorage.setItem('algskr.' + k, JSON.stringify(v)); } catch {} },
-};
 // 언어 (assets/i18n.js): 화면은 한국어로 그리고, 다른 언어면 그린 뒤 문구를 바꾼다
 const I = window.I18N || { lang: 'ko', info: { tz: 'KST' }, t: (x) => x, tree() {}, chrome() {}, setLang() {} };
 const TZL = I.info.tz;
@@ -163,31 +148,6 @@ function openFeedback(kind, ctx = '') {
 const fbLink = (kind, ctx, label) => `<button type="button" class="link-btn fb-link" data-feedback="${esc(kind)}" data-ctx="${esc(ctx)}">${esc(label)}</button>`;
 
 /* ---------- 유틸 ---------- */
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const TZ = 'Asia/Seoul';
-// 날짜·시각·숫자 표기는 화면을 그릴 때마다 수천 번 불린다. 포매터를 한 번만 만들고, 같은 시각 문자열은 계산해 둔 값을 다시 쓴다
-const DF_DAY = new Intl.DateTimeFormat('sv-SE', { timeZone: TZ }), DF_HM = new Intl.DateTimeFormat('sv-SE', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }), NF = new Intl.NumberFormat('ko-KR');
-const memoStr = (f) => { const m = new Map(); return (k) => { if (typeof k !== 'string') return f(k); let v = m.get(k); if (v === undefined) { if (m.size > 4000) m.clear(); v = f(k); m.set(k, v); } return v; }; };
-const dayKey = memoStr((iso) => DF_DAY.format(new Date(iso)));
-// 시각은 언제나 24시간제 HH:mm (sv-SE 형식은 오전/오후 없이 00~23시로 나온다. 기기의 12시간제 설정과 상관없음)
-const hhmm = memoStr((iso) => DF_HM.format(new Date(iso)));
-const WD = { ja: ['日', '月', '火', '水', '木', '金', '土'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] }[I.lang] || ['일', '월', '화', '수', '목', '금', '토'];
-const dayLabel = (key) => { const [y, m, d] = key.split('-').map(Number); const wd = WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; return `${String(m).padStart(2, '0')}.${String(d).padStart(2, '0')} (${wd})`; };
-const dateTime = (iso) => `${dayLabel(dayKey(iso))} ${hhmm(iso)}`;
-// 시리즈 시각 표시: 공식 시각이 지역 구분 없는 임시값이면 '시각 미정'
-const sTime = (s) => (s.timeTbd ? '시각 미정' : hhmm(s.start));
-const fmt = (n) => (typeof n === 'number' ? NF.format(n) : (n ?? '–').toLocaleString('ko-KR'));
-// 점수 표기 (모든 점수표 공통): 순위 / 킬 / 종합 (= 순위 점수 / 킬 점수 / 종합 점수)
-//   ALGS는 킬 1개 = 1점이라 킬 점수 = 킬 수, 순위 점수 = 종합 점수 − 킬 점수
-//   새 점수표를 만들 때도 PTS_TH(머리글 3칸)·ptsTd(칸 3개)·ptsLine(문장)을 쓴다
-//   표의 등수 칸은 '#'로 적어 '순위'(순위 점수) 칸과 헷갈리지 않게 한다
-const ptsOf = (pts, kills) => ({ pp: pts != null && kills != null ? pts - kills : null, kp: kills ?? null, tp: pts ?? null });
-// data-tr: 번역 사전 키 (메뉴의 '순위'(Standings)와 구분)
-//   칸마다 pp(순위 점수)·kp(킬 점수)·tp(종합) 클래스
-const PTS_TH = '<th class="r pts-h pp" title="순위 점수" data-tr="순위 점수 칸">순위</th><th class="r pts-h kp" title="킬 점수" data-tr="킬 점수 칸">킬</th><th class="r pts-h tp" title="종합 점수" data-tr="종합 점수 칸">종합</th>';
-// place: 한 게임(매치)의 결과 표일 때 그 게임 순위. 1·2·3위의 종합 점수는 금·은·동 글자색(.m1 .m2 .m3)
-const ptsTd = (pts, kills, place) => { const p = ptsOf(pts, kills); return `<td class="r num pp">${p.pp ?? '–'}</td><td class="r num kp">${p.kp ?? '–'}</td><td class="r num tp"><b${place >= 1 && place <= 3 ? ` class="m${place}"` : ''}>${p.tp ?? '–'}</b></td>`; };
-const ptsLine = (pts, kills) => { const p = ptsOf(pts, kills); return p.pp == null ? `종합 ${p.tp ?? '–'}점` : `순위 ${p.pp} / 킬 ${p.kp} / 종합 ${p.tp}점`; };
 // 게임별 점수 열 (G1, G2, …): 시리즈(단계)의 게임마다 팀의 그 게임 점수와 그 게임 순위·킬. 머리글은 게임 번호 + 지도 약자(누르면 그 게임 다시보기).
 //   표가 충분히 넓으면(CSS 컨테이너 쿼리 .gview 720px 이상) 종합 점수 옆에 열로 늘 보인다.
 //   팀 줄을 누르면 그 아래에 선수 명단(선수·코치)이 펼쳐지고, 좁으면(휴대폰) 열 대신 그 팀의 G1~G6 카드(지도·점수·순위·킬)도 함께 펼쳐진다(GOPEN, 다시 그려도 유지).
@@ -298,22 +258,6 @@ document.addEventListener('click', (e) => {
   if (det?.classList.contains('gdet')) { det.hidden = !GOPEN.has(k); tr.setAttribute('aria-expanded', String(GOPEN.has(k))); if (!det.hidden) pulseCls(det, 'anim-open', 400); }
   render(); // 처음 펼치면 게임 기록을 받기 시작한다 (받은 뒤 다시 그려 채운다)
 });
-const REGION = { 'apac-n': 'APAC North', 'apac-s': 'APAC South', emea: 'EMEA', americas: 'Americas', global: '국제전' };
-const PHASE_KO = {
-  'Group Stage': '조별 리그', 'Bracket Stage': '브래킷', 'Match Point Finals': '매치 포인트 결승', 'Survival Stage': '서바이벌 스테이지',
-  'Winners Round': '승자 라운드', 'Elimination Round 1': '패자부활 1라운드', Eliminated: '탈락', 'Elimination Round 2': '패자부활 2라운드',
-  'Winners Round 1 Lobby A': '승자 1라운드 그룹 A', 'Winners Round 1 Lobby B': '승자 1라운드 그룹 B', 'Winners Round 2': '승자 2라운드',
-  'Regional Finals': '리전 결승', 'Split 2 Pro League': '정규 시즌', 'Split 1 Pro League': '정규 시즌',
-};
-const EVENT_KO = { 'Split 2 Playoffs': 'Split 2 플레이오프', 'Split 1 Playoffs at EWC': 'Split 1 플레이오프', 'Split 2 Pro League': 'Split 2 프로리그', 'Split 1 Pro League': 'Split 1 프로리그', 'Last Chance Qualifier': 'LCQ', Championship: '챔피언십' };
-// 사전에 없는 이름은 규칙으로: 'Split N Pro League'(단계 이름이면 정규 시즌), 'Split N Playoffs …'
-const ko = (s, map) => {
-  s = s || '';
-  if (map[s]) return map[s];
-  if (map === PHASE_KO && /^Split \d Pro League$/.test(s)) return '정규 시즌';
-  if (map === EVENT_KO) s = s.replace(/^Split (\d) Playoffs.*$/, 'Split $1 플레이오프').replace(/^Split (\d) Pro League$/, 'Split $1 프로리그');
-  return s.replace(/^Group ([A-D]) vs ([A-D])$/, '$1조 vs $2조');
-};
 const team = (short) => A.teams[short];
 // 공식 API 응답의 팀 → 사이트 약칭. 2부 팀 가운데 약칭이 프로리그 팀과 겹쳐 빌드가 바꾼 팀(GROW·BURG·FIH·VE·AURA2 등, A.shortFix: 팀 ID → 약칭)은
 //   브라우저가 공식 API를 직접 받을 때(실시간 점수·명단·다시보기)도 같은 약칭을 써야 다른 팀으로 보이지 않는다
@@ -385,13 +329,6 @@ const timedItems = (series, extras, o) => [...series.map((s) => ({ t: s.start, h
 const seriesState = (s) => s.status === 'completed' ? '종료' : s.live || s.status === 'live' ? 'LIVE' : s.timeTbd ? '시각 미정' : until(s.start) || '시작 대기';
 
 /* ---------- 라우터 ---------- */
-function parseHash() {
-  const raw = location.hash.replace(/^#/, '') || '/';
-  const [path, qs] = raw.split('?');
-  return { parts: path.split('/').filter(Boolean), q: new URLSearchParams(qs || '') };
-}
-const qsLink = (path, q, patch) => { const p = new URLSearchParams(q); for (const [k, v] of Object.entries(patch)) (v == null ? p.delete(k) : p.set(k, v)); const t = p.toString(); return `#${path}${t ? '?' + t : ''}`; }; // 값이 null이면 그 항목을 뺀다
-
 // 페이지마다 다른 제목: 탭·기록·공유 시트에 어느 화면인지 보인다 (예: 'RIDDLEORDER ZERO · 팀 · EASY ALGS KR')
 const TAB_NAME = { schedule: '경기', standings: '순위', points: '포인트', teams: '팀', players: '팀', streams: '방송', rules: '규칙' };
 function setPageTitle(parts, q) {
@@ -410,13 +347,6 @@ function setPageTitle(parts, q) {
 // 링크 공유: 주소를 '#'·'?'·'&'·'=' 없는 경로로 만든다 (DC인사이드 같은 게시판은 그 뒤를 잘라 버리고, 미리보기 수집기도 '#' 뒤를 못 읽는다).
 //   …/s/standings/-/r/emea/m/a/pm/storm-point/  = 화면 경로 + '-' + 이름/값 쌍. 언어(브라우저 기본과 다를 때 lang)·지난 시즌(y)도 같은 쌍으로 담는다.
 //   자주 공유되는 화면은 빌드(scripts/share.mjs)가 실제 파일로 만들어 두고(미리보기 카드 있음), 나머지는 site/404.html 이 풀어 준다.
-//   경로 규칙(sharePath)은 scripts/share.mjs 의 같은 이름 함수와 반드시 같아야 한다.
-const SHARE_ORDER = ['r', 'm', 'pm'];
-const shareSeg = (s) => encodeURIComponent(String(s)).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
-function sharePath(parts, pairs) {
-  const ps = pairs.slice().sort((a, b) => { const i = SHARE_ORDER.indexOf(a[0]), j = SHARE_ORDER.indexOf(b[0]); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0); });
-  return [...parts.map(shareSeg), ...(ps.length ? ['-', ...ps.flatMap(([k, v]) => [shareSeg(k), shareSeg(v)])] : [])].join('/');
-}
 function shareUrl() {
   const { parts, q } = parseHash();
   const root = new URL('./', location.href); root.search = ''; root.hash = '';
@@ -1465,24 +1395,12 @@ function matchItem(s, o = {}) {
 
 const resultTable = (rows) => `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>팀</th>${PTS_TH}</tr></thead><tbody>${rows.map((r) => `<tr class="${rowCls(r)}"><td class="rank">${r.pos}${rankChange(r)}</td><td class="team">${krDot(r.kr, r.short)}${teamLink(r.short)}${coachBadge(r.kr, r.short)}</td>${ptsTd(r.pts, r.kills)}</tr>`).join('')}</tbody></table></div>`;
 
-/* ---------- 게임 다시보기: 공식 게임 결과로 탈락 순서를 재생 ---------- */
-// 공식 API는 게임 중 위치를 주지 않으므로, 게임별 최종 순위(= 탈락 순서)·킬·레전드·밴과 VOD 시점으로 다시 본다.
-const RP = {};
-async function loadReplay(sid) {
-  if (RP[sid]?.loading) return;
-  RP[sid] = { ...(RP[sid] || {}), loading: true }; // 다시 받는 동안에도 지난 값을 보여 준다
-  const api = LIVE.api, j = (u) => fetch(api + u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [m, vt, v] = await Promise.all([j(`/series/${sid}/matches`), j(`/series/${sid}/vods/timeline`), j(`/series/${sid}/vods`)]);
-  if (!m) { // 공식 API 실패: 지난 값이 있으면 그대로 두고, 없으면 '불러오지 못함'(다시 불러오기 버튼)
-    RP[sid] = RP[sid]?.matches ? { ...RP[sid], loading: false } : { err: true, at: Date.now() };
-    if (parseHash().parts[1] === 'replay') render();
-    return;
-  }
-  const matches = (m?.matches || []).filter((x) => x.status === 'completed' || x.status === 'live' || x.inGameStatus === 'postmatch');
-  const stats = await Promise.all(matches.map((x) => j(`/stats/series/${sid}/match/number/${x.matchNumber}`)));
-  RP[sid] = { matches, stats, segs: vt?.segments || [], vods: v?.vods || [], at: Date.now() };
-  if (parseHash().parts[1] === 'replay') render();
-}
+const replay = createReplay({
+  api: () => LIVE.api,
+  render,
+  translate: I.t,
+});
+
 const ytAt = (id, ms) => `https://www.youtube.com/watch?v=${encodeURIComponent(id)}&t=${Math.max(0, Math.floor(ms / 1000))}s`;
 function vodLinks(D, num, shorts) {
   const seg = D.segs.find((x) => x.type === 'match' && x.matchNumber === num);
@@ -1507,9 +1425,9 @@ function replayView(q) {
   const head = `<h1 class="title">게임 다시보기</h1>
     <p class="lead">게임마다 탈락 순서를 재생합니다. 재생바를 움직이면 그 시점까지 탈락한 팀과 남은 팀이 바뀝니다. 공식 데이터에는 게임 중 위치가 없어 지도 동선은 아직 없습니다.</p>
     <div class="controls"><label class="rp-pick"><span class="visually-hidden">시리즈 고르기</span><select id="rpSeries">${opts}</select></label></div>`;
-  const D = RP[s.id];
+  const D = replay.get(s.id);
   if (D?.err) return head + `<div class="rp-err" role="alert"><p>공식 경기 기록을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.</p><button type="button" class="rp-retry" data-rp-retry="${esc(s.id)}">다시 불러오기</button></div>`;
-  if (!D || (D.loading && !D.matches)) { loadReplay(s.id); return head + '<p class="empty">공식 경기 기록을 불러오는 중…</p>'; }
+  if (!D || (D.loading && !D.matches)) { return head + '<p class="empty">공식 경기 기록을 불러오는 중…</p>'; }
   if (!D.matches.length) return head + '<p class="empty">이 시리즈의 게임 기록이 아직 없습니다.</p>';
   const g = Math.min(Math.max(1, +(q.get('g') || 1)), D.matches.length);
   const m = D.matches.at(g - 1), st = D.stats.at(g - 1);
@@ -1519,7 +1437,7 @@ function replayView(q) {
   const N = teams.length;
   // 탈락 순서: 낮은 순위부터. step = 지금까지 탈락한 팀 수 (N-1이면 우승 확정)
   const order = teams.slice().sort((a, b) => b.place - a.place);
-  window.__rp = { order: order.map((t) => t.short), N };
+  replay.setOrder(order);
   const krs = teams.filter((t) => isF(t.short)).map((t) => t.short);
   const bans = (m.bannedCharacters || []).map((b) => b.character?.name).filter(Boolean);
   const dur = m.playStartedAt && m.completedAt ? Math.round((new Date(m.completedAt) - new Date(m.playStartedAt)) / 60000) : null;
@@ -1540,85 +1458,12 @@ function replayView(q) {
       <div class="chips rp-vods">${vodLinks(D, m.matchNumber, krs)}</div>
     </section>`;
 }
-function bindReplay() {
-  const sel = document.getElementById('rpSeries');
-  if (sel) sel.addEventListener('change', () => { location.hash = `#/schedule/replay?s=${sel.value}&g=1`; });
-  app.querySelector('[data-rp-retry]')?.addEventListener('click', (e) => { delete RP[e.currentTarget.dataset.rpRetry]; render(); });
-  const sl = document.getElementById('rpSlider');
-  if (!sl || !window.__rp) return;
-  const { order, N } = window.__rp;
-  const pos = new Map(order.map((sh, i) => [sh, i]));
-  let timer = null;
-  const show = (step) => {
-    sl.value = step;
-    app.querySelectorAll('.rp-team').forEach((el) => {
-      const i = pos.get(el.dataset.team);
-      const out = i < step, win = step === N - 1 && i === N - 1;
-      el.classList.toggle('out', out); el.classList.toggle('win', win);
-      el.querySelector('.rp-state').textContent = I.t(win ? '챔피언' : out ? `${N - i}위 탈락` : '생존');
-    });
-    app.querySelectorAll('.rp-ev').forEach((li) => { li.hidden = +li.dataset.step > step + (step === N - 1 ? 1 : 0); });
-    document.getElementById('rpCount').textContent = I.t(step === N - 1 ? '게임 종료' : `${N - step}팀 생존`);
-  };
-  const stop = () => { clearInterval(timer); timer = null; document.getElementById('rpPlay').textContent = '▶'; };
-  sl.addEventListener('input', () => { stop(); show(+sl.value); });
-  document.getElementById('rpPlay').addEventListener('click', () => {
-    if (timer) return stop();
-    if (+sl.value >= N - 1) show(0);
-    document.getElementById('rpPlay').textContent = '❚❚';
-    timer = setInterval(() => { const v = +sl.value + 1; show(v); if (v >= N - 1) stop(); }, 900);
-  });
-  document.getElementById('rpBack').addEventListener('click', () => { stop(); show(Math.max(0, +sl.value - 1)); });
-  document.getElementById('rpFwd').addEventListener('click', () => { stop(); show(Math.min(N - 1, +sl.value + 1)); });
-  document.getElementById('rpEnd').addEventListener('click', () => { stop(); show(N - 1); });
-  show(0);
-}
-
-const SCH_REG = { 'apac-n': 'APAC N', 'apac-s': 'APAC S', emea: 'EMEA', americas: 'Americas', global: '국제전' };
-const SCH_DAYS = 3; // 지난 결과: 처음에 보여 줄 날 수 (나머지는 '이전 결과 더 보기'를 누르면 그린다)
-function scheduleDates(dates, selected, q) {
-  if (dates.length < 2) return '';
-  const today = dayKey(now());
-  const links = [null, ...dates].map((date) => {
-    let label = date ? '시각 미정' : '전체';
-    if (date && date !== 'tbd') {
-      const weekday = date === today ? '오늘' : WD[new Date(date).getUTCDay()];
-      label = `<small>${weekday}</small><time datetime="${date}">${date.slice(5).replace('-', '.')}</time>`;
-    }
-    return `<a href="${esc(qsLink('/schedule', q, { date }))}" aria-current="${date === selected ? 'date' : 'false'}">${label}</a>`;
-  });
-  return `<nav class="sch-dates" aria-label="${esc(I.t('경기 날짜'))}">${links.join('')}</nav>`;
-}
 function schedule(parts, q) {
   if (parts[1] === 'replay') return replayView(q);
-  const view = q.get('view') === 'results' ? 'results' : 'upcoming';
-  const kronly = q.get('kr') === '1';
-  let list = A.series.filter((s) => (view === 'results' ? s.status === 'completed' : s.status !== 'completed'));
-  if (kronly) list = list.filter(isKrSeries);
-  // 지역 칩: 지금 목록에 있는 지역만 (한 지역뿐이면 칩을 내지 않는다)
-  const regs = Object.keys(SCH_REG).filter((r) => list.some((s) => s.region === r));
-  const reg = regs.length > 1 && regs.includes(q.get('r')) ? q.get('r') : null;
-  if (reg) list = list.filter((s) => s.region === reg);
-  list.sort((a, b) => (view === 'results' ? b.start.localeCompare(a.start) : a.start.localeCompare(b.start)));
-  const days = {}, xdays = {};
-  for (const s of list) (days[s.timeTbd && view !== 'results' ? 'tbd' : dayKey(s.start)] ||= []).push(s);
-  if (view === 'upcoming') for (const x of extrasUpcoming().filter((x) => (!kronly || isKrExtra(x)) && (!reg || !x.region || x.region === reg))) { const d = dayKey(x.start); (xdays[d] ||= []).push(x); days[d] ||= []; }
-  const order = Object.keys(days).filter((d) => d !== 'tbd').sort(); if (days.tbd) order.push('tbd');
-  // 공식 시각이 임시값인 시리즈(LCQ 일부 지역)는 날짜도 확실하지 않아 맨 뒤 '시각 미정'에 모은다
-  const dates = view === 'results' ? Object.keys(days) : order;
-  const selected = dates.length > 1 && dates.includes(q.get('date')) ? q.get('date') : null;
-  const keys = selected ? [selected] : dates;
-  const day = (d) => { const ss = days[d], xs = xdays[d] || []; return `<section class="day"><h2 class="day-h">${d === 'tbd' ? '시각 미정' : dayLabel(d)}<small>${[ss.length ? `${ss.length}시리즈` : '', xs.length ? `일정 ${xs.length}` : ''].filter(Boolean).join(' · ')}</small></h2>${timedItems(ss, xs, { cd: true })}</section>`; };
-  const shown = view === 'results' ? keys.slice(0, SCH_DAYS) : keys, rest = view === 'results' ? keys.slice(SCH_DAYS) : [];
-  const more = rest.length ? `<div class="days sch-more" id="schMore" hidden${lazy(() => rest.map(day).join(''))}></div><button type="button" class="more-days" data-toggle="schMore" aria-expanded="false">이전 결과 더 보기 (${rest.length}일)</button>` : '';
-  const chip = (patch, on, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(qsLink('/schedule', q, { date: null, ...patch }))}" aria-current="${on}">${label}</a>`;
-  return `<h1 class="title">경기</h1>
-    <div class="sch-bar">
-      <div class="sch-chips" role="group" aria-label="경기 필터">${chip({ kr: kronly ? null : '1' }, kronly, `<i aria-hidden="true">★</i> ${ML().only}`, 'kr')}${regs.length > 1 ? `<span class="sep" aria-hidden="true"></span>${chip({ r: null }, !reg, '전체 지역')}${regs.map((r) => chip({ r }, reg === r, SCH_REG[r])).join('')}` : ''}</div>
-      <div class="sch-note"><span>한국 시간(KST) 기준 · 한 시리즈는 보통 6게임</span>${refreshNote(true)}</div>
-      ${scheduleDates(dates, selected, q)}
-    </div>
-    ${keys.length ? `<div class="days sch-days">${shown.map(day).join('')}</div>${more}` : '<p class="empty">조건에 맞는 경기가 없습니다. 필터를 끄면 전체 경기를 볼 수 있습니다.</p>'}`;
+  return scheduleView(q, {
+    series: A.series, extrasUpcoming, isKrSeries, isKrExtra, timedItems,
+    lazy, refreshNote, onlyLabel: ML().only, translate: I.t,
+  });
 }
 
 /* ---------- 순위 (진행 중 국제전) ---------- */
@@ -2176,8 +2021,6 @@ function stageHref(e) {
 }
 // 가장 최근 Split 프로리그가 아직 끝나지 않았는가 (시즌 일정표 기준). 끝나기 전의 순위는 '현재 순위'로 적는다
 const plOpen = () => { const r = (A.season.timeline || []).find((x) => x.key === `s${lastSplit()}pl`); return !!r?.end && new Date(r.end + 'T23:59:59-08:00') > now(); };
-const GROUPS = ['A', 'B', 'C', 'D'];
-const snakeGroup = (i) => { const r = Math.floor(i / 4), k = i % 4; return GROUPS[r % 2 ? 3 - k : k]; };
 const REGION_S = { 'apac-n': 'APN', 'apac-s': 'APS', emea: 'EMEA', americas: 'AMER' };
 // 지역별 LCQ 결승 상위 2팀 (끝난 지역만)
 function lcqQualifiers() {
@@ -2228,97 +2071,18 @@ function champsSeeds0() {
 //   4일차 매치 포인트 결승 20팀
 // 공식 시리즈(Group X vs Y, Winners Round …)가 생기면 공식 이름·순서·시각·결과를 쓴다
 // 조별 리그 대진(CH_GS)·단계(CH_BK)·진출 규칙(CH_FLOW)은 규칙 파일 brackets.championship 에 있다
-// 조별 리그 i번째(0부터) 시리즈가 며칠째인가(0부터): 규칙 파일 groupDays(날마다 시리즈 수, 챔피언십은 부록 D7의 [4, 2]). 없으면 반반
-const gsDay = (i, n) => { const D = CH_GS_DAYS; if (!D?.length) return i < n / 2 ? 0 : 1; let k = 0; for (let d = 0; d < D.length; d++) { k += D[d]; if (i < k) return d; } return D.length - 1; };
-const addDay = (ymd, n) => { const d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const champsSeries = () => A.series.filter((s) => (s.eventSlug || '').startsWith('champs'));
 const champsNow = () => intlCurrent() && /champs/.test(A.intl?.slug || '');
-function completeStandings(rows, size) {
-  return rows?.length === size && rows.every((r) => r.short && Number.isInteger(r.pos) && r.pos >= 1 && r.pos <= size)
-    && new Set(rows.map((r) => r.pos)).size === size && new Set(rows.map((r) => r.short)).size === size;
-}
 function champsBracket() {
   const tl = champsTimeline();
   const ss = champsSeries();
   // 공식 조별 리그 누적 (공식 조 배정 포함): 진행 중에는 실시간 값, 끝난 뒤에는 보관된 값
   const pastCh = (A.past || []).find((e) => /^champs/.test(e.slug || ''));
   const off = champsNow() ? A.intl.rows : pastCh?.rows?.length ? pastCh.rows : null;
-  const { seeds: raw, Q, allDone, fixed } = champsSeeds();
-  // 조별 리그 시리즈 (공식 일정이 나왔으면 공식 이름·순서)
-  const offGs = ss.filter((x) => /^Group [A-D] vs [A-D]$/.test(x.name)).sort((a, b) => a.start.localeCompare(b.start));
-  // 시작 전: 조별 리그 시리즈마다 공식 출전 명단이 나와 있으면 거기서 조를 읽는다 (A조 팀 = 'A vs …' 경기에만 나오는 팀)
-  const lineG = (() => {
-    if (off || offGs.length < 3 || offGs.some((x) => new Set(x.lineup).size !== 20)) return null;
-    const m = new Map();
-    for (const x of offGs) { const gs = x.name.match(/^Group ([A-D]) vs ([A-D])$/).slice(1); for (const sh of x.lineup) m.set(sh, (m.get(sh) || GROUPS).filter((g) => gs.includes(g))); }
-    if (m.size !== raw.length || !raw.every((t) => m.get(t.short)?.length === 1)) return null;
-    const assigned = [...m.values()].map(([group]) => group);
-    return GROUPS.every((group) => assigned.filter((g) => g === group).length === 10) ? m : null;
-  })();
-  const offG = (sh) => off?.find((r) => r.short === sh)?.group || lineG?.get(sh)?.[0];
-  const seeds = raw.map((t) => (t.tbd ? t : { ...t, group: offG(t.short) || t.group }));
-  const bySh = new Map(seeds.filter((t) => !t.tbd).map((t) => [t.short, t]));
-  const seed = (sh) => { const t = bySh.get(sh), g = offG(sh) || t?.group; return t ? { n: t.seed, label: `${g}조 · ${t.seed}번 시드` } : g ? { n: 999, label: `${g}조` } : null; };
-  const slotOfSeed = (t) => ({ short: t.tbd ? null : t.short, label: t.tbd ? `${t.group}조 · LCQ 진출 팀` : `${t.group}조 · ${t.seed}번 시드` });
-  const B = { kind: 'champs', FLOW: CH_FLOW, seed, seeds, Q, allDone, tl, ss, official: !!off || !!lineG || !!fixed, fixed: !!fixed && !off && !lineG };
-  const day = (i) => (tl ? addDay(tl.start, i) : null);
-  const stOf = (S, x) => ({ ...S, s: x, start: x?.start, tbd: !!x?.timeTbd, status: !x ? 'none' : x.status === 'completed' ? 'completed' : x.live || x.status === 'live' ? 'live' : 'pending' });
-  const pairs = offGs.length ? offGs.map((x) => x.name.match(/^Group ([A-D]) vs ([A-D])$/).slice(1)) : CH_GS;
-  const gsl = pairs.map(([g1, g2], i) => {
-    const st = stOf({ key: `g${i + 1}`, ko: `조별 리그 ${g1}조 vs ${g2}조`, tab: `${g1} vs ${g2}`, n: 20, date: day(gsDay(i, pairs.length)) }, offGs[i]);
-    st.slots = seeds.filter((t) => t.group === g1 || t.group === g2).map(slotOfSeed);
-    st.from = `<span>${g1}조 10팀 + ${g2}조 10팀</span>`;
-    return st;
+  return buildChampionship({
+    rules: A.season.brackets.championship, timeline: tl, series: ss, official: off,
+    qualification: champsSeeds(), krOf, xteam, gamesNeed, gameTie,
   });
-  // 조별 리그 누적: 공식 누적 순위, 없으면 끝난·진행 중 조별 리그 결과를 합산 (점수 → 킬 → 시드)
-  let rows = off ? off.map((r) => ({ pos: r.pos, short: r.short, pts: r.pts, kills: r.kills, kr: krOf(r.short) })) : null;
-  let computed = false;
-  const played = gsl.filter((st) => st.s?.results?.length);
-  if (!rows && played.length) {
-    const sum = new Map(seeds.filter((t) => !t.tbd).map((t) => [t.short, { short: t.short, pts: 0, kills: 0 }]));
-    for (const st of played) for (const r of st.s.results) { const o = sum.get(r.short) || { short: r.short, pts: 0, kills: 0 }; o.pts += r.pts; o.kills += r.kills; sum.set(r.short, o); }
-    // 점수가 같으면 규정 부록 C7.1(단일 게임 점수 → 단일 게임 순위 → 단일 게임 킬). 게임별 기록은 동점이 있을 때만 받고, 받기 전에는 킬 합 → 시드로 임시 정렬
-    const ser = played.map((st) => st.s), gid = (sh) => xteam(sh)?.id || bySh.get(sh)?.id || null;
-    const vals = [...sum.values()];
-    if (vals.some((o) => vals.some((x) => x !== o && x.pts === o.pts))) gamesNeed(ser);
-    rows = vals.sort((a, b) => b.pts - a.pts || gameTie(ser, gid(a.short), ser, gid(b.short)) || b.kills - a.kills || (seed(a.short)?.n ?? 999) - (seed(b.short)?.n ?? 999)).map((o, i) => ({ ...o, pos: i + 1, kr: krOf(o.short) }));
-    computed = true;
-  }
-  // 완료 상태가 결과보다 먼저 도착할 수 있다. 누락된 점수를 0으로 간주해 진출 팀을 배정하지 않는다.
-  const gsDone = gsl.length === CH_GS.length && gsl.every((st) => st.status === 'completed');
-  const completeGroups = !computed || (gsl.every((st) => completeStandings(st.s?.results, st.n))
-    && seeds.every((t) => gsl.filter((st) => st.s.results.some((r) => r.short === t.short)).length === GROUPS.length - 1));
-  const gs = { key: 'gs', ko: '조별 리그 순위', tab: '조별 순위', n: 40, cut: 20, up: '승자 라운드', down: '패자 1R', computed,
-    s: rows ? { results: rows, status: gsDone ? 'completed' : 'live' } : null,
-    status: gsDone ? 'completed' : gsl.some((st) => st.status === 'live') ? 'live' : played.length ? 'pending' : 'none',
-    whenText: tl ? `${dayLabel(day(0))} ~ ${dayLabel(day(1))}` : '', tabText: '', date: day(0),
-    slots: seeds.map(slotOfSeed), from: `<span>40팀 (조별 리그 ${gsl.length}경기 합산)</span>` };
-  B.gs = gs;
-  for (const st of gsl) B[st.key] = st;
-  // 브래킷·결승
-  for (const S of CH_BK) B[S.key] = stOf({ ...S, date: day(S.day) }, ss.find((y) => y.name === S.name || (S.key === 'f' && y.phase === 'Match Point Finals')));
-  const qualified = new Map();
-  for (const stage of [gs, ...CH_BK.map((s) => B[s.key])]) {
-    if (stage.status !== 'completed' || (stage === gs && !completeGroups)) continue;
-    const results = stage.s?.results;
-    if (completeStandings(results, stage.n)) qualified.set(stage.key, new Map(results.map((r) => [r.pos, r.short])));
-  }
-  for (const S of CH_BK) {
-    B[S.key].slots = CH_FLOW[S.key].flatMap(([k, a, b]) => Array.from({ length: b - a + 1 }, (_, i) => {
-      const p = a + i;
-      return { short: qualified.get(k)?.get(p) || null, label: `${k === 'gs' ? '조별' : B[k].tab} ${p}위` };
-    }));
-  }
-  const bk = CH_BK.map((S) => B[S.key]);
-  if (bk.every((st) => st.start)) bk.sort((a, b) => a.start.localeCompare(b.start)); // 공식 일정 순서
-  B.list = [...gsl, gs, ...bk];
-  for (const st of B.list) {
-    const x = st.s, filled = st.slots.filter((y) => y.short).map((y) => y.short);
-    st.teams = x?.results?.length ? x.results.map((r) => r.short) : x?.lineup?.length ? x.lineup : filled;
-  }
-  B.started = gsl.some((st) => st.status === 'live' || st.status === 'completed');
-  B.done = B.f.status === 'completed';
-  return B;
 }
 function champsView(q, base) {
   const BD = board();
@@ -2934,7 +2698,7 @@ function pidOf(name) {
 const playerLink = (name, html) => { const id = pidOf(name); return id ? `<a class="plink" href="#/players/${encodeURIComponent(id)}">${html ?? esc(name)}</a>` : (html ?? esc(name)); };
 const pName = (p) => `${isKrP(p) ? `<b class="krn">${esc(p.n)}</b>` : esc(p.n)}${p.mix ? '<sup class="mix" title="한국계 (국적과 대표 국가가 다르거나 운영자 확인)">계</sup>' : ''}`;
 // 로스터 변경 기록 (scripts/rosters.mjs가 빌드마다 남김): 공식 로스터 변경, Liquipedia로 먼저 반영, 수동 반영, 2부 팀 명단·이름
-const ROSTER_KIND = { official: '공식 로스터 변경', auto: '자동 반영', 'auto-end': '자동 반영 끝', manual: '수동 반영', 'manual-end': '수동 반영 삭제', cc: '2부 팀 명단 변경', rename: '2부 팀 이름 변경', start: '자동 확인 시작' };
+const ROSTER_KIND = { departure: '팀 이탈', official: '공식 로스터 변경', auto: '자동 반영', 'auto-end': '자동 반영 끝', manual: '수동 반영', 'manual-end': '수동 반영 삭제', cc: '2부 팀 명단 변경', rename: '2부 팀 이름 변경', start: '자동 확인 시작' };
 function rosterLogView(q) {
   const all = A.rosterLog || [];
   const r = q.get('r') || 'all';
@@ -2945,12 +2709,12 @@ function rosterLogView(q) {
   // 날짜마다 묶음 줄을 넣고, 처음에는 앞 40건만 보인다 (나머지는 '더 보기')
   const SHOW = 40;
   let lastDay = '';
-  const rows = list.map((e, i) => { const d = dayKey(e.at), x = i >= SHOW ? ' xtra' : ''; const head = d !== lastDay ? `<tr class="rl-day${x}"><th colspan="5" scope="rowgroup">${esc(dayLabel(d))}</th></tr>` : ''; lastDay = d; return head + `<tr class="${e.team ? rowCls({ short: e.team }) : ''}${x}"><td class="num small rl-at">${esc(hhmm(e.at))}</td><td class="small rl-kind"><span class="tag ${e.kind === 'auto' ? 'kr' : e.kind === 'official' ? 'ok' : ''}">${esc(ROSTER_KIND[e.kind] || e.kind)}</span></td><td class="team">${who(e)}${e.region ? `<small>${esc(REGION[e.region] || '')}</small>` : ''}</td><td class="small rl-out${e.was || (e.out || []).length ? '' : ' none'}">${e.was ? `<span>구 ${esc(e.was)}</span>` : (e.out || []).map(esc).join(', ')}</td><td class="small rl-in${(e.in || []).length ? '' : ' none'}">${(e.in || []).map(esc).join(', ')}</td></tr>`; }).join('');
+  const rows = list.map((e, i) => { const d = dayKey(e.at), x = i >= SHOW ? ' xtra' : ''; const head = d !== lastDay ? `<tr class="rl-day${x}"><th colspan="5" scope="rowgroup">${esc(dayLabel(d))}</th></tr>` : ''; lastDay = d; return head + `<tr class="${e.team ? rowCls({ short: e.team }) : ''}${x}"><td class="num small rl-at">${esc(hhmm(e.at))}</td><td class="small rl-kind"><span class="tag ${e.kind === 'auto' ? 'kr' : e.kind === 'official' ? 'ok' : ''}">${esc(ROSTER_KIND[e.kind] || e.kind)}</span>${e.kind === "departure" ? `<small><a href="https://liquipedia.net/apexlegends/${encodeURIComponent(e.page.replaceAll(" ", "_"))}" target="_blank" rel="noopener">${esc(e.date)}</a></small>` : ""}</td><td class="team">${who(e)}${e.region ? `<small>${esc(REGION[e.region] || '')}</small>` : ''}</td><td class="small rl-out${e.was || (e.out || []).length ? '' : ' none'}">${e.was ? `<span>구 ${esc(e.was)}</span>` : (e.out || []).map(esc).join(', ')}</td><td class="small rl-in${(e.in || []).length ? '' : ' none'}">${(e.in || []).map(esc).join(', ')}</td></tr>`; }).join('');
   return `<h1 class="title">로스터 변경</h1>
     <p class="lead">팀에서 빠지거나 새로 들어온 선수 기록입니다(최신순). 약 5분마다 공식 로스터와 Liquipedia를 확인합니다. Liquipedia에 먼저 올라온 이적은 '자동 반영'으로 팀 로스터·CP에 미리 넣고, 공식 로스터에 올라오면 그쪽을 따릅니다.</p>
     <div class="controls">${seg}</div>
     ${list.length ? `<div class="tbl-wrap rl-wrap${list.length > SHOW ? ' clip' : ''}"><table class="tbl rl"><thead><tr><th>시각</th><th>종류</th><th>팀</th><th>빠진 선수</th><th>들어온 선수</th></tr></thead><tbody>${rows}</tbody></table>${list.length > SHOW ? `<button type="button" class="tm-more" data-unclip="1">${list.length - SHOW}건 더 보기</button>` : ''}</div>` : '<p class="empty">기록이 없습니다.</p>'}
-    <p class="caption"><a href="https://github.com/LaplusSUGAR/algs-kr/blob/main/logs/roster-changes.md" target="_blank" rel="noopener">전체 기록 (GitHub)</a></p>`;
+    <p class="caption"><a href="https://github.com/LaplusSUGAR/algs-kr/blob/main/logs/roster-changes.md" target="_blank" rel="noopener">전체 기록 (GitHub)</a> · <a href="https://liquipedia.net/apexlegends/Portal:Transfers" target="_blank" rel="noopener">Liquipedia Transfers</a></p>`;
 }
 // 팀의 지금 단계 (팀 목록·상세 배지): LCQ 위치 · 챔피언십 직행 · 국제전 단계. k = lcq | direct | live | out | intl
 //   lcqBracket 은 대회마다 한 번만 만들고 팀별로 찾는다 (팀 120개마다 다시 만들지 않게)
@@ -3917,7 +3681,7 @@ function bind() {
     tr.addEventListener('click', (e) => { if (e.target.closest('a')) return; go(); });
     tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
-  bindReplay();
+  replay.bind(app);
   app.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
   app.querySelectorAll('[data-fav]').forEach((b) => b.addEventListener('click', () => {
     if (!b.classList.contains('fav-chip')) return toggleFav(b.dataset.fav);
@@ -4046,20 +3810,6 @@ function updatePill() {
 // 진행 중이거나 5분 안에 시작하는 시리즈 (시작 후 10시간까지)
 const liveCandidates = () => A.series.filter((s) => s.status !== 'completed' && new Date(s.start) - now() < 5 * 60e3 && now() - new Date(s.start) < 10 * 3600e3);
 let liveTimer = null;
-// 같은 순위표를 다시 받아도 직전 순위 변동을 유지한다. 빈 응답은 첫 게임 전에도 온다.
-function updateSeriesResults(series, rows, liveNow) {
-  if (!rows.some((row) => row.pos > 0)) return;
-  if (liveNow && series.results?.length) {
-    const previous = new Map(series.results.map((row) => [row.short, row]));
-    const changed = rows.some((row) => row.pos !== previous.get(row.short)?.pos);
-    for (const row of rows) {
-      const old = previous.get(row.short);
-      if (old?.pos > 0 && row.pos > 0) row.rankChange = changed ? old.pos - row.pos : old.rankChange;
-    }
-  }
-  series.results = rows;
-}
-
 function rankChange(row) {
   if (!row.rankChange) return '';
   const up = row.rankChange > 0;
@@ -4166,50 +3916,15 @@ document.addEventListener('visibilitychange', () => {
   if (LIVE.mode === 'direct') { pollDirect(); if (Date.now() - OFF.lastAt > OFF.ms) refreshOfficial(); }
   if (!parseHash().parts[0]) render();
 });
-const initialData = document.querySelector('script[src^="data/algs-data.js"]');
-let curVer = initialData && new URL(initialData.src).searchParams.get('v');
-let checkingVersion = false;
-async function pollVer() {
-  if (FROZEN || document.hidden || checkingVersion) return;
-  checkingVersion = true;
-  try {
-    const r = await fetch(`${C.verUrl}?t=${Date.now()}`, { cache: 'no-store' });
-    if (!r.ok) return;
-    const { v } = await r.json();
-    if (!v || v === curVer) return;
-    await reloadData(v);
-    curVer = v;
-  } catch {
-    // 다음 확인 때 같은 버전도 다시 시도한다.
-  } finally {
-    checkingVersion = false;
-  }
-}
-async function reloadData(v) {
-  const previous = window.ALGS;
-  const script = document.createElement('script');
-  script.src = `data/algs-data.js?v=${encodeURIComponent(v)}`;
-  try {
-    await new Promise((resolve, reject) => {
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.appendChild(script);
-    });
-  } finally {
-    script.remove();
-  }
-  if (window.ALGS === previous || !window.ALGS?.season || !Array.isArray(window.ALGS.series)) {
-    window.ALGS = previous;
-    throw new Error('경기 데이터 로드 실패');
-  }
-  A = unpack(window.ALGS);
+const pollVer = FROZEN ? () => {} : createVersionPoller(C.verUrl, (data) => {
+  A = data;
   loadBrackets();
   applyLive();
   footer();
   render();
   updatePill();
   if (LIVE.mode === 'direct') pollDirect();
-}
+});
 let live = null, liveEtag = null;
 async function pollLive() {
   if (!C.liveUrl) return;

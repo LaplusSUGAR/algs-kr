@@ -65,7 +65,7 @@ jobs:
         env:
           LP_TEAMS_MAX: ${{ inputs.refresh == '1' && '8' || '2' }}
         run: node scripts/fetch-lp-teams.mjs ${{ inputs.refresh == '1' && '--force' || '' }}
-      - name: Liquipedia 팀 페이지 로스터·선수 정보 (7일에 1회, refresh=1·squads면 지금)
+      - name: Liquipedia 이적 표 확인 (변경 시 또는 6시간마다 팀 명단, 매주 전체 갱신)
         run: node scripts/fetch-lp-squads.mjs ${{ (inputs.refresh == '1' || inputs.refresh == 'squads') && '--force --raw' || '' }}
       - name: 팀 로고 (Liquipedia 확인 → 이름·선수 대조 → 받기·캡처 → 64·160px WebP, 새로 만들 것이 있을 때만 도구 설치)
         run: node scripts/logos.mjs --plan || (npm i --no-save --no-package-lock sharp@0.33 playwright-core@1.47.2 && node scripts/logos.mjs)

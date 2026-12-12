@@ -6,11 +6,12 @@
 //   - 선수 국적(한국 판별): 공식 API country
 //   - Challenger Circuit·LCQ 참가 명단: Liquipedia 위키 원문(raw/lp/lcq.json, teams-src.json)
 //   - 수동 보정: config/overrides.json (팀 한글명, 색, 한국 판정 강제 등)
+import { unpackIds } from '../site/assets/modules/data.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, readJson, writeText, hash, normRegion, REGION_LABEL, nameKey } from './lib.mjs';
 import { nk as logoKey } from './lp-teams-parse.mjs';
-import { createRosterWatch } from './rosters.mjs';
+import { createRosterWatch, squadDepartures } from './rosters.mjs';
 import { seasonName, buildTimeline, lpYear, lpSeasonPage } from './season.mjs';
 import { loadRules, scoringOf, rulesBrief, lcqRuleStart, LCQ_ORDER, lcqStage } from './rules.mjs';
 import { buildSharePages, writeSharePages } from './share.mjs';
@@ -20,6 +21,16 @@ function stampAssets() {
   const idx = path.join(ROOT, 'site/index.html');
   let html = fs.readFileSync(idx, 'utf8');
   const before = html;
+  // app.js와 하위 모듈의 상대 경로를 모두 같은 버전의 파일로 연결한다.
+  const imports = {};
+  const modules = path.join(ROOT, 'site/assets/modules');
+  for (const name of fs.readdirSync(modules).sort()) {
+    if (!name.endsWith('.js')) continue;
+    const url = './assets/modules/' + name;
+    imports[url] = url + '?v=' + hash(fs.readFileSync(path.join(modules, name), 'utf8'));
+  }
+  const importMap = `<script type="importmap">${JSON.stringify({ imports })}</script>`;
+  html = html.replace(/(?:<script type="importmap">.*?<\/script>\s*)?(?=<script type="module" src="assets\/app\.js)/, importMap + '\n  ');
   for (const rel of ['assets/style.css', 'assets/app.js', 'assets/config.js', 'assets/i18n.js']) {
     const h = hash(fs.readFileSync(path.join(ROOT, 'site', rel), 'utf8'));
     html = html.replace(new RegExp(`${rel.replace('.', '\\.')}(\\?v=\\w+)?"`), `${rel}?v=${h}"`);
@@ -182,6 +193,22 @@ const cpRosterOut = {}, cpRosterAdd = Object.fromEntries(Object.entries(ov.cpRos
     // 들어온 코치는 팀 CP(선수 상위 3인) 계산에 넣지 않는다
     (cpRosterAdd[m.team] ||= []).push(...(m.in || []).filter((n) => ROLE_CODE[pcfg(n).role] !== 'k' && !(cpRosterAdd[m.team] || []).includes(n)));
   }
+  // LCQ와 수동 이동을 적용한 뒤 남은 선수만 검사한다.
+  const squads = lpMine(readJson('raw/lp/squads.json', null));
+  const start = algs.events.map(e => e[4]?.slice(0, 10)).filter(Boolean).sort()[0];
+  const today = new Date(NOW).toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+  const departures = [];
+  for (const t of Object.values(teams)) {
+    if (!currentIds.has(t.id)) continue;
+    for (const m of squadDepartures(t, squads, start, today, ignored, RW.joined)) {
+      t.roster = t.roster.filter(p => !m.out.includes(p.n));
+      (cpRosterOut[t.short] ||= []).push(...m.out);
+      cpRosterAdd[t.short] = (cpRosterAdd[t.short] || []).filter(n => !m.out.includes(n));
+      departures.push(m);
+    }
+  }
+  RW.departures(departures);
+  rosterMoves.push(...departures);
 }
 
 // 한국 선수·코치 판정은 국적 KR만. 한국계(혼혈·이중국적, mix)는 표시만 하고 한국 관련 팀으로 묶지 않는다.
@@ -193,7 +220,7 @@ for (const key of Object.keys(algs.pl).sort()) { // s1 → s2 순서로 최신 �
 for (const t of Object.values(teams)) {
   t.current = currentIds.has(t.id);
   if (!t.current) { t.krPlayers = []; }
-  else if (t.roster.length) t.krPlayers = t.roster.filter((p) => isKrP(p) && p.r !== 'k').map((p) => p.n);
+  else if (t.roster.length || cpRosterOut[t.short]?.length) t.krPlayers = t.roster.filter((p) => isKrP(p) && p.r !== 'k').map((p) => p.n);
   t.krCoaches = t.current ? t.roster.filter((p) => isKrP(p) && p.r === 'k').map((p) => p.n) : [];
   // 3인 라인업 기준: 한국 선수 2명 이상 = 한국 팀, 1명 = 한국 선수 소속 팀, 선수는 없고 한국 코치만 = 한국 코치 팀
   // kc: 한국 코치가 있는 팀 (화면에서 파란색으로 따로 구별)
@@ -514,7 +541,7 @@ const playerStreams = algs.krStreams.map(([team, name, role, provider, ch]) => {
   const links = Object.fromEntries(PLATFORMS.map((p) => [p, null]));
   if (provider && PLATFORMS.includes(provider)) links[provider] = streamUrl(provider, ch);
   for (const src of [lpLinks(name), manual(name)]) for (const p of PLATFORMS) if (src[p]) links[p] = src[p];
-  return { team, name, role, links, mix: rp?.mix ? 1 : 0, gone: teams[shortToId[team]]?.roster?.length && !rp ? 1 : 0 };
+  return { team, name, role, links, mix: rp?.mix ? 1 : 0, gone: (teams[shortToId[team]]?.roster?.length || cpRosterOut[team]?.length) && !rp ? 1 : 0 };
 }).filter((p) => teams[shortToId[p.team]]?.current !== false)
   // 공식 명단에는 남아 있어도 로스터 변경(rosterMoves)으로 팀을 나간 사람은 방송 목록에서 뺀다
   .filter((p) => { if (p.gone) console.log(`[build] 방송 목록에서 뺌: ${p.name} (${p.team} 로스터에 없음)`); return !p.gone; }).map(({ gone, ...p }) => p).sort((a, b) => (a.role === 'coach') - (b.role === 'coach'));
@@ -612,7 +639,7 @@ const data = {
 };
 
 // 용량 줄이기: 26자 공식 ID(ULID, 선수·팀·대회·시리즈)는 화면 데이터에 수천 번 나온다(원본의 약 30%).
-// 모든 ID를 표(_u) 하나에 모으고 그 자리에는 '~순번(36진수)'만 남긴다. 화면(app.js unpack)이 읽자마자 원래 값으로 되돌리므로
+// 모든 ID를 표(_u) 하나에 모으고 그 자리에는 '~순번(36진수)'만 남긴다. 화면(data.js unpackIds)이 읽자마자 원래 값으로 되돌리므로
 // 다른 코드는 그대로 원래 ID를 본다. 되돌린 값이 원본과 똑같은지 여기서 확인하고, 다르면 줄이지 않고 그대로 낸다.
 function packIds(obj) {
   const ULID = /^[0-9A-HJKMNP-TV-Z]{26}$/, MARK = /^~[0-9a-z]+$/;
@@ -629,15 +656,6 @@ function packIds(obj) {
   if (JSON.stringify(unpackIds(packed)) !== JSON.stringify(obj)) { console.log('[build] ID 줄이기 확인 실패: 줄이지 않고 냄'); return obj; }
   return packed;
 }
-// site/assets/app.js의 unpack과 같은 규칙 (확인용)
-function unpackIds(d) {
-  const U = d._u, MARK = /^~[0-9a-z]+$/;
-  const id = (x) => (MARK.test(x) ? U[parseInt(x.slice(1), 36)] : x);
-  const dec = (v) => (typeof v === 'string' ? id(v) : Array.isArray(v) ? v.map(dec) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [id(k), dec(x)])) : v);
-  const { _u, ...rest } = d;
-  return dec(rest);
-}
-
 // 채널 목록 파일은 내용이 바뀔 때만 다시 쓴다 (본 데이터 버전과 따로)
 { const pc = season.povChannels || {};
   const pov = (pc.prefixes || []).flatMap((x) => [...Array.from({ length: pc.teams || 20 }, (_, i) => `${x}_team${i + 1}`), ...(pc.map ? [`${x}_map`] : [])]);

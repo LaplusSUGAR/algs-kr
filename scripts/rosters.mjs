@@ -49,6 +49,37 @@ export function lcqOpponents(text) {
   }));
 }
 
+// 팀명이 다르면 조직 이름과 분대 표기가 일치하고 같은 선수가 2명 이상일 때만 연결한다.
+// 이전 계약 기록, 복귀, 날짜 미상, 비활성, 이후 수동 영입은 제외한다.
+export function squadDepartures(t, squads, start, today, ignored, joined = () => null) {
+  if (!start || !squads?.teams || !t.roster.length) return [];
+  const players = new Set(t.roster.filter(p => p.r !== 'k').map(p => nk(p.n)).filter(Boolean));
+  const pages = Object.entries(squads.teams);
+  const exact = pages.filter(([title]) => nk(title) === nk(t.name));
+  const matches = exact.length ? exact : pages.filter(([title, rows]) => {
+    const parts = title.split(/[ _]+/).map(nk).filter(Boolean);
+    const name = nk(t.name);
+    if (parts.length < 2 || parts[0].length < 3 || !name.startsWith(parts[0]) || !name.endsWith(parts.at(-1))) return false;
+    return new Set(rows.filter(r => !r.staff && players.has(nk(r.n)) && (r.status !== 'former' || r.leave >= start))
+      .map(r => nk(r.n))).size >= 2;
+  });
+  if (matches.length !== 1) return [];
+  const [page, rows] = matches[0];
+  const byDate = new Map();
+  for (const p of t.roster) {
+    const key = nk(p.n);
+    if (!key || ignored(t.short, p.n) || t.roster.filter(x => nk(x.n) === key).length !== 1) continue;
+    const history = rows.filter(r => nk(r.n) === key);
+    if (history.some(r => r.status !== 'former')) continue;
+    const date = history.map(r => r.leave).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)).sort().at(-1);
+    if (!date || date < start || date > today || joined(t.short, p.n) >= date || (p.moved && (typeof p.moved !== 'string' || p.moved >= date))) continue;
+    if (!Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) continue;
+    if (!byDate.has(date)) byDate.set(date, { team: t.short, page, out: [], in: [], date, auto: 1 });
+    byDate.get(date).out.push(p.n);
+  }
+  return [...byDate.values()];
+}
+
 export function createRosterWatch(nowIso) {
   const state = read(STATE, null);
   const first = !state;
@@ -74,6 +105,9 @@ export function createRosterWatch(nowIso) {
       const pAll = [...p.players, ...p.coaches], cAll = [...c.players, ...c.coaches];
       const out = [...p.players.filter((n) => !cAll.includes(n)), ...p.coaches.filter((n) => !cAll.includes(n)).map((n) => `${n} (코치)`)];
       const inn = [...c.players.filter((n) => !pAll.includes(n)), ...c.coaches.filter((n) => !pAll.includes(n)).map((n) => `${n} (코치)`)];
+      for (const n of cAll) if (!pAll.includes(n)) {
+        (st.joined ||= {})[sh + '|' + nk(n)] = nowIso.slice(0, 10);
+      }
       if (out.length || inn.length) { add({ kind: 'official', team: sh, teamName: c.name, region: c.region, out, in: inn }); W.changedTeams.add(sh); }
     }
     W.cur = cur;
@@ -163,6 +197,17 @@ export function createRosterWatch(nowIso) {
     }
   };
 
+  W.joined = (sh, n) => st.joined?.[sh + '|' + nk(n)];
+  W.departures = (moves) => {
+    const key = m => JSON.stringify([m.team, m.date, [...m.out].sort()]);
+    const prev = new Set((st.departures || []).map(key));
+    for (const m of moves) if (!prev.has(key(m))) {
+      const c = W.cur[m.team];
+      add({ ...m, kind: 'departure', teamName: c?.name, region: c?.region });
+    }
+    st.departures = moves;
+  };
+
   W.save = () => {
     if (first) add({ kind: 'start', team: '', out: [], in: [] });
     log.sort((a, b) => b.at.localeCompare(a.at));
@@ -181,13 +226,13 @@ export function createRosterWatch(nowIso) {
   return W;
 }
 
-const KIND = { official: '공식 로스터 변경', auto: '자동 반영 (Liquipedia)', 'auto-end': '자동 반영 끝 (공식 반영 또는 Liquipedia 되돌림)', manual: '수동 반영 (config)', 'manual-end': '수동 반영 삭제', cc: '2부 팀 명단 변경', rename: '2부 팀 이름 변경', start: '로스터 자동 확인 시작' };
+const KIND = { departure: '팀 명단 이탈 (Liquipedia)', official: '공식 로스터 변경', auto: '자동 반영 (Liquipedia)', 'auto-end': '자동 반영 끝 (공식 반영 또는 Liquipedia 되돌림)', manual: '수동 반영 (config)', 'manual-end': '수동 반영 삭제', cc: '2부 팀 명단 변경', rename: '2부 팀 이름 변경', start: '로스터 자동 확인 시작' };
 const REGION = { 'apac-n': 'APAC North', 'apac-s': 'APAC South', emea: 'EMEA', americas: 'Americas' };
 function md(log, st) {
   const kst = (iso) => new Date(iso).toLocaleString('sv-SE', { timeZone: 'Asia/Seoul' }).slice(0, 16);
-  const rows = log.map((e) => `| ${kst(e.at)} | ${KIND[e.kind] || e.kind} | ${REGION[e.region] || ''} | ${e.team}${e.teamName && e.teamName !== e.team ? ` (${e.teamName})` : ''} | ${e.out?.join(', ') || ''} | ${e.in?.join(', ') || ''}${e.was ? `구 ${e.was}` : ''} |`);
+  const rows = log.map((e) => `| ${kst(e.at)} | ${KIND[e.kind] || e.kind} | ${REGION[e.region] || ''} | ${e.team}${e.teamName && e.teamName !== e.team ? ` (${e.teamName})` : ''} | ${e.out?.join(', ') || ''}${e.date && e.kind === 'departure' ? ' (' + e.date + ')' : ''} | ${e.in?.join(', ') || ''}${e.was ? `구 ${e.was}` : ''} |`);
   const base = Object.entries(st.base || {}).filter(([, v]) => v.off.length || v.lp.length)
     .map(([sh, v]) => `| ${sh}${st.official?.[sh]?.name && st.official[sh].name !== sh ? ` (${st.official[sh].name})` : ''} | ${REGION[st.official?.[sh]?.region] || ''} | ${v.off.join(', ')} | ${v.lp.join(', ')} |`);
-  return `# 로스터 변경 기록\n\n빌드(약 5분마다)가 공식 API 로스터와 Liquipedia LCQ 참가 명단을 확인해 자동으로 남기는 기록입니다. 새것이 위에 있습니다. 시각은 한국 시간(KST).\n\n| 시각 (KST) | 종류 | 지역 | 팀 | 빠진 선수 | 들어온 선수 |\n| --- | --- | --- | --- | --- | --- |\n${rows.join('\n')}\n`
+  return `# 로스터 변경 기록\n\n빌드(약 5분마다)가 공식 API 로스터와 Liquipedia 이적 표·팀 명단·LCQ 참가 명단을 확인해 자동으로 남기는 기록입니다. 새것이 위에 있습니다. 시각은 한국 시간(KST).\n\n| 시각 (KST) | 종류 | 지역 | 팀 | 빠진 선수 | 들어온 선수 |\n| --- | --- | --- | --- | --- | --- |\n${rows.join('\n')}\n`
     + `\n## 확인용: 처음부터 달랐던 명단 (자동 반영하지 않음)\n\n공식 로스터와 Liquipedia LCQ 명단이 확인을 시작한 때부터 다른 선수입니다. 이름 표기 차이, 4번째 선수, 이미 있었던 이동이 섞여 있어 자동으로 바꾸지 않습니다. 실제 이동이면 config/overrides.json rosterMoves에 적어 주세요. 공식 로스터가 바뀌면 그 팀은 기준을 새로 잡습니다.\n\n| 팀 | 지역 | 공식에만 있는 선수 | Liquipedia에만 있는 선수 |\n| --- | --- | --- | --- |\n${base.join('\n')}\n`;
 }

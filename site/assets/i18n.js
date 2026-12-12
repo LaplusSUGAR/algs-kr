@@ -137,7 +137,7 @@
     ['대회 중', '大会中', 'Live event'], ['국제전 기록 없음', '国際大会の記録なし', 'No international results'], ['지역 리그 기록 없음', '地域リーグの記録なし', 'No league results'], ['최종 순위', '最終順位', 'Final placing'],
     // 로스터 변경 기록
     ['종류', '種類', 'Type'],
-    ['로스터 변경', 'ロースター変更', 'Roster changes'], ['공식 로스터 변경', '公式ロースター変更', 'Official roster change'], ['자동 반영', '自動反映', 'Auto-applied'], ['자동 반영 끝', '自動反映終了', 'Auto-apply ended'], ['수동 반영', '手動反映', 'Manual'], ['수동 반영 삭제', '手動反映削除', 'Manual removed'],
+    ['로스터 변경', 'ロースター変更', 'Roster changes'], ['팀 이탈', 'チーム離脱', 'Left team'], ['공식 로스터 변경', '公式ロースター変更', 'Official roster change'], ['자동 반영', '自動反映', 'Auto-applied'], ['자동 반영 끝', '自動反映終了', 'Auto-apply ended'], ['수동 반영', '手動反映', 'Manual'], ['수동 반영 삭제', '手動反映削除', 'Manual removed'],
     ['2부 팀 명단 변경', '2部チームのロースター変更', 'Tier-2 roster change'], ['2부 팀 이름 변경', '2部チームの名前変更', 'Tier-2 team renamed'], ['자동 확인 시작', '自動確認開始', 'Tracking started'],
     ['빠진 선수', '抜けた選手', 'Out'], ['들어온 선수', '加入した選手', 'In'], ['기록이 없습니다.', '記録がありません。', 'No records.'], ['전체 기록 (GitHub)', '全記録（GitHub）', 'Full log (GitHub)'],
     ['빌드(약 5분마다)가 공식 API 로스터와 Liquipedia LCQ 참가 명단을 확인해 남기는 기록입니다. 공식 로스터보다 Liquipedia에 먼저 올라온 이적은 자동으로 팀 로스터와 팀 CP에 반영하고, 공식 로스터가 같아지면 거둡니다.',

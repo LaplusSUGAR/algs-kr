@@ -44,6 +44,9 @@ async function openTournament(page) {
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
     if (url.origin !== 'http://localhost') return route.abort();
+    if (/^\/assets\/modules\/[\w-]+\.js$/.test(url.pathname)) {
+      return route.fulfill({ path: 'site' + url.pathname });
+    }
     const script = body => route.fulfill({ contentType: 'text/javascript', body });
     switch (url.pathname) {
       case '/': return route.fulfill({ path: 'site/index.html' });
