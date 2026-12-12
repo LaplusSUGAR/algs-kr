@@ -836,8 +836,7 @@ function nextCard(upcoming) {
   const days = calDays(first.start);
   const big = live ? 'LIVE' : days <= 0 ? '오늘' : `D-${days}`;
   // 공식 출전 명단이 나오기 전의 챔피언십 조별 리그는 사이트 계산 조로 관심 팀을 보여 준다
-  const proj = (s) => (!s.lineup?.length && /^champs/.test(s.eventSlug || '') && champsWait() ? champsBracketR().list.find((st) => st.s?.id === s.id)?.teams || [] : []);
-  const rows = set.map((s) => { const fs = (s.lineup?.length ? s.lineup : proj(s)).filter(isF); return `<li><b>${esc(ko(s.name, PHASE_KO))}${s.live ? ` ${gameNow(s)}` : ''}</b>${fs.length ? `<span class="nx-teams">${fs.slice(0, 4).map((sh) => `<a class="nx-chip ${CAT[krOf(sh)] || ''}" href="#/teams/${encodeURIComponent(sh)}">${esc(sh)}</a>`).join('')}${fs.length > 4 ? `<small>+${fs.length - 4}</small>` : ''}</span>` : ''}</li>`; }).join('');
+  const rows = set.map((s) => { const fs = seriesLineup(s).filter(isF); return `<li><b>${esc(ko(s.name, PHASE_KO))}${s.live ? ` ${gameNow(s)}` : ''}</b>${fs.length ? `<span class="nx-teams">${fs.slice(0, 4).map((sh) => `<a class="nx-chip ${CAT[krOf(sh)] || ''}" href="#/teams/${encodeURIComponent(sh)}">${esc(sh)}</a>`).join('')}${fs.length > 4 ? `<small>+${fs.length - 4}</small>` : ''}</span>` : ''}</li>`; }).join('');
   return `<section class="nx${live ? ' live' : ''}" aria-labelledby="h-nx">
     <div class="nx-top"><h2 id="h-nx"><span>${live ? '진행 중' : '다음 경기'}</span> · <span>${esc(ko(first.event, EVENT_KO))}</span> <span>${esc(REGION[first.region] || '')}</span></h2>${live ? watchBtn(first.region) : ''}</div>
     <div class="nx-when"><strong>${big}</strong><span><b>${esc(dayLabel(dayKey(first.start)))}</b><b${first.timeTbd ? ' class="tbd"' : ''}>${first.timeTbd ? '시간 미정' : `${esc(hhmm(first.start))} <small class="nx-tz">${esc(TZL)}</small>`}</b>${live || first.timeTbd ? '' : `<small class="nx-rel">${rt(first.start, 'rel')}</small>`}</span></div>
@@ -981,7 +980,7 @@ function icsFor(ids) {
   const ie = (s) => String(s).replace(/[\\,;]/g, (c) => '\\' + c).replace(/\n/g, '\\n');
   const url = `${location.origin}${location.pathname}#/schedule`;
   const evs = ss.map((s) => {
-    const fs = (s.lineup || []).filter(isF);
+    const fs = seriesLineup(s).filter(isF);
     return ['BEGIN:VEVENT', `UID:${s.id}@algs-kr`, `DTSTAMP:${f(now())}`, `DTSTART:${f(s.start)}`, `DTEND:${f(new Date(s.start).getTime() + 4 * 3.6e6)}`,
       `SUMMARY:${ie(`ALGS ${I.t(ko(s.event, EVENT_KO))}${s.region !== 'global' ? ` ${REGION[s.region] || ''}` : ''} · ${I.t(ko(s.name, PHASE_KO))}`)}`,
       `DESCRIPTION:${ie(`${fs.length ? `${I.t(ML().group)}: ${fs.join(', ')}\n` : ''}${url}`)}`, `URL:${url}`, 'END:VEVENT'].join('\r\n');
@@ -1083,9 +1082,10 @@ function krStageInfo(short) {
 }
 const krStage = (short) => krStageInfo(short).text;
 // short: 경기 탭 — '출전 N팀 확정'은 모든 카드에 같아 빼고 관심 팀만 (없으면 줄 없음)
-function lineupLine(s, short = false) {
-  if (!s.lineup?.length) return '';
-  const ks = krIn(s.lineup).sort((a, b) => (team(b)?.id === mainId()) - (team(a)?.id === mainId()));
+function lineupLine(s, lineup, compact = false) {
+  if (!lineup.length) return '';
+  const ks = krIn(lineup).sort((a, b) => (team(b)?.id === mainId()) - (team(a)?.id === mainId()));
+  const short = compact || !s.lineup?.length;
   if (short && !ks.length) return '';
   return `<div class="meta lineup">${short ? '' : `출전 ${s.lineup.length}팀 확정`}${ks.length ? `${short ? '' : ' · '}${ML().group} ${ks.map((sh) => `${krDot(krOf(sh), sh)}${teamLink(sh)}${outTag(sh)}${coachBadge(krOf(sh), sh)}`).join(' ')}` : ''}</div>`;
 }
@@ -1386,9 +1386,16 @@ function isKrSeries(s) {
   krsCache.set(s, { g: RGEN, v });
   return v;
 }
+// 공식 명단이 아직 없는 챔피언십 조별 경기는 대진표와 같은 조 편성을 사용한다.
+function seriesLineup(s) {
+  if (s.lineup?.length) return s.lineup;
+  if (s.results?.length || s.status === 'completed' || !s.eventSlug?.startsWith('champs') || s.phase !== 'Group Stage') return [];
+  return champsBracketR().list.find((stage) => stage.s?.id === s.id)?.teams || [];
+}
 function isKrSeries0(s) {
-  if ((s.results || []).some((r) => isF(r.short)) || (s.lineup || []).some(isF)) return true;
-  if (s.results?.length || s.lineup?.length) return false; // 출전 팀이 정해진 시리즈는 명단으로만 판단
+  const lineup = seriesLineup(s);
+  if ((s.results || []).some((r) => isF(r.short)) || lineup.some(isF)) return true;
+  if (s.results?.length || lineup.length) return false; // 출전 팀이 정해진 시리즈는 명단으로만 판단
   if (s.status !== 'completed') {
     if (focusList().some((k) => k.intl && s.eventId === A.intl?.eventId && k.intl.next === s.name)) return true;
     if (s.eventId === A.intl?.eventId && s.mp && focusList().length) return true;
@@ -1410,9 +1417,10 @@ function schCd(s) {
 }
 // o.cd: 경기 탭 — 남은 시간을 시각 아래로 옮기고 설명 줄은 ' · ' 로 나눈다 (홈 카드는 그대로)
 function matchItem(s, o = {}) {
+  const lineup = seriesLineup(s);
   const state = o.cd ? '' : seriesState(s);
   // 경기 탭(o.cd): 이름이 '매치 포인트 결승'이면 '매치 포인트' 표, 관심 팀 줄이 있으면 '한국' 표는 겹쳐서 뺀다
-  const nm = ko(s.name, PHASE_KO), krLine = o.cd && !s.results?.length && krIn(s.lineup || []).length;
+  const nm = ko(s.name, PHASE_KO), krLine = o.cd && !s.results?.length && krIn(lineup).length;
   const tags = [s.mp && !(o.cd && /매치 포인트/.test(nm)) ? '<span class="tag mp">매치 포인트</span>' : '', s.live ? `<span class="tag live">LIVE</span> ${gameNow(s)}${watchBtn(s.region)}` : '', s.liveFinal ? '<span class="tag">공식 결과 반영</span>' : '', isKrSeries(s) && !krLine ? `<span class="tag kr">${ML().tag}</span>` : ''].join(' ');
   let res = '';
   if (s.results?.length) {
@@ -1423,14 +1431,14 @@ function matchItem(s, o = {}) {
     const full = s.results.length > 5 ? `<details class="lz"><summary>${s.eventSlug.includes('pro-league') ? `상위 3팀과 ${ML().group} 팀 표` : `전체 ${s.results.length}팀 결과`}</summary><div${lazy(() => resultTable(s.results))}></div></details>` : ''; // 표는 펼칠 때 만든다
     res = spoil(`<div class="res">${inner}</div>${full}`, seriesKey(s)) + `<a class="more rp-link" href="#/schedule/replay?s=${s.id}">게임 다시보기</a>`;
   }
-  const mt = mainTeam(), mine = !!mt && ((s.lineup || []).includes(mt.short) || (s.results || []).some((r) => r.short === mt.short));
+  const mt = mainTeam(), mine = !!mt && (lineup.includes(mt.short) || (s.results || []).some((r) => r.short === mt.short));
   return `<article class="match${mine ? ' mine' : ''}">
     <time datetime="${s.start}"${s.timeTbd ? ' class="tbd"' : ''}>${sTime(s)}${o.cd ? schCd(s) : ''}</time>
     <div><div class="what">${o.cd && SCH_REG[s.region] && s.region !== 'global' ? `<span class="sreg r-${esc(s.region)}">${esc(SCH_REG[s.region])}</span>` : ''}${olink(officialUrl(s), esc(ko(s.name, PHASE_KO)))} ${gameCount(s)} ${mine ? '<span class="tag mine-tag">내 팀</span>' : ''}${tags}</div>
       <div class="meta">${o.cd
         ? `${REGION[s.region] && s.region === 'global' ? `<span class="mreg r-${esc(s.region)}">${esc(REGION[s.region])}</span>` : ''}${esc([ko(s.event, EVENT_KO), s.name === 'Regional Finals' || /Bracket Stage|Match Point Finals/.test(s.phase || '') ? '' : ko(s.phase, PHASE_KO)].filter(Boolean).join(' · '))}` // 지역을 맨 앞 작은 표로, 이름과 겹치는 단계(브래킷·매치 포인트 결승)는 뺀다
         : esc([ko(s.event, EVENT_KO), s.name === 'Regional Finals' ? '' : ko(s.phase, PHASE_KO), REGION[s.region], s.status !== 'completed' ? state : ''].filter(Boolean).join(', '))}</div>
-      ${res || lineupLine(s, !!o.cd)}</div>
+      ${res || lineupLine(s, lineup, !!o.cd)}</div>
   </article>`;
 }
 
@@ -2165,7 +2173,7 @@ function champsSeeds0() {
   if (allDone) {
     let all = [...direct, ...got].sort((a, b) => b.total - a.total || (a.total ? cpTie(a, b) : 0) || (a.via === b.via ? (a.via === 'lcq' ? lcqCmp(a, b) : a.rank - b.rank) : a.via === 'cp' ? -1 : 1));
     // 운영자가 확정을 알린 시드(config/overrides.json champsSeeds → A.champsSeeds)가 있고 40팀이 모두 맞으면 그 순서로 고정한다
-    const F = A.champsSeeds, fixed = F?.length === all.length && F.every((sh) => all.some((t) => t.short === sh));
+    const F = A.champsSeeds, fixed = F?.length === all.length && new Set(F).size === all.length && F.every((sh) => all.some((t) => t.short === sh));
     if (fixed) all = F.map((sh) => all.find((t) => t.short === sh));
     else if (F?.length) console.warn('[champs] champsSeeds 를 쓰지 않음: 진출 팀과 맞지 않음', F.filter((sh) => !all.some((t) => t.short === sh)));
     return { seeds: all.map((t, i) => ({ ...t, seed: i + 1, group: snakeGroup(i) })), Q, allDone, fixed };
@@ -3725,6 +3733,7 @@ function liveBadge() {
 }
 // 사이트를 열자마자 방송 상태가 보이게: 지난번에 받은 응답(5분 이내)을 먼저 쓰고, 새 응답이 오면 바꾼다
 let stCached = false, stRetry = 0, stFail = false;
+let retriedStale = false;
 // maxMin: 평소에는 5분 이내 응답만, 서버가 응답하지 않을 때는 60분 이내 응답까지 ('N분 전 기준'으로 표시)
 function loadStreamsCache(maxMin = 5) {
   if (!C.streamsUrl || ST) return;
@@ -3746,7 +3755,15 @@ async function pollStreams(force) {
   }
   const first = !ST || stCached || stFail; setStreams(j); stCached = false; stFail = false;
   // 예약 실행이 멈춰 값이 아주 낡았을 때만 몇 초 뒤 한 번 더 받아 온다 (Worker 가 요청을 받을 때 직접 모으는 경우가 대부분이라 그때는 필요 없다)
-  if (Date.now() - Date.parse(j.at) > 12 * 60e3 && !stRetry) stRetry = setTimeout(() => { stRetry = 0; pollStreams(); }, 4000);
+  if (Date.now() - Date.parse(j.at) > 12 * 60e3) {
+    if (!retriedStale) {
+      retriedStale = true;
+      stRetry = setTimeout(() => pollStreams(), 4000);
+    }
+  } else {
+    clearTimeout(stRetry);
+    retriedStale = false;
+  }
   try { localStorage.setItem('algskr.streams', JSON.stringify({ t: Date.now(), j })); } catch { /* 저장 못 해도 동작에는 지장 없음 */ }
   const sig = JSON.stringify([ST.live.map((l) => [l.key, l.platform]), (j.videos || []).length, j.ok]);
   liveBadge();
@@ -4037,25 +4054,49 @@ document.addEventListener('visibilitychange', () => {
   if (LIVE.mode === 'direct') { pollDirect(); if (Date.now() - OFF.lastAt > OFF.ms) refreshOfficial(); }
   if (!parseHash().parts[0]) render();
 });
-let curVer = null;
+const initialData = document.querySelector('script[src^="data/algs-data.js"]');
+let curVer = initialData && new URL(initialData.src).searchParams.get('v');
+let checkingVersion = false;
 async function pollVer() {
-  if (FROZEN || document.hidden) return;
+  if (FROZEN || document.hidden || checkingVersion) return;
+  checkingVersion = true;
   try {
     const r = await fetch(`${C.verUrl}?t=${Date.now()}`, { cache: 'no-store' });
     if (!r.ok) return;
     const { v } = await r.json();
-    if (curVer && v !== curVer) await reloadData(v);
+    if (!v || v === curVer) return;
+    await reloadData(v);
     curVer = v;
-  } catch {}
+  } catch {
+    // 다음 확인 때 같은 버전도 다시 시도한다.
+  } finally {
+    checkingVersion = false;
+  }
 }
-function reloadData(v) {
-  return new Promise((res) => {
-    const s = document.createElement('script');
-    s.src = `data/algs-data.js?v=${v}`;
-    s.onload = () => { s.remove(); A = unpack(window.ALGS); loadBrackets(); applyLive(); footer(); render(); updatePill(); if (LIVE.mode === 'direct') pollDirect(); res(); };
-    s.onerror = () => { s.remove(); res(); };
-    document.head.appendChild(s);
-  });
+async function reloadData(v) {
+  const previous = window.ALGS;
+  const script = document.createElement('script');
+  script.src = `data/algs-data.js?v=${encodeURIComponent(v)}`;
+  try {
+    await new Promise((resolve, reject) => {
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  } finally {
+    script.remove();
+  }
+  if (window.ALGS === previous || !window.ALGS?.season || !Array.isArray(window.ALGS.series)) {
+    window.ALGS = previous;
+    throw new Error('경기 데이터 로드 실패');
+  }
+  A = unpack(window.ALGS);
+  loadBrackets();
+  applyLive();
+  footer();
+  render();
+  updatePill();
+  if (LIVE.mode === 'direct') pollDirect();
 }
 let live = null, liveEtag = null;
 async function pollLive() {

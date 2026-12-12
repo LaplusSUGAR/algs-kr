@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { nk } from './lp-teams-parse.mjs';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+import { ROOT } from './lib.mjs';
 const STATE = path.join(ROOT, 'raw/rosters/state.json');
 const LOG_JSON = path.join(ROOT, 'logs/roster-changes.json');
 const LOG_MD = path.join(ROOT, 'logs/roster-changes.md');

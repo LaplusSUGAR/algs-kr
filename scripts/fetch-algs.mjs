@@ -159,7 +159,7 @@ async function collect(season, prev) {
     || (s.event?.slug || '').startsWith(`split-${latestSplit}-pro-league-apac-north`);
   const series = [];
   // 끝난 지 하루가 넘은 시리즈의 결과는 바뀌지 않으므로 이전 스냅샷 값을 쓴다 (매시 한 번은 모두 다시 받음)
-  const prevRes = new Map((prev.series || []).filter((r) => r[4] === 'completed' && r[9]).map((r) => [r[0], r[9]]));
+  const prevRes = new Map((prev.series || []).filter((r) => r[4] === 'completed' && r[9]?.length).map((r) => [r[0], r[9]]));
   const wanted = allSeries.filter(isWanted);
   const reuse = (s) => !FULL && s.status === 'completed' && prevRes.has(s.id) && Date.now() - new Date(s.startsAt) > 864e5;
   const stats = await pmap(wanted, (s) => ((s.status === 'completed' || s.status === 'live') && !reuse(s) ? get(`/stats/series/${s.id}`) : null));
@@ -171,6 +171,10 @@ async function collect(season, prev) {
       const intl = !(s.event?.slug || '').includes('pro-league');
       // 5번째 값: 1 = 매치 포인트 도달, 2 = 매치 포인트 우승
       res = (st.teams || []).filter((t) => intl || t.position <= 3 || krShorts.has(t.shortName)).map((t) => [t.position, resShort(t, s.event?.id), t.points, t.kills, t.wonMatchPoint ? 2 : t.matchPointEligible ? 1 : 0]);
+      if (s.status === 'completed' && !res.length) {
+        res = prevRes.get(s.id) || [];
+        console.warn('[algs] 완료 경기 통계 없음', s.id, res.length ? '이전 결과 유지' : '다음 수집에서 재시도');
+      }
     }
     series.push([s.id, s.event?.id, s.phase?.name, s.name, s.status, s.startsAt, s.region?.name || '', s.isMatchPointFormat ? 1 : 0, (s.matches || []).length, res]);
   }

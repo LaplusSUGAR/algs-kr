@@ -2,6 +2,7 @@
 // 로스터 최신화 대조용. 위키 원문(action=query)만 쓰므로 2초 간격 규칙으로 충분하다.
 //   node scripts/fetch-lp-squads.mjs          (7일이 지났을 때만 받음)
 //   node scripts/fetch-lp-squads.mjs --force  (지금 받기)
+import { pathToFileURL } from 'node:url';
 import { UA, readJson, writeJson, sleep } from './lib.mjs';
 import { lcqOpponents } from './rosters.mjs';
 
@@ -131,4 +132,4 @@ async function main() {
   console.log(`[lp-squads] 팀 ${Object.keys(teams).length}곳, 선수 ${Object.keys(players).length}명 저장`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.log('[lp-squads] 실패:', e.message); process.exitCode = 0; });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((e) => { console.log('[lp-squads] 실패:', e.message); process.exitCode = 0; });

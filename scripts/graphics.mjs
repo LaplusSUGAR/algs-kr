@@ -17,7 +17,7 @@ import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+import { ROOT } from './lib.mjs';
 const OUT_DIR = path.join(ROOT, 'graphics');
 const INDEX = path.join(OUT_DIR, 'index.json');
 const SPEC_VER = 2; // 규격(디자인)을 바꾸면 올린다 → 모든 그림을 새 규격으로 다시 만든다

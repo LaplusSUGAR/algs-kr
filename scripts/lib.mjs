@@ -1,9 +1,10 @@
 // 공통 유틸: 요청(재시도·User-Agent), 파일 입출력, 지역 이름 정규화
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 
-export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+export const ROOT = fileURLToPath(new URL('../', import.meta.url));
 export const UA = process.env.ALGS_KR_UA || 'algs-kr-fan-site/1.0 (+https://github.com/LaplusSUGAR/algs-kr)';
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

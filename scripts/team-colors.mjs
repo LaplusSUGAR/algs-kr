@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+import { ROOT } from './lib.mjs';
 const DIR = path.join(ROOT, 'site/logos/t');
 const OUT = path.join(ROOT, 'config/team-colors.json');
 const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
