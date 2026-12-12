@@ -168,6 +168,8 @@ for (const width of [390, 1366]) {
     page.on('pageerror', error => { errors.push(error.message); console.error(error.stack); });
     await openTournament(page);
     assert.deepEqual(await page.locator('.lcq-sch .nx-chip').allTextContents(), ['T1', 'T1', 'T1']);
+    await page.locator('[data-cp-jump="T1"]').click();
+    assert.equal(await page.locator('.cg-row:focus').getAttribute('data-cpt'), 'T1');
     await page.evaluate(simulate);
     for (const key of ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'gs', 'er1', 'wr', 'er2', 'f']) {
       const tab = page.locator('.lcq-tabs a[href$="m=' + key + '"]');
@@ -191,6 +193,15 @@ for (const width of [390, 1366]) {
     assert.equal(await page.locator('.match.mine').count(), 3);
     const links = page.locator('.match .lineup').first().locator('a');
     assert.deepEqual(await links.evaluateAll(items => items.map(link => link.hash)), ['#/teams/T2', '#/teams/T1']);
+    const dates = page.locator('.sch-dates time');
+    const date = await dates.last().getAttribute('datetime');
+    await dates.last().click();
+    await page.waitForSelector('.sch-dates [aria-current="date"] time');
+    assert.equal(await page.locator('.sch-days .day').count(), 1);
+    assert.equal(await page.locator('.sch-dates [aria-current="date"] time').getAttribute('datetime'), date);
+    await page.locator('.sch-dates a').first().click();
+    await page.waitForSelector('.sch-dates a:first-child[aria-current="date"]');
+    assert.equal(await page.locator('.match').count(), 5);
     assert.deepEqual(errors, []);
   });
 }

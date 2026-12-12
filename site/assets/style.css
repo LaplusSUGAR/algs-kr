@@ -1690,6 +1690,38 @@ a, button, summary, .seg a, .seg button { -webkit-tap-highlight-color: transpare
 }
 
 /* ---------- 경기 탭 (2026-11-19): 필터 칩 한 줄 · 남은 시간 · 날짜 고정 · 이전 결과 더 보기 ---------- */
+.sch-dates {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin-top: 12px;
+  padding: 4px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md, 6px);
+  background: var(--card);
+  scrollbar-width: thin;
+}
+.sch-dates a {
+  flex: 1 0 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 3px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.35;
+  text-decoration: none;
+  color: var(--ink);
+}
+.sch-dates small { font-size: 11px; color: var(--steel); }
+.sch-dates a:hover { background: var(--paper); }
+.sch-dates a[aria-current="date"] { background: var(--ink); color: var(--paper); }
+.sch-dates [aria-current="date"] small { color: inherit; }
+.sch-dates a:focus-visible { outline-offset: -2px; }
 .sch-bar { margin: 10px 0 2px; }
 .sch-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .sch-chips::-webkit-scrollbar { display: none; }
@@ -1737,6 +1769,9 @@ a, button, summary, .seg a, .seg button { -webkit-tap-highlight-color: transpare
 .nx-when > span { min-width: 0; }
 .nx-list li { justify-content: flex-start; }
 .nx-list li > b { min-width: 10.5em; }
+.nx-match { display: inline-flex; gap: 8px; align-items: center; min-height: 38px; color: var(--ink); text-decoration: none; }
+.nx-match::after { content: '›'; color: var(--apex); font-size: 18px; }
+.nx-match:hover { text-decoration: underline; }
 .nx-act { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .nx-ics { min-height: 44px; padding: 0 14px; border-radius: var(--r-sm); border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 700 13.5px var(--body); cursor: pointer; }
 .nx-ics:hover { border-color: var(--ink); }
@@ -1792,7 +1827,7 @@ a, button, summary, .seg a, .seg button { -webkit-tap-highlight-color: transpare
 @container (min-width: 600px) { .evr { grid-template-columns: repeat(4, minmax(0, 1fr)); } .evr li { grid-template-columns: 1fr; align-content: start; } .evr-s { text-align: left; } }
 /* 대회 중인데 방송이 없을 때 */
 .lv-none { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 14px 0 0; padding: 10px 12px; border-radius: 6px; background: var(--card); border: 1px solid var(--rule); font-size: 13px; }
-@container (max-width: 330px) { .nx-act { grid-template-columns: 1fr; } }
+@container (max-width: 295px) { .nx-act { grid-template-columns: 1fr; } }
 
 /* ---------- 포인트 탭 (11-19): 휴대폰에서 표가 화면 안에 들어오게, PC는 CP 막대 ---------- */
 /* 챔피언십 포인트 표: 상태 칸은 넓은 화면만, 휴대폰은 CP 숫자 아래 작은 글자 */
@@ -1836,11 +1871,23 @@ a, button, summary, .seg a, .seg button { -webkit-tap-highlight-color: transpare
 .cp-jump > span { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--steel); margin-right: 2px; }
 .cp-jump button { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 3px 10px 3px 6px; border: 1px solid var(--rule); border-left: 3px solid var(--kc-col, var(--rule)); border-radius: 4px; background: var(--card, var(--paper)); color: inherit; font: inherit; font-size: 12.5px; cursor: pointer; }
 .cp-jump button.main { border-color: var(--apex); border-left-color: var(--apex); }
+.cp-jump button span { color: var(--steel); }
+@media (max-width: 767px) {
+  .cp-jump button, .sch-chips a, .lcq-tabs.rows .seg a { min-height: 40px; }
+  .sch-chips a { display: inline-flex; align-items: center; gap: 4px; }
+  .sch-days .day:first-child { margin-top: 0; }
+  .sch-days .day:first-child .day-h { margin-top: 4px; }
+  .nx { padding: 16px; gap: 10px; }
+  .nx-list { gap: 2px; padding-top: 6px; }
+  .nx-when strong { font-size: clamp(44px, 18cqw, 64px); }
+  .nx-list .nx-chip, .nx-match, .st-tools .st-jump, .td-btns .td-btn,
+  a.chip:not(.mini), button[data-st-retry] { min-height: 40px; }
+}
 .cp-jump button:hover { background: var(--paper); }
 .cp-jump .tlogo { width: 18px; height: 18px; }
 @keyframes cpJump { 0%, 45% { background-color: color-mix(in srgb, var(--apex) 22%, transparent); } 100% { background-color: transparent; } }
-tr.jumped > td { animation: cpJump 2s ease-out; }
-@media (prefers-reduced-motion: reduce) { tr.jumped > td { animation: none; background-color: color-mix(in srgb, var(--apex) 16%, transparent); } }
+.cg-row.jumped, tr.jumped > td { animation: cpJump 2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .cg-row.jumped, tr.jumped > td { animation: none; background-color: color-mix(in srgb, var(--apex) 16%, transparent); } }
 
 /* 대회별 CP 내역: 대회 고르기는 스플릿마다 한 줄(줄바꿈), 휴대폰은 받은 선수를 팀 이름 아래로 */
 .ev-pick { display: grid; gap: 6px; margin: 12px 0 4px; }

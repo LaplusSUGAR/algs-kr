@@ -534,7 +534,7 @@ function markNewPins(sameAddr) {
   if (sameAddr && poiPinSeen && motionOK()) pins.forEach((p, i) => { if (!poiPinSeen.has(keys[i])) pulseCls(p, 'pin-new', 900); });
   poiPinSeen = pins.length ? new Set(keys) : null;
 }
-const H_SCROLL = ['.subtabs-in', '.seg', '.kr-strip'];
+const H_SCROLL = ['.subtabs-in', '.seg', '.kr-strip', '.sch-dates', '.sch-chips'];
 function render() {
   applyTeamTheme();
   const an = animNext; animNext = null;
@@ -575,6 +575,11 @@ function render() {
   bind();
   for (const [id, v] of keep) { const el = document.getElementById(id); if (el) { el.value = v; el.dispatchEvent(new Event('input')); } } // 데이터 갱신으로 다시 그려도 검색어 유지
   I.tree(app);
+  const date = app.querySelector('.sch-dates [aria-current="date"]');
+  if (date && !sameAddr) {
+    const rail = date.parentElement;
+    rail.scrollLeft += date.getBoundingClientRect().left - rail.getBoundingClientRect().left - (rail.clientWidth - date.offsetWidth) / 2;
+  }
   // 가로로 넘치는 LCQ 경기 탭: 고른 탭이 보이게
   const on = app.querySelector('.lcq-tabs [aria-current="true"]');
   if (on) { const bar = on.closest('.lcq-tabs'); bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2; }
@@ -835,8 +840,12 @@ function nextCard(upcoming) {
   const live = set.some((s) => s.live);
   const days = calDays(first.start);
   const big = live ? 'LIVE' : days <= 0 ? '오늘' : `D-${days}`;
-  // 공식 출전 명단이 나오기 전의 챔피언십 조별 리그는 사이트 계산 조로 관심 팀을 보여 준다
-  const rows = set.map((s) => `<li><b>${esc(ko(s.name, PHASE_KO))}${s.live ? ` ${gameNow(s)}` : ''}</b>${focusChips(seriesLineup(s))}</li>`).join('');
+  const rows = set.map((s) => {
+    const stage = championshipStage(s);
+    const title = esc(ko(s.name, PHASE_KO));
+    const link = stage ? `<a class="nx-match" href="#/standings?m=${stage.key}">${title}</a>` : title;
+    return `<li><b>${link}${s.live ? ` ${gameNow(s)}` : ''}</b>${focusChips(seriesLineup(s))}</li>`;
+  }).join('');
   return `<section class="nx${live ? ' live' : ''}" aria-labelledby="h-nx">
     <div class="nx-top"><h2 id="h-nx"><span>${live ? '진행 중' : '다음 경기'}</span> · <span>${esc(ko(first.event, EVENT_KO))}</span> <span>${esc(REGION[first.region] || '')}</span></h2>${live ? watchBtn(first.region) : ''}</div>
     <div class="nx-when"><strong>${big}</strong><span><b>${esc(dayLabel(dayKey(first.start)))}</b><b${first.timeTbd ? ' class="tbd"' : ''}>${first.timeTbd ? '시간 미정' : `${esc(hhmm(first.start))} <small class="nx-tz">${esc(TZL)}</small>`}</b>${live || first.timeTbd ? '' : `<small class="nx-rel">${rt(first.start, 'rel')}</small>`}</span></div>
@@ -1394,11 +1403,15 @@ function isKrSeries(s) {
   krsCache.set(s, { g: RGEN, v });
   return v;
 }
+function championshipStage(s) {
+  if (!s.eventSlug?.startsWith('champs') || !champsMain()) return null;
+  return champsBracketR().list.find((stage) => stage.s?.id === s.id);
+}
 // 공식 명단이 아직 없으면 조 편성과 앞 라운드 결과로 채운 대진표를 사용한다.
 function seriesLineup(s) {
   if (s.lineup?.length) return s.lineup;
-  if (s.results?.length || s.status === 'completed' || !s.eventSlug?.startsWith('champs')) return [];
-  return champsBracketR().list.find((stage) => stage.s?.id === s.id)?.teams || [];
+  if (s.results?.length || s.status === 'completed') return [];
+  return championshipStage(s)?.teams || [];
 }
 function isKrSeries0(s) {
   const lineup = seriesLineup(s);
@@ -1561,6 +1574,19 @@ function bindReplay() {
 
 const SCH_REG = { 'apac-n': 'APAC N', 'apac-s': 'APAC S', emea: 'EMEA', americas: 'Americas', global: '국제전' };
 const SCH_DAYS = 3; // 지난 결과: 처음에 보여 줄 날 수 (나머지는 '이전 결과 더 보기'를 누르면 그린다)
+function scheduleDates(dates, selected, q) {
+  if (dates.length < 2) return '';
+  const today = dayKey(now());
+  const links = [null, ...dates].map((date) => {
+    let label = date ? '시각 미정' : '전체';
+    if (date && date !== 'tbd') {
+      const weekday = date === today ? '오늘' : WD[new Date(date).getUTCDay()];
+      label = `<small>${weekday}</small><time datetime="${date}">${date.slice(5).replace('-', '.')}</time>`;
+    }
+    return `<a href="${esc(qsLink('/schedule', q, { date }))}" aria-current="${date === selected ? 'date' : 'false'}">${label}</a>`;
+  });
+  return `<nav class="sch-dates" aria-label="${esc(I.t('경기 날짜'))}">${links.join('')}</nav>`;
+}
 function schedule(parts, q) {
   if (parts[1] === 'replay') return replayView(q);
   const view = q.get('view') === 'results' ? 'results' : 'upcoming';
@@ -1577,15 +1603,18 @@ function schedule(parts, q) {
   if (view === 'upcoming') for (const x of extrasUpcoming().filter((x) => (!kronly || isKrExtra(x)) && (!reg || !x.region || x.region === reg))) { const d = dayKey(x.start); (xdays[d] ||= []).push(x); days[d] ||= []; }
   const order = Object.keys(days).filter((d) => d !== 'tbd').sort(); if (days.tbd) order.push('tbd');
   // 공식 시각이 임시값인 시리즈(LCQ 일부 지역)는 날짜도 확실하지 않아 맨 뒤 '시각 미정'에 모은다
-  const keys = view === 'results' ? Object.keys(days) : order;
+  const dates = view === 'results' ? Object.keys(days) : order;
+  const selected = dates.length > 1 && dates.includes(q.get('date')) ? q.get('date') : null;
+  const keys = selected ? [selected] : dates;
   const day = (d) => { const ss = days[d], xs = xdays[d] || []; return `<section class="day"><h2 class="day-h">${d === 'tbd' ? '시각 미정' : dayLabel(d)}<small>${[ss.length ? `${ss.length}시리즈` : '', xs.length ? `일정 ${xs.length}` : ''].filter(Boolean).join(' · ')}</small></h2>${timedItems(ss, xs, { cd: true })}</section>`; };
   const shown = view === 'results' ? keys.slice(0, SCH_DAYS) : keys, rest = view === 'results' ? keys.slice(SCH_DAYS) : [];
   const more = rest.length ? `<div class="days sch-more" id="schMore" hidden${lazy(() => rest.map(day).join(''))}></div><button type="button" class="more-days" data-toggle="schMore" aria-expanded="false">이전 결과 더 보기 (${rest.length}일)</button>` : '';
-  const chip = (patch, on, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${qsLink('/schedule', q, patch)}" aria-current="${on}">${label}</a>`;
+  const chip = (patch, on, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(qsLink('/schedule', q, { date: null, ...patch }))}" aria-current="${on}">${label}</a>`;
   return `<h1 class="title">경기</h1>
     <div class="sch-bar">
       <div class="sch-chips" role="group" aria-label="경기 필터">${chip({ kr: kronly ? null : '1' }, kronly, `<i aria-hidden="true">★</i> ${ML().only}`, 'kr')}${regs.length > 1 ? `<span class="sep" aria-hidden="true"></span>${chip({ r: null }, !reg, '전체 지역')}${regs.map((r) => chip({ r }, reg === r, SCH_REG[r])).join('')}` : ''}</div>
       <div class="sch-note"><span>한국 시간(KST) 기준 · 한 시리즈는 보통 6게임</span>${refreshNote(true)}</div>
+      ${scheduleDates(dates, selected, q)}
     </div>
     ${keys.length ? `<div class="days sch-days">${shown.map(day).join('')}</div>${more}` : '<p class="empty">조건에 맞는 경기가 없습니다. 필터를 끄면 전체 경기를 볼 수 있습니다.</p>'}`;
 }
@@ -2309,7 +2338,7 @@ function champsView(q, base) {
   const tabBar = `<nav class="lcq-tabs rows" aria-label="챔피언십 경기">${tabRow('조별 리그', tabs.filter(([k]) => isGs(k)))}${tabRow('브래킷 · 결승', tabs.filter(([k]) => !isGs(k)))}</nav>`;
   const row = (t) => t.tbd
     ? `<li class="cg-row tbd"><span class="cg-seed">${t.seed}</span><span class="cg-team"><span class="tag lcq">LCQ</span></span><small class="cg-reg">미정</small><span class="cg-cp"></span></li>`
-    : `<li class="cg-row ${rowCls(t)}${t.prov ? ' prov' : ''}"><span class="cg-seed">${t.seed}</span><span class="cg-team">${krDot(null, t.short)}${teamLink(t.short, team(t.short) ? t.short : undefined)}${t.via === 'lcq' ? ' <span class="tag lcq">LCQ</span>' : ''}${t.prov ? ' <span class="tag prov">예상</span>' : ''}</span><small class="cg-reg">${esc(REGION_S[t.region] || '')}</small><span class="cg-cp num">${t.total ? fmt(t.total) : '–'}</span></li>`;
+    : `<li tabindex="-1" data-cpt="${esc(t.short)}" class="cg-row ${rowCls(t)}${t.prov ? ' prov' : ''}"><span class="cg-seed">${t.seed}</span><span class="cg-team">${krDot(null, t.short)}${teamLink(t.short, team(t.short) ? t.short : undefined)}${t.via === 'lcq' ? ' <span class="tag lcq">LCQ</span>' : ''}${t.prov ? ' <span class="tag prov">예상</span>' : ''}</span><small class="cg-reg">${esc(REGION_S[t.region] || '')}</small><span class="cg-cp num">${t.total ? fmt(t.total) : '–'}</span></li>`;
   const groupsHtml = `<div class="cg-grid">${GROUPS.map((g) => { const ts = seeds.filter((t) => t.group === g); const nF = ts.filter((t) => !t.tbd && isF(t.short)).length; return `<section class="cg" aria-label="${g}조"><h3 class="cg-h"><b>${g}조</b><small>${allDone ? `${ts.length}팀${B.official ? '' : ' · <span class="cg-prov">예상</span>'}` : `${ts.filter((t) => !t.tbd && !t.prov).length}팀 확정`}${ts.some((t) => t.tbd || t.prov) ? ` · LCQ ${ts.filter((t) => t.tbd || t.prov).length}자리` : ''}${nF ? ` · ${esc(ML().tag)} ${nF}` : ''}</small></h3><ol class="cg-list">${ts.map(row).join('')}</ol></section>`; }).join('')}</div>`;
   // LCQ 진출 팀: 시드 근거(규정 3.8.1)가 읽히게 팀마다 결승 순위 · 결승 점수 · 지금 CP, 네 지역이 끝나면 시드 번호
   const cpNow = new Map(cpStanding().map((r) => [r.short, r.total || 0]));
@@ -2331,7 +2360,7 @@ function champsView(q, base) {
       <li>그래도 같으면 추첨</li>
     </ol></div></section>`;
   const how = `<section class="sec" aria-labelledby="h-ch-how"><h2 class="h2" id="h-ch-how">진행 방식</h2>${stageFlow(B, CH_FLOW_L, (k) => qsLink(base, q, { m: k }), '챔피언십 진행 방식')}</section>`;
-  const groupsSec = `<section class="sec"><h2 class="h2">조 편성</h2><p class="caption">${B.fixed ? '확정된 조 편성입니다. 진출 40팀을 CP 순으로 1~40번 시드를 매겨 A→B→C→D→D→C→B→A 순서로 지그재그 배정했습니다(규정 3.8.1).' : B.official ? '공식 조 배정입니다.' : allDone ? '진출 40팀은 확정입니다. 조는 40팀을 CP 순으로 1~40번 시드를 매겨 A→B→C→D→D→C→B→A 순서로 지그재그 배정한 사이트 계산이라, 공식 발표 전까지는 예상입니다(규정 3.8.1).' : `챔피언십 포인트 직행 ${A.season.cpDirectSlots}팀을 순위대로 A→B→C→D→D→C→B→A 순서로 지그재그 배정한 조 편성입니다 (${basis} 기준, 사이트 계산이라 공식 발표와 다를 수 있습니다).`}${seeds.some((t) => t.prov) ? ' <span>‘예상’ 표시 팀은 LCQ 진출이 확정된 팀입니다. 남은 지역 LCQ 결과에 따라 시드와 조가 바뀔 수 있습니다.</span>' : ''}</p>${groupsHtml}</section>`;
+  const groupsSec = `<section class="sec"><h2 class="h2">조 편성</h2><p class="caption">${B.fixed ? '확정된 조 편성입니다. 진출 40팀을 CP 순으로 1~40번 시드를 매겨 A→B→C→D→D→C→B→A 순서로 지그재그 배정했습니다(규정 3.8.1).' : B.official ? '공식 조 배정입니다.' : allDone ? '진출 40팀은 확정입니다. 조는 40팀을 CP 순으로 1~40번 시드를 매겨 A→B→C→D→D→C→B→A 순서로 지그재그 배정한 사이트 계산이라, 공식 발표 전까지는 예상입니다(규정 3.8.1).' : `챔피언십 포인트 직행 ${A.season.cpDirectSlots}팀을 순위대로 A→B→C→D→D→C→B→A 순서로 지그재그 배정한 조 편성입니다 (${basis} 기준, 사이트 계산이라 공식 발표와 다를 수 있습니다).`}${seeds.some((t) => t.prov) ? ' <span>‘예상’ 표시 팀은 LCQ 진출이 확정된 팀입니다. 남은 지역 LCQ 결과에 따라 시드와 조가 바뀔 수 있습니다.</span>' : ''}</p>${jumpChips(seeds, true)}${groupsHtml}</section>`;
   // 시작 전(챔피언십 대기)에는 조 편성이 가장 궁금하므로 맨 위에, 시작하면 진행 방식·일정이 먼저
   const groupsTab = B.started ? `${how}${schedTable(B)}${groupsSec}${qBox}` : `${groupsSec}${qBox}${how}${schedTable(B)}`;
   return `<section class="sec past-ev"><h2 class="h2">챔피언십</h2><p class="lead">${tl ? `${esc(tl.start.slice(0, 4))}.${esc(tl.start.slice(5).replace('-', '.'))} – ${esc(tl.end.slice(5).replace('-', '.'))} · ${esc(tl.where)}` : ''}</p></section>
@@ -2756,17 +2785,18 @@ function qualStrip(q, region) {
 }
 
 // 표에서 관심 팀 줄로 바로 가기 (117줄 표). 지금 표에 있는 관심 팀만, 대표 응원 팀이 맨 앞
-function jumpChips(rows) {
-  const here = new Set(rows.map((r) => r.short));
+function jumpChips(rows, showGroup = false) {
   const mid = mainId();
-  const list = focusList().filter((k) => here.has(k.short)).sort((a, b) => (team(b.short)?.id === mid) - (team(a.short)?.id === mid) || (a.cp?.rank ?? 999) - (b.cp?.rank ?? 999)).slice(0, 6);
+  const list = rows.filter((r) => r.short && isF(r.short))
+    .sort((a, b) => (team(b.short)?.id === mid) - (team(a.short)?.id === mid) || (a.rank ?? a.seed) - (b.rank ?? b.seed))
+    .slice(0, 6);
   if (!list.length) return '';
-  return `<div class="cp-jump" role="group" aria-label="표에서 팀 찾기"><span>표에서 찾기</span>${list.map((k) => `<button type="button" class="${CAT[lvlOf(k.short)] || ''}${team(k.short)?.id === mid ? ' main' : ''}" data-cp-jump="${esc(k.short)}">${logo(k.short)}<b>${esc(k.short)}</b></button>`).join('')}</div>`;
+  return `<div class="cp-jump" role="group" aria-label="표에서 팀 찾기"><span>표에서 찾기</span>${list.map((k) => `<button type="button" class="${CAT[lvlOf(k.short)] || ''}${team(k.short)?.id === mid ? ' main' : ''}" data-cp-jump="${esc(k.short)}">${logo(k.short)}<b>${esc(k.short)}</b>${showGroup ? `<span>${esc(k.group)}조</span>` : ''}</button>`).join('')}</div>`;
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest?.('[data-cp-jump]');
   if (!b) return;
-  const row = [...document.querySelectorAll('tr[data-cpt]')].find((x) => x.dataset.cpt === b.dataset.cpJump);
+  const row = [...document.querySelectorAll('[data-cpt]')].find((x) => x.dataset.cpt === b.dataset.cpJump);
   if (!row) return;
   row.scrollIntoView({ block: 'center', behavior: motionOK() ? 'smooth' : 'auto' });
   row.classList.remove('jumped'); void row.offsetWidth; row.classList.add('jumped');
