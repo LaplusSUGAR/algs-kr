@@ -8,10 +8,10 @@
    "event": "last-chance-qualifier-apac-north",
    "start": "2026-11-20T08:00:00.000Z",
    "title": "POI 드래프트",
-   "hash": "5c269f022ad0",
-   "made": "2026-11-22T18:59:24.800Z",
+   "hash": "1d41649e0803",
+   "made": "2026-12-12T16:30:23.959Z",
    "series": [
-    "~l9"
+    "~lj"
    ]
   },
   "year-6/lcq/apac-n/20261120-1700-wr1a-results.png": {
@@ -20,10 +20,10 @@
    "event": "last-chance-qualifier-apac-north",
    "start": "2026-11-20T08:00:00.000Z",
    "title": "승자 1라운드 로비 A 결과",
-   "hash": "013fcbd1f760",
-   "made": "2026-12-12T12:46:04.135Z",
+   "hash": "89c372ca30e6",
+   "made": "2026-12-12T16:30:20.260Z",
    "series": [
-    "~l9"
+    "~lj"
    ]
   },
   "year-6/lcq/apac-n/20261120-1700-wr1b-poi.png": {
@@ -32,10 +32,10 @@
    "event": "last-chance-qualifier-apac-north",
    "start": "2026-11-20T08:00:00.000Z",
    "title": "POI 드래프트",
-   "hash": "570fbe95b0c9",
-   "made": "2026-12-04T18:37:10.039Z",
+   "hash": "7e0c37f9d4f6",
+   "made": "2026-12-12T16:30:29.565Z",
    "series": [
-    "~la"
+    "~lk"
    ]
   },
   "year-6/lcq/apac-n/20261120-1700-wr1b-results.png": {
@@ -44,10 +44,10 @@
    "event": "last-chance-qualifier-apac-north",
    "start": "2026-11-20T08:00:00.000Z",
    "title": "승자 1라운드 로비 B 결과",
-   "hash": "016091d2f5eb",
-   "made": "2026-12-03T19:01:50.451Z",
+   "hash": "164ec78f7914",
+   "made": "2026-12-12T16:30:25.795Z",
    "series": [
-    "~la"
+    "~lk"
    ]
   },
   "year-6/lcq/apac-n/20261121-1200-er1-poi.png": {
@@ -56,10 +56,10 @@
    "event": "last-chance-qualifier-apac-north",
    "start": "2026-11-21T03:00:00.000Z",
    "title": "POI 드래프트",
-   "hash": "366ae040f810",
-   "made": "2026-12-04T18:37:13.846Z",
+   "hash": "8942e5c5167b",
+   "made": "2026-12-12T16:30:40.658Z",
    "series": [
-    "~lc"
+    "~lm"
    ]
   },
   "year-6/lcq/apac-n/20261121-1200-er1-results.png": {
@@ -68,10 +68,10 @@
    "event": "last-chance-qualifier-apac-north",
    "start": "2026-11-21T03:00:00.000Z",
    "title": "패자부활 1라운드 결과",
-   "hash": "da8a77df822e",
-   "made": "2026-12-03T20:03:18.926Z",
+   "hash": "bc04cd8d7f84",
+   "made": "2026-12-12T16:30:36.742Z",
    "series": [
-    "~lc"
+    "~lm"
    ]
   },
   "year-6/lcq/apac-n/20261121-1200-wr2-poi.png": {
@@ -80,10 +80,10 @@
    "event": "last-chance-qualifier-apac-north",
    "start": "2026-11-21T03:00:00.000Z",
    "title": "POI 드래프트",
-   "hash": "cd9d92e85dea",
-   "made": "2026-11-22T18:59:32.413Z",
+   "hash": "fa21f80a631d",
+   "made": "2026-12-12T16:30:35.094Z",
    "series": [
-    "~lb"
+    "~ll"
    ]
   },
   "year-6/lcq/apac-n/20261121-1200-wr2-results.png": {
@@ -92,10 +92,10 @@
    "event": "last-chance-qualifier-apac-north",
    "start": "2026-11-21T03:00:00.000Z",
    "title": "승자 2라운드 결과",
-   "hash": "2e162702d485",
-   "made": "2026-12-12T12:46:05.762Z",
+   "hash": "417df1518b4a",
+   "made": "2026-12-12T16:30:31.334Z",
    "series": [
-    "~lb"
+    "~ll"
    ]
   },
   "year-6/lcq/apac-n/20261121-1700-er2-poi.png": {
@@ -104,10 +104,10 @@
    "event": "last-chance-qualifier-apac-north",
    "start": "2026-11-21T08:00:00.000Z",
    "title": "POI 드래프트",
-   "hash": "2be0f38d15fe",
-   "made": "2026-11-22T18:59:40.435Z",
+   "hash": "db7459b92700",
+   "made": "2026-12-12T16:30:45.840Z",
    "series": [
-    "~ld"
+    "~ln"
    ]
   },
   "year-6/lcq/apac-n/20261121-1700-er2-results.png": {
@@ -116,10 +116,10 @@
    "event": "last-chance-qualifier-apac-north",
    "start": "2026-11-21T08:00:00.000Z",
    "title": "패자부활 2라운드 결과",
-   "hash": "a2d048676705",
-   "made": "2026-12-03T19:01:54.184Z",
+   "hash": "5353300c0355",
+   "made": "2026-12-12T16:30:42.318Z",
    "series": [
-    "~ld"
+    "~ln"
    ]
   },
   "year-6/lcq/apac-n/20261122-1700-f-poi.png": {
@@ -128,10 +128,10 @@
    "event": "last-chance-qualifier-apac-north",
    "start": "2026-11-22T08:00:00.000Z",
    "title": "POI 드래프트",
-   "hash": "184b78a3d61c",
-   "made": "2026-11-22T18:59:45.806Z",
+   "hash": "ab1cb74de138",
+   "made": "2026-12-12T16:30:52.244Z",
    "series": [
-    "~le"
+    "~lo"
    ]
   },
   "year-6/lcq/apac-n/20261122-1700-f-results.png": {
@@ -140,10 +140,10 @@
    "event": "last-chance-qualifier-apac-north",
    "start": "2026-11-22T08:00:00.000Z",
    "title": "매치 포인트 결승 결과",
-   "hash": "0bea0c76ce0b",
-   "made": "2026-12-12T12:46:07.011Z",
+   "hash": "3365dc2c5723",
+   "made": "2026-12-12T16:30:47.192Z",
    "series": [
-    "~le"
+    "~lo"
    ]
   }
  }
