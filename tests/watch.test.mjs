@@ -61,3 +61,30 @@ test('standings toggle retains selection and gaps use the stated comparison team
   assert.doesNotMatch(draw({...game,mp:true}),/arena-delta|진출선 주변 순위/);
   assert.doesNotMatch(draw({...game,lineup:['A','B','C','D']}),/arena-delta|진출선 주변 순위/);
 });
+
+import { scoreSignal, updateSeriesResults } from '../site/assets/modules/scores.js';
+
+test('empty standings cannot advance the clock, unchanged valid standings recover it',()=>{
+  const s = {};
+  const rows = [{short:'A',pos:1,pts:0}];
+  assert.equal(updateSeriesResults(s,rows,true,1000),true);
+  for (const invalid of [[],[{short:'A',pos:0,pts:0}],[{short:'A',pos:1,pts:null}]]) {
+    assert.equal(updateSeriesResults(s,invalid,true,40000),false);
+  }
+  assert.equal(s.liveAt,1000);
+  assert.equal(s.results,rows);
+  assert.equal(scoreSignal(s,60999).delayed,false);
+  assert.equal(scoreSignal(s,61000).delayed,true);
+  updateSeriesResults(s,structuredClone(rows),true,62000);
+  assert.equal(scoreSignal(s,62000).delayed,false);
+  assert.equal(s.liveAt,62000);
+});
+
+test('waiting, stale worker and slow polls are distinguished per series',()=>{
+  assert.equal(scoreSignal({liveSince:1},5000).at,null);
+  assert.equal(scoreSignal({liveSince:1},61000).delayed,true);
+  assert.equal(scoreSignal({liveAt:1},61000,30000).delayed,false);
+  assert.equal(scoreSignal({liveAt:1},90001,30000).delayed,true);
+  assert.equal(scoreSignal({liveAt:500,liveStale:true},600).delayed,true);
+  assert.equal(scoreSignal({liveAt:NaN},600).at,null);
+});

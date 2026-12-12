@@ -59,7 +59,7 @@ export function watchView(data,q,ctx) {
   const status = `<div class="arena-state">${onAir(s) ? '<b class="tag live">LIVE</b>' : '<b>종료</b>'}
     ${ctx.game(s)} ${onAir(s) && !s.mp && !rule?.mp && Number.isInteger(done) && s.matches>done ? `<span>남은 게임</span> ${s.matches-done}` : ''}
     ${onAir(s) ? ctx.broadcast(s.region) : ''}</div>`;
-  const wrap = body => title + `<section class="simulator arena">${notice}${picker}<h2 class="h2">${esc(name(s))}</h2>${status}${ctx.protect(body,s)}</section>`;
+  const wrap = body => title + `<section class="simulator arena">${notice}${picker}<h2 class="h2">${esc(name(s))}</h2>${status}${onAir(s) ? ctx.signal?.(s) || '' : ''}${ctx.protect(body,s)}</section>`;
   if (!r) return wrap(ctx.chips(s) + '<p class="sim-note">순위와 점수가 집계되면 표시됩니다.</p>');
   if (q.get('team') && !rows.some(x=>x.short === q.get('team')) && onAir(s)) {
     return wrap('<p class="sim-note">순위 집계 중</p><a class="more" href="'+url(s)+'">시리즈 순위</a>');

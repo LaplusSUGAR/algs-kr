@@ -55,7 +55,7 @@ export function simulator(data, q, ctx) {
   const picker = `<label class="sim-select"><span>계산 기준</span><select data-sim="source">
     ${modes.map(([v,n]) => option(v,n,id === v)).join('')}
     ${series.map(x => option(x.id, [live(x) ? 'LIVE' : '종료', dateTime(x.start), REGION[x.region], ko(x.event,EVENT_KO), ko(x.name,PHASE_KO)].filter(Boolean).join(' · '), s === x)).join('')}</select></label>`;
-  const wrap = html => title + `<section class="simulator">${picker}${html}</section>`;
+  const wrap = html => title + `<section class="simulator">${picker}${s && live(s) ? ctx.signal?.(s) || '' : ''}${html}</section>`;
   if (!manual && !s && !cp) return wrap('<p class="empty">경기를 찾지 못했습니다.</p>');
   if (cp && data.meta?.cpLock?.length) return wrap('<p class="sim-note">직행 팀이 확정돼 추가 CP로 직행 여부가 바뀌지 않습니다.</p>');
   const cut = cp ? season.cpDirectSlots : rule.cut;

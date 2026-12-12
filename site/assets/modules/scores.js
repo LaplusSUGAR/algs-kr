@@ -22,8 +22,9 @@ const ptsLine = (pts, kills) => {
 };
 
 // 같은 순위표를 다시 받아도 직전 순위 변동을 유지한다. 빈 응답은 첫 게임 전에도 온다.
-function updateSeriesResults(series, rows, liveNow) {
-  if (!rows.some((row) => row.pos > 0)) return;
+function updateSeriesResults(series, rows, liveNow, checkedAt) {
+  if (!rows.some(row => row.pos > 0 && row.short && Number.isFinite(row.pts))) return false;
+  if (Number.isFinite(checkedAt)) series.liveAt = checkedAt;
   if (liveNow && series.results?.length) {
     const previous = new Map(series.results.map((row) => [row.short, row]));
     const changed = rows.some((row) => row.pos !== previous.get(row.short)?.pos);
@@ -33,6 +34,16 @@ function updateSeriesResults(series, rows, liveNow) {
     }
   }
   series.results = rows;
+  return true;
+}
+
+// 점수가 같아도 확인 시각은 갱신한다. 빈 응답은 이전 확인 시각을 유지한다.
+export function scoreSignal(series, now, pollMs = 10000) {
+  const at = series.liveAt;
+  const known = Number.isFinite(at) && at > 0 && at <= now + pollMs;
+  const since = known ? at : series.liveSince;
+  const delayed = !!series.liveStale || (Number.isFinite(since) && now - since >= Math.max(60000, pollMs * 3));
+  return { at:known ? at : null, delayed, label:delayed ? '점수 갱신 지연' : known ? '순위 확인' : '실시간 순위 확인 중' };
 }
 
 export { ptsOf, ptsTd, ptsLine, PTS_TH, updateSeriesResults };

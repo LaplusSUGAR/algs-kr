@@ -11,7 +11,7 @@ import { scrimsView } from './modules/scrims.js';
 import { SCH_REG, scheduleView } from './modules/schedule.js';
 import { createReplay } from './modules/replay.js';
 import { esc, dayKey, hhmm, dayLabel, dateTime, sTime, fmt, REGION, PHASE_KO, EVENT_KO, ko } from './modules/format.js';
-import { ptsOf, ptsTd, ptsLine, PTS_TH, updateSeriesResults } from './modules/scores.js';
+import { ptsOf, ptsTd, ptsLine, PTS_TH, updateSeriesResults, scoreSignal } from './modules/scores.js';
 import { GROUPS, snakeGroup, buildChampionship } from './modules/championship.js';
 
 let A = await loadSeason();
@@ -1487,6 +1487,7 @@ function replayView(q) {
 }
 function schedule(parts, q) {
   if (parts[1] === 'watch') return watchView(A,q,{
+    signal: scoreSource,
     now: now(), frozen: FROZEN, follow: isKrSeries, game: gameNow, broadcast: watchBtn,
     priority: sh => mainTeam()?.short === sh ? 3 : opt.fav.includes(team(sh)?.id) ? 2 : isF(sh) ? 1 : 0,
     chips: s => focusChips(seriesLineup(s)), protect: (html,s) => spoil(html,seriesKey(s),'경기 결과'),
@@ -1516,7 +1517,7 @@ function simLink(s) {
 }
 function standings(parts, q) {
   if (parts[1] === 'sim') return simulator(A, q, {
-    state: simState, favorite: short => opt.fav.includes(team(short)?.id) || short === mainTeam()?.short,
+    state: simState, signal: scoreSource, favorite: short => opt.fav.includes(team(short)?.id) || short === mainTeam()?.short,
     protect: (html,s,cp) => spoil(html, s ? seriesKey(s) : cp ? intlKey() : null, '경기 결과'),
   });
   if (parts[1] === 'past') return pastView(q);
@@ -3731,6 +3732,7 @@ function streams(parts, q) {
 
 /* ---------- 이벤트 연결 ---------- */
 function bind() {
+  refreshScoreSignal();
   const watchSeries = document.getElementById('watchSeries');
   if (watchSeries) watchSeries.onchange = () => { location.hash = '/schedule/watch?s=' + encodeURIComponent(watchSeries.value); };
   bindSimulator(app, simState, render, () => standings(['standings', 'sim'], parseHash().q), I.tree);
@@ -3866,13 +3868,36 @@ function watchHeader() {
   fitMq.addEventListener?.('change', go);
   fitHeader();
 }
+function scoreSource(s) {
+  if (FROZEN || LIVE.mode === 'off') return '';
+  const link = officialUrl(s);
+  const source = link.startsWith('https://algs.ea.com/') ? olink(link,'공식 경기 기록') : '';
+  return `<div class="score-signal" data-signal="${esc(s.id)}"><span></span>${source}</div>`;
+}
+function refreshScoreSignal() {
+  const box = app.querySelector('[data-signal]');
+  if (!box) return;
+  const s = A.series.find(x=>x.id === box.dataset.signal);
+  if (!s) return;
+  const {at,delayed,label} = scoreSignal(s,Date.now(),C.livePollMs || 10000);
+  const time = at ? hhmm(at) + ':' + String(new Date(at).getSeconds()).padStart(2,'0') + ' ' + TZL : '';
+  const text = I.t(label) + (time ? ' · ' + time : '');
+  if (box.firstElementChild.textContent !== text) box.firstElementChild.textContent = text;
+  box.classList.toggle('delayed', delayed);
+}
 function updatePill() {
+  refreshScoreSignal();
   const pill = document.getElementById('refreshPill'), txt = document.getElementById('refreshText');
   if (!pill) return;
-  const on = LIVE.active.length > 0 && A.series.some((s) => s.live);
+  const ongoing = A.series.filter(onAir);
+  const on = LIVE.mode !== 'off' && ongoing.length > 0;
+  for (const s of ongoing) s.liveSince ??= Date.now();
+  const signals = ongoing.map(s => scoreSignal(s,Date.now(),C.livePollMs || 10000));
+  LIVE.lastAt = signals.length ? Math.min(...signals.map(x=>x.at || 0)) : 0;
+  const delayed = signals.some(x=>x.delayed);
   pill.classList.toggle('is-live', on);
   if (FROZEN) { pill.classList.remove('is-live'); pill.title = txt.textContent = I.t('지난 시즌 기록'); return; }
-  pill.title = txt.textContent = I.t(on ? `실시간 · ${LIVE.lastAt ? ago(LIVE.lastAt) : '확인 중'}` : LIVE.active.length ? '경기 대기 · 실시간 준비' : `${R.buildMinutes}분 갱신 · ${hhmm(A.generated)}`);
+  pill.title = txt.textContent = I.t(on && delayed ? '점수 갱신 지연' : on ? `실시간 · ${LIVE.lastAt ? ago(LIVE.lastAt) : '확인 중'}` : LIVE.active.length ? '경기 대기 · 실시간 준비' : `${R.buildMinutes}분 갱신 · ${hhmm(A.generated)}`);
 }
 // 진행 중이거나 5분 안에 시작하는 시리즈 (시작 후 10시간까지)
 const liveCandidates = () => A.series.filter((s) => s.status !== 'completed' && new Date(s.start) - now() < 5 * 60e3 && now() - new Date(s.start) < 10 * 3600e3);
@@ -3895,18 +3920,16 @@ async function pollDirect() {
   for (const s of cands) {
     try {
       const r = await fetch(`${LIVE.api}/stats/series/${s.id}`, { cache: 'no-store' });
-      if (r.status === 404) { s.live = false; continue; } // 아직 시작 전
       if (!r.ok) continue;
       const st = await r.json();
       const results = (st.teams || []).map((t) => ({ pos: t.position, short: apiShort(t), pts: t.points, kills: t.kills, kr: krOf(apiShort(t)), mpe: !!t.matchPointEligible, won: !!t.wonMatchPoint })).sort((a, b) => a.pos - b.pos);
       const games = Math.max(0, ...(st.teams || []).flatMap((t) => (t.players || []).map((p) => p.latestMatchNumber || 0)));
       const sig = JSON.stringify([st.seriesStatus, results.map((x) => [x.short, x.pts, x.pos, x.kills, x.mpe, x.won])]);
       if (sig !== s._sig) { changed = true; s._sig = sig; }
-      updateSeriesResults(s, results, st.seriesStatus === 'live');
+      updateSeriesResults(s, results, st.seriesStatus === 'live', Date.now());
       s.games = games;
       s.kr = (s.results || []).filter((x) => x.kr !== 'none').map((x) => x.short);
       s.live = st.seriesStatus === 'live';
-      s.liveAt = Date.now();
       // 게임별 상태: 몇 게임이 끝났고 지금 몇 번째 게임이 진행 중인지 (점수창의 'N매치 진행 중 / N매치 완료')
       if (s.live) {
         const m = await fetch(`${LIVE.api}/series/${s.id}/matches`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -3919,7 +3942,6 @@ async function pollDirect() {
       if (st.seriesStatus === 'completed' && s.status !== 'completed') { s.status = 'completed'; s.live = false; s.liveFinal = true; justDone = true; }
     } catch {}
   }
-  LIVE.lastAt = Date.now();
   if (justDone) refreshOfficial(); // 시리즈가 끝나면 다음 단계 출전 명단·순위·CP를 바로 다시 확인
   if (changed) render();
   updatePill();
@@ -4000,17 +4022,22 @@ async function pollLive() {
     if (r.status === 304 || !r.ok) return;
     liveEtag = r.headers.get('ETag');
     live = await r.json();
-    applyLive(); render();
+    applyLive(); render(); updatePill();
   } catch {}
 }
 function applyLive() {
   if (!live?.series) return;
+  LIVE.active = Object.keys(live.series).filter(id => ['live','stale'].includes(live.series[id].status));
   for (const s of A.series) {
     const l = live.series[s.id];
     if (!l) continue;
-    s.live = l.status === 'live';
-    if (l.results) updateSeriesResults(s, l.results.map((r) => ({ ...r, kr: krOf(r.short), mpe: !!r.mp })), s.live);
-    s.liveAt = l.checkedAt ? Date.parse(l.checkedAt) : Date.now(); LIVE.lastAt = s.liveAt;
+    if (s.status === 'completed' && l.status !== 'completed') continue;
+    s.liveStale = l.status === 'stale';
+    s.live = l.status === 'live' || s.liveStale;
+    const checkedAt = Date.parse(l.checkedAt);
+    if (Array.isArray(l.results) && (!s.liveAt || checkedAt >= s.liveAt)) {
+      updateSeriesResults(s, l.results.map(r => ({ ...r, kr: krOf(r.short), mpe: !!r.mp })), s.live, checkedAt);
+    }
     if (l.status === 'completed') { s.status = 'completed'; s.liveFinal = true; }
     s.kr = (s.results || []).filter((r) => isF(r.short)).map((r) => r.short);
   }

@@ -2561,3 +2561,7 @@ table.rl tr.rl-day th { text-align: left; padding: 14px 2px 6px; font: 800 12px/
 .arena-table.with-gap>* { grid-template-columns:11% 1fr 14% 17% 22%; padding:10px 12px; }
 .arena-table .arena-delta { font-weight:650; }
 .arena-table.with-gap .arena-skip { display:block; text-align:center; padding:0; line-height:16px; border-top:1px solid var(--rule); }
+
+.score-signal { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; font-size:13px; font-variant-numeric:tabular-nums; color:var(--steel); margin:10px 0; }
+.score-signal.delayed { border-left:3px solid var(--ring); padding:8px; background:var(--ring-soft); color:var(--ink); font-weight:700; }
+.score-signal a { text-decoration:underline; }
