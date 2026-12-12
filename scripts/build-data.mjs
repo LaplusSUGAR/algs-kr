@@ -41,7 +41,7 @@ stampAssets();
 
 const algs = readJson('raw/algs/snapshot.json');
 if (!algs) throw new Error('raw/algs/snapshot.json 이 없습니다. 먼저 npm run fetch:algs');
-const lpPlacements = readJson('raw/lp/placements.json');
+
 
 // ---------- 시즌 ----------
 // 메인 시즌은 공식 스냅샷이 정한다(scripts/season.mjs). 설정 파일 가운데 시즌에 묶인 값은 그 시즌 것일 때만 쓴다:
@@ -67,7 +67,7 @@ const season = {
   name: cfgMine && seasonCfg.name ? seasonCfg.name : algs.seasonName || seasonName(seasonSlug),
   // 일정표: 공식 대회 목록에서 만들고(날짜·이름·공식 링크), 설정 파일의 같은 줄이 장소·링크를 덮어쓴다
   timeline: buildTimeline(algs.events, seasonSlug, cfgMine ? seasonCfg.timeline : []),
-  ...(cfgMine ? {} : { rulesLinks: [['ALGS 대회 구성 안내 (algs.ea.com)', 'https://algs.ea.com/en/competition-overview'], [`Liquipedia ${lpSeasonPage(seasonSlug).replace('/', ' ')}`, lpSeasonUrl]] }),
+  ...(cfgMine ? {} : { rulesVideos: [], rulesLinks: [['ALGS 대회 구성 안내 (algs.ea.com)', 'https://algs.ea.com/en/competition-overview'], [`Liquipedia ${lpSeasonPage(seasonSlug).replace('/', ' ')}`, lpSeasonUrl]] }),
 };
 const meta = { slug: seasonSlug, year: lpYear(seasonSlug), lpSeason: lpSeasonUrl, splits, lastSplit, tieSlug, cfgMine: cfgMine && rulesMine, rules: { season: rules.season, edition: rules.source?.edition || null } };
 const SEASON_KEYS = ['rosterMoves', 'rosterAutoIgnore', 'cpSubs', 'cpRosterAdd', 'lcqSchedule', 'lcqSeeds', 'champsSeeds', 'lcqCcAlias', 'ccRenames', 'schedExtra'];
@@ -77,6 +77,7 @@ const ov = ovMine ? ovRaw : Object.fromEntries(Object.entries(ovRaw).filter(([k]
 if (!cfgMine) console.log(`[build] config/season.json은 ${seasonCfg.slug} 것: ${seasonSlug} 일정은 공식 API에서 만들고 장소는 비워 둠`);
 if (!ovMine) console.log(`[build] config/overrides.json의 시즌 보정(${SEASON_KEYS.join(', ')})은 ${ovRaw.season} 것이라 쓰지 않음`);
 const lpMine = (x) => (x && (!x.season || x.season === seasonSlug) ? x : null);
+const lpPlacements = lpMine(readJson('raw/lp/placements.json'));
 const lpLcq = lpMine(readJson('raw/lp/lcq.json', null));
 const lpTeamsSrc = lpMine(readJson('raw/lp/teams-src.json', null)) || { pages: {} };
 
@@ -606,7 +607,7 @@ const data = {
   seasonId: algs.seasonId,
   season, meta,
   // 지난 시즌(얼려 둔 화면 데이터, 주소 ?y=<slug>)과 다음 시즌 예고
-  seasons: readJson('site/data/seasons/index.json', []).map(({ slug, name, from, to }) => ({ slug, name, from, to })),
+  seasons: readJson('site/data/seasons/index.json', []).filter(x => x.file && x.slug !== seasonSlug).map(({ slug, name, from, to }) => ({ slug, name, from, to })),
   next: algs.nextSeason ? { slug: algs.nextSeason.slug, name: algs.nextSeason.name, timeline: buildTimeline(algs.nextSeason.events, algs.nextSeason.slug, []) } : null,
   // 약칭은 시즌마다 겹칠 수 있어 현재 팀만 약칭 키로 내보낸다 (지난 팀은 이름으로만 표시)
   teams: Object.fromEntries(Object.values(teams).filter((t) => t.short && t.current).map((t) => [t.short, t])),

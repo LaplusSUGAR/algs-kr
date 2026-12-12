@@ -146,7 +146,7 @@ async function main() {
   const players = full ? {} : prev.players;
   for (const [title, text] of Object.entries(P?.out || {})) { const p = playerOf(text); if (p) players[title] = p; }
   const teamsAt = new Date().toISOString();
-  const out = { at: full ? teamsAt : prev.at, teamsAt, transfers, teamRedirects: T.redirects, playerRedirects: P?.redirects || prev.playerRedirects, teams, players };
+  const out = { season: snap.seasonSlug, at: full ? teamsAt : prev.at, teamsAt, transfers, teamRedirects: T.redirects, playerRedirects: P?.redirects || prev.playerRedirects, teams, players };
   if (keepRaw) {
     // 원문은 지금 묶음(active·inactive·staff)과 최근 1년 안에 나간 기록이 있는 묶음만
     const cut = (t) => squadBlocks(t).filter((b) => b.status !== 'former' || [...b.body.matchAll(/leavedate\s*=\s*(\d{4}-\d\d-\d\d)/g)].some((m) => m[1] >= yearAgo)).map((b) => b.body).join('\n');

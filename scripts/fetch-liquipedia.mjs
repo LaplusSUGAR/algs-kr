@@ -45,8 +45,8 @@ async function main() {
     .map((p) => ({ id: p.id, page: p.pagename, team: p.teampagename, status: p.status, links: p.links || {} }));
   writeJson('raw/lp/players.json', { fetchedAt: new Date().toISOString(), players });
 
-  writeJson('raw/lp/placements.json', { fetchedAt: new Date().toISOString(), placements });
-  writeJson('raw/lp/matches.json', { fetchedAt: new Date().toISOString(), matches });
+  writeJson('raw/lp/placements.json', { season: CTX?.slug, fetchedAt: new Date().toISOString(), placements });
+  writeJson('raw/lp/matches.json', { season: CTX?.slug, fetchedAt: new Date().toISOString(), matches });
   console.log(`[lp] pages ${PAGES.length} 저장`);
 }
 

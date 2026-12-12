@@ -9,7 +9,24 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, readJson, writeJson } from './lib.mjs';
 
-export const LEAD_DAYS = Number(process.env.ALGS_SEASON_LEAD_DAYS) || 14;
+const lead = process.env.ALGS_SEASON_LEAD_DAYS?.trim();
+export const LEAD_DAYS = lead && /^\d+$/.test(lead) ? Number(lead) : 14;
+
+// 한 지역에서 실제 선수 또는 주장이 등록된 서로 다른 20팀이 필요하다.
+export function seasonReady({ pl = {}, rosters = {} }) {
+  return Object.values(pl).some(rows => {
+    const ids = new Set(rows.map(row => row[3]).filter(Boolean));
+    let count = 0;
+    for (const id of ids) {
+      const active = (rosters[id] || '').split(';').some(entry => {
+        const [name, , role] = entry.split('|');
+        return name.trim() && (role === 'p' || role === 'c');
+      });
+      if (active && ++count >= 20) return true;
+    }
+    return false;
+  });
+}
 export const REGIONS = ['apac-n', 'apac-s', 'emea', 'americas'];
 // 'year-6' 꼴만 리그 시즌 번호로 읽는다 (공식 목록에는 'enc-2026' 같은 별도 대회 묶음도 시즌으로 들어 있다)
 export const yearNo = (slug) => { const m = /^year-(\d+)$/.exec(String(slug || '')); return m ? Number(m[1]) : null; };
@@ -39,9 +56,16 @@ export function pickSeason(seasons, { now = Date.now(), force = null, prevSlug =
   if (!cur) {
     const open = list.filter((x) => x.plStart && now >= Date.parse(x.plStart) - leadDays * 864e5);
     const prev = list.find((x) => x.slug === prevSlug);
-    cur = open.at(-1) || prev || list.at(-1);
+    // 현재 시즌이 API에서 잠시 사라져도 과거 시즌으로 되돌리거나 예고 시즌을 조기 개시하지 않는다.
+    if (prevSlug && !prev) {
+      const newer = open.filter(x => yearNo(prevSlug) != null && yearNo(x.slug) > yearNo(prevSlug));
+      if (!newer.length) return { cur: null, next: null, list, why: '이전 메인 시즌 누락, 기존 스냅샷 유지' };
+      cur = newer.at(-1);
+    } else {
+      cur = open.at(-1) || prev || list.at(-1);
+    }
     // 지난번 메인보다 앞선 시즌으로는 돌아가지 않는다 (목록이 잠깐 비거나 순서가 바뀌어도)
-    if (prev && key(cur) < key(prev)) cur = prev;
+    if (prev && (key(cur) < key(prev) || (yearNo(cur.slug) && yearNo(cur.slug) < yearNo(prev.slug)))) cur = prev;
     why = cur === open.at(-1) ? `프로리그 시작 ${leadDays}일 전을 지난 가장 늦은 시즌` : '프로리그가 열린 시즌이 없어 이전 메인 시즌 유지';
   }
   const next = list.find((x) => key(x) > key(cur)) || null;
@@ -108,18 +132,21 @@ export const REGION_PAGE = { 'apac-n': 'APAC_North', 'apac-s': 'APAC_South', eme
 // 메인 시즌이 바뀔 때 한 번 부른다. 지난 시즌의 원본·설정·기록을 archive/<시즌>/ 에 복사하고,
 // 마지막으로 만든 화면 데이터를 site/data/seasons/<시즌>.js 로 얼린다(주소에 ?y=<시즌>을 붙이면 그 시즌 화면).
 // 그리고 시즌에 묶인 작업 파일을 비워 새 시즌이 빈 상태에서 시작하게 한다.
-const KEEP = ['raw/algs/snapshot.json', 'raw/algs/matchcounts.json', 'raw/lp/lcq.json', 'raw/lp/teams-src.json', 'raw/lp/squads.json', 'raw/rosters/state.json',
-  'logs/roster-changes.json', 'logs/roster-changes.md', 'config/season.json', 'config/overrides.json', 'config/players.json'];
-const RESET = ['raw/algs/matchcounts.json', 'raw/lp/lcq.json', 'raw/lp/teams-src.json', 'raw/lp/squads.json', 'raw/rosters/state.json', 'logs/roster-changes.json', 'logs/roster-changes.md'];
+const RESET = ['raw/algs/matchcounts.json', 'raw/lp/lcq.json', 'raw/lp/teams-src.json', 'raw/lp/squads.json',
+  'raw/lp/placements.json', 'raw/lp/matches.json', 'raw/rosters/state.json', 'logs/roster-changes.json', 'logs/roster-changes.md'];
+const KEEP = ['raw/algs/snapshot.json', ...RESET, 'config/season.json', 'config/overrides.json', 'config/players.json'];
 export function archiveSeason(prev, at = new Date().toISOString()) {
   const slug = prev.seasonSlug;
   if (!slug) return false;
+  if (!/^[a-z0-9][a-z0-9_-]*$/i.test(slug)) throw new Error('잘못된 시즌 이름');
   const p = (rel) => path.join(ROOT, rel);
-  for (const rel of KEEP) {
+  let copied = 0;
+  for (const rel of [...KEEP, `config/rules/${slug}.json`]) {
     if (!fs.existsSync(p(rel))) continue;
     const dst = p(`archive/${slug}/${rel}`);
     fs.mkdirSync(path.dirname(dst), { recursive: true });
     fs.copyFileSync(p(rel), dst);
+    copied++;
   }
   let file = null;
   if (fs.existsSync(p('site/data/algs-data.js'))) {
@@ -134,6 +161,6 @@ export function archiveSeason(prev, at = new Date().toISOString()) {
   idx.sort((a, b) => (b.from || '').localeCompare(a.from || ''));
   writeJson('site/data/seasons/index.json', idx, true);
   for (const rel of RESET) if (fs.existsSync(p(rel))) fs.unlinkSync(p(rel));
-  console.log(`[season] ${slug} 보관: archive/${slug}/ (원본 ${KEEP.length}종), site/${file || '(화면 데이터 없음)'}`);
+  console.log(`[season] ${slug} 보관: archive/${slug}/ (원본 ${copied}종), site/${file || '(화면 데이터 없음)'}`);
   return true;
 }

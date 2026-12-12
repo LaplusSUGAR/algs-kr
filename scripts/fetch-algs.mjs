@@ -20,7 +20,7 @@
 //
 // 사용: node scripts/fetch-algs.mjs            (전체)
 import { fetchJson, writeJson, readJson } from './lib.mjs';
-import { pickSeason, nextTeaser, archiveSeason } from './season.mjs';
+import { pickSeason, nextTeaser, archiveSeason, seasonReady } from './season.mjs';
 
 const API = process.env.ALGS_API || 'https://prod-api.algstools.com/v1';
 const FORCE_SEASON = process.env.ALGS_SEASON || null;
@@ -52,32 +52,35 @@ async function main() {
   // 시즌이 바뀔 때 새 시즌으로 넘겨 주는 값: 팀 로고·방송 채널만 (순위·시리즈·LCQ는 시즌마다 새로)
   const carry = { logos: prevSnap.logos, partnerStreams: prevSnap.partnerStreams, officialStreams: prevSnap.officialStreams };
   // 새 시즌으로 넘어갈 조건: 프로리그 한 지역 이상에 20팀 이상이 있고 로스터가 있다 (아직이면 지난 시즌을 메인으로 둔다)
-  const ready = (n) => Object.values(n.pl).some((rows) => rows.length >= 20) && Object.keys(n.rosters).length >= 20;
-  let info = pick.cur, body = null;
-  try { body = await collect(info.s, same(info) ? prevSnap : carry); } catch (e) { if (same(info) || !prevInfo) throw e; console.log(`[algs] 새 시즌 ${info.slug} 수집 실패: ${e.message}`); }
-  if (!same(info) && (!body || !ready(body))) {
+  let info = pick.cur, result = null;
+  try { result = await collect(info.s, same(info) ? prevSnap : carry, same(info)); } catch (e) { if (same(info) || !prevInfo) throw e; console.log(`[algs] 새 시즌 ${info.slug} 수집 실패: ${e.message}`); }
+  if (!same(info) && (!result || !seasonReady(result.body))) {
     console.log(`[algs] 새 시즌 ${info.slug}: 프로리그 팀·로스터가 아직 없어 ${prevSlug}을 메인으로 유지`);
     if (!prevInfo) throw new Error(`이전 시즌 ${prevSlug}이 공식 목록에 없음`);
     info = prevInfo;
-    body = await collect(info.s, prevSnap);
+    result = await collect(info.s, prevSnap, true);
   }
+  const { body, matchCounts } = result;
   const key = (x) => x.plStart || x.first || '';
   const upcoming = pick.list.find((x) => key(x) > key(info)) || null;
   const next = { seasonId: info.id, seasonSlug: info.slug, seasonName: info.name, seasons: pick.list.map((x) => [x.slug, x.name, x.first, x.last]), nextSeason: nextTeaser(upcoming), ...body };
   // 내용이 같으면 파일을 건드리지 않는다 (5분 주기 빌드에서 불필요한 커밋·배포 방지)
   const { fetchedAt: _f, _schema: _s, ...prevBody } = prevSnap;
+  // 같은 시즌에서는 스냅샷이 같아도 출전 수만 바뀔 수 있다.
+  if (same(info) && matchCounts) writeJson('raw/algs/matchcounts.json', matchCounts);
   if (JSON.stringify(prevBody) === JSON.stringify(next)) { console.log('[algs] 변경 없음'); return; }
   // 메인 시즌이 바뀌는 순간: 지난 시즌을 얼려 두고 새 시즌을 쓴다
   if (prevSlug && info.slug !== prevSlug) {
     console.log(`[algs] 메인 시즌 변경: ${prevSlug} → ${info.slug} (${pick.why})`);
     archiveSeason({ ...prevSnap, seasonSlug: prevSlug });
+    if (matchCounts) writeJson('raw/algs/matchcounts.json', matchCounts);
   }
   writeJson('raw/algs/snapshot.json', { fetchedAt: new Date().toISOString(), ...next });
   console.log(`[algs] ${info.slug}: events ${next.events.length}, cp ${next.cp.length}, pl ${Object.keys(next.pl).length}, series ${next.series.length}, poGroup ${next.poGroup.length}${upcoming ? `, 다음 시즌 ${upcoming.slug}` : ''}`);
 }
 
 // 한 시즌의 데이터를 모두 받아 스냅샷 본문을 만든다. prev: 같은 시즌의 지난 스냅샷(다시 쓸 값), 시즌이 바뀌면 로고·채널만 든 값
-async function collect(season, prev) {
+async function collect(season, prev, sameSeason) {
   // LCQ에서 약칭이 겹치는 팀의 고친 약칭 (팀 ID → 약칭). 한 번 정하면 계속 쓴다: 조 편성·결과에서 두 팀이 섞이지 않게
   const dupShort = { ...(prev?.lcqShortFix || {}) };
   const dupName = { ...(prev?.lcqShortFixNames || {}) }; // '이벤트 ID|이름' → 약칭 (결과 표에 팀 ID가 없을 때 이름으로 찾는다)
@@ -261,8 +264,10 @@ async function collect(season, prev) {
   // 선수별 출전 경기 수 (챔피언십 포인트는 그 대회에서 12경기 이상 뛴 선수만 받음)
   //   raw/algs/matchcounts.json: { series: { seriesId: { e: eventId, c: { 선수ID: 경기 수 } } } }
   //   끝난 시리즈는 한 번만 받고, 진행 중 시리즈는 매번 다시 센다
+  // 후보 시즌을 확인하는 동안 기존 시즌의 출전 수 파일은 읽거나 덮어쓰지 않는다.
+  let matchCounts = null;
   try {
-    const mcFile = readJson('raw/algs/matchcounts.json', { series: {} });
+    const mcFile = sameSeason ? readJson('raw/algs/matchcounts.json', { series: {} }) : { series: {} };
     const cpEventIds = new Set(season.tournaments.flatMap((t) => t.events).filter((x) => /^split-\d-(pro-league-|playoffs)/.test(x.slug)).map((x) => x.id));
     const todo = allSeries.filter((x) => cpEventIds.has(x.event?.id) && (x.status === 'live' || (x.status === 'completed' && !mcFile.series[x.id])));
     const jobs = [];
@@ -282,7 +287,7 @@ async function collect(season, prev) {
     await Promise.all(Array.from({ length: 6 }, worker));
     let changed = false;
     for (const x of todo) if (acc[x.id]) { mcFile.series[x.id] = acc[x.id]; changed = true; }
-    if (changed) writeJson('raw/algs/matchcounts.json', mcFile);
+    if (changed) matchCounts = mcFile;
     console.log(`[algs] 출전 경기 수: 시리즈 ${todo.length}개, 게임 ${jobs.length}개 확인`);
   } catch (e) { console.error('[algs] 출전 경기 수 실패:', e.message); }
 
@@ -410,8 +415,9 @@ async function collect(season, prev) {
     for (const v of tvRes[k]?.versions || []) addLogo(id, v.logoLight, v.logoDark);
   }
 
-  return { events, cp, cpEventIds, cpEvents, poRosters, pl, plTie, plTieSeries, rosters, logos, lineups, series, poGroup, poGroups, lcq, lcqShortFix: dupShort, lcqShortFixNames: dupName, krStreams, allStreams, partnerStreams,
+  const body = { events, cp, cpEventIds, cpEvents, poRosters, pl, plTie, plTieSeries, rosters, logos, lineups, series, poGroup, poGroups, lcq, lcqShortFix: dupShort, lcqShortFixNames: dupName, krStreams, allStreams, partnerStreams,
     officialStreams: prev.officialStreams || [['Main Broadcast', 'twitch', 'playapex']] };
+  return { body, matchCounts };
 }
 
 main().catch((e) => {
