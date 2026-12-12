@@ -31,6 +31,9 @@
 
   // ---------------- 사전 ----------------
   const D = [
+    ["진출선 주변 순위","通過ライン付近","Around the cutoff"],
+    ["점수 차 기준","点差の基準","Compared with"],
+    ["점수 차","点差","Gap"],
     ["LIVE 관전","LIVE観戦","Live tracker"],
     ["진행 중인 경기가 없습니다.","現在進行中の試合はありません。","No matches are live."],
     ["순위와 점수가 집계되면 표시됩니다.","順位とポイントの集計を待っています。","Waiting for standings and scores."],

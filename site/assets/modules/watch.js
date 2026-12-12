@@ -17,6 +17,30 @@ export function watchStats(s, season, requested, priority) {
   return {rows,chosen,rule,edge,complete};
 }
 
+// 진출선 위아래 두 팀을 고정하고 선택한 팀이 멀리 있어도 함께 표시한다.
+export function nearbyRows(rows, cut, selected) {
+  const start = Math.max(0, Math.min(cut - (selected.pos <= cut ? 3 : 2), rows.length - 5));
+  return rows.filter((x,i) => x === selected || (i >= start && i < start + 5));
+}
+
+function watchTable(s, rows, selected, edge, cut, full, priority) {
+  const near = edge && !full;
+  const visible = near ? nearbyRows(rows, cut, selected) : rows;
+  const href = url(s,selected.short);
+  const toggle = edge ? `<a class="more" data-keep-scroll href="${href}${near ? '&amp;view=all' : ''}">${near ? '전체 순위' : '진출선 주변 순위'}</a>` : '';
+  const head = `<div class="arena-title"><h2 class="h2">${near ? '진출선 주변 순위' : '시리즈 순위'}</h2>${toggle}</div>`;
+  const comparison = edge ? `<p class="arena-ref"><span>점수 차 기준</span> · #${edge.pos} ${esc(edge.short)} · ${edge.pts} PT</p>` : '';
+  return head + comparison + `<div class="arena-table${edge ? ' with-gap' : ''}">
+    <div><span>#</span><span>팀</span><span>킬</span><span>점수</span>${edge ? '<span>점수 차</span>' : ''}</div>
+    ${visible.map((x,i)=>{
+      const skipped = i && x.pos > visible[i-1].pos+1 ? '<div class="arena-skip">···</div>' : '';
+      const delta = edge && x.pts-edge.pts;
+      const difference = edge ? `<span class="arena-delta">${delta>0 ? '+' : ''}${delta}</span>` : '';
+      return skipped + `<a href="${url(s,x.short)}${full ? '&amp;view=all' : ''}" ${selected === x ? 'aria-current="true"' : ''} class="${edge && x.pos === cut ? 'boundary' : ''}">
+        <span>${x.pos}</span><b>${priority(x.short) ? '★ ' : ''}${esc(x.short)}${x.won ? ' 🏆' : x.mpe ? ' · MP' : ''}</b><span>${x.kills ?? '–'}</span><b>${x.pts}</b>${difference}</a>`;
+    }).join('')}</div><p class="sim-note">팀을 누르면 위에서 해당 팀의 기록을 볼 수 있습니다.</p>`;
+}
+
 export function watchView(data,q,ctx) {
   const live = data.series.filter(onAir);
   const past = data.series.filter(s=>s.status === 'completed' && s.results?.length).sort((a,b)=>b.start.localeCompare(a.start));
@@ -57,9 +81,6 @@ export function watchView(data,q,ctx) {
     <a href="#/schedule/replay?s=${sid}">게임 다시보기</a></div>`;
   const log = games.length ? `<h2 class="h2">완료된 게임</h2><div class="arena-games">${games.map(([n,v])=>
     `<a href="#/schedule/replay?s=${sid}&amp;g=${n}"><span>G${n}</span><b>${v[0]} PT</b><small>#${v[2] || '–'} · ${v[1]} <span>킬</span></small></a>`).join('')}</div>` : '';
-  const table = `<h2 class="h2">시리즈 순위</h2><p class="sim-note">팀을 누르면 위에서 해당 팀의 기록을 볼 수 있습니다.</p>
-    <div class="arena-table"><div><span>#</span><span>팀</span><span>킬</span><span>점수</span></div>
-    ${rows.map(x=>`<a href="${url(s,x.short)}" ${r === x ? 'aria-current="true"' : ''} class="${edge && x.pos === rule.cut ? 'boundary' : ''}">
-    <span>${x.pos}</span><b>${ctx.priority(x.short) ? '★ ' : ''}${esc(x.short)}${x.won ? ' 🏆' : x.mpe ? ' · MP' : ''}</b><span>${x.kills ?? '–'}</span><b>${x.pts}</b></a>`).join('')}</div>`;
-  return wrap(hero + (!complete ? '<p class="sim-note">순위 집계 중</p>' : '') + links + log + table);
+  const table = watchTable(s,rows,r,edge,rule?.cut,q.get('view') === 'all',ctx.priority);
+  return wrap(hero + (!complete ? '<p class="sim-note">순위 집계 중</p>' : '') + links + (edge ? table + log : log + table));
 }

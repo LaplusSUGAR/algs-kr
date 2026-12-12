@@ -2542,3 +2542,11 @@ table.rl tr.rl-day th { text-align: left; padding: 14px 2px 6px; font: 800 12px/
 .arena-table a { border-top:1px solid var(--rule); }
 .arena-table a:is(:hover,[aria-current]) { color:var(--ring); background:var(--ring-soft); }
 .arena-table .boundary { border-bottom:2px dashed var(--ring); }
+
+.arena-title { display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin:20px 0 10px; }
+.arena-title .h2 { margin:0; }
+.arena-title .more { padding:6px 10px; font-size:13px; border:1px solid var(--rule); border-radius:20px; background:var(--card); }
+.arena-ref { margin:0 0 8px; font-size:13px; color:var(--steel); }
+.arena-table.with-gap>* { grid-template-columns:11% 1fr 14% 17% 22%; padding:10px 12px; }
+.arena-table .arena-delta { font-weight:650; }
+.arena-table.with-gap .arena-skip { display:block; text-align:center; padding:0; line-height:16px; border-top:1px solid var(--rule); }

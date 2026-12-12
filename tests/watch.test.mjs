@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { watchStats, watchView, onAir } from '../site/assets/modules/watch.js';
+import { nearbyRows, watchStats, watchView, onAir } from '../site/assets/modules/watch.js';
 import { simulator } from '../site/assets/modules/simulator.js';
 
 const season = {brief:{mp:50},scoring:{game:[[1,12]]},brackets:{championship:{stages:[{name:'Elimination Round 1',cut:2}]}}};
@@ -41,4 +41,23 @@ test('match point and completed status are distinct from live cutoff play',()=>{
   const past = {...game,status:'completed',live:true};
   assert.equal(onAir(past),false);
   assert.match(draw(past),/진행 중인 경기가 없습니다/);
+});
+
+test('nearby standings include the selected team and both sides of the line',()=>{
+  const rows = Array.from({length:20},(_,i)=>({pos:i+1,short:'T'+(i+1),pts:40-i}));
+  const ranks = (cut,pos)=>nearbyRows(rows,cut,rows[pos-1]).map(x=>x.pos);
+  assert.deepEqual(ranks(10,13),[9,10,11,12,13]);
+  assert.deepEqual(ranks(10,1),[1,8,9,10,11,12]);
+  assert.deepEqual(ranks(1,20),[1,2,3,4,5,20]);
+  assert.deepEqual(ranks(19,20),[16,17,18,19,20]);
+});
+
+test('standings toggle retains selection and gaps use the stated comparison team',()=>{
+  assert.match(draw(game),/team=C&amp;view=all/);
+  const full = draw(game,'team=A&view=all');
+  assert.match(full,/점수 차 기준<\/span> · #3 C · 34 PT/);
+  assert.match(full,/arena-delta">\+16</);
+  assert.match(full,/team=B&amp;view=all/);
+  assert.doesNotMatch(draw({...game,mp:true}),/arena-delta|진출선 주변 순위/);
+  assert.doesNotMatch(draw({...game,lineup:['A','B','C','D']}),/arena-delta|진출선 주변 순위/);
 });
