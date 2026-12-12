@@ -54,3 +54,22 @@ test('CP excludes game points and closes after qualification is locked', () => {
   assert.match(draw(),/진출선 동점/);
   assert.match(view({cp,meta:{cpLock:['A','B']}},'s=cp').draw(),/직행 팀이 확정/);
 });
+
+test('quick picks reflect a moving cutoff and respect the kill input limit',()=>{
+  const {state,draw} = view({});
+  assert.match(draw(),/data-rank="5" data-need="4"/);
+  state.rival = 2;
+  assert.match(draw(),/data-rank="5" data-need="6"/);
+  state.target = 999;
+  assert.match(draw(),/data-rank="5" data-need="964" disabled/);
+  assert.doesNotMatch(draw(),/schedule\/watch/);
+});
+
+test('return link follows the team selected in the simulator',()=>{
+  const {state,draw} = view({series:[game]},'s=round&team=A');
+  assert.match(draw(),/schedule\/watch\?s=round&amp;team=A/);
+  state.team = 'B';
+  assert.match(draw(),/schedule\/watch\?s=round&amp;team=B/);
+  assert.equal(state.defaults.team,undefined);
+  assert.doesNotMatch(view({cp:[],meta:{cpLock:['A']}},'s=cp').draw(),/data-reset|data-rank/);
+});

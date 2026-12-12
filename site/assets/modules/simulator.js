@@ -48,7 +48,9 @@ export function simulator(data, q, ctx) {
   const mp = id === 'mp' || !!rule.mp;
   const state = ctx.state;
   const requested = q.get('team');
-  if (state.id !== id || state.requested !== requested) Object.assign(state, { id, requested, team:requested, place:5, kills:4, base:34, target:mp ? season.brief?.mp || 50 : 41, rival:0, bonus:0 });
+  const defaults = { place:Math.min(5,lobby), kills:4, base:34, target:mp ? season.brief?.mp || 50 : 41, rival:0, bonus:0 };
+  state.defaults = defaults;
+  if (state.id !== id || state.requested !== requested) Object.assign(state, { id, requested, team:requested, ...defaults });
   const modes = [['manual','직접 입력'],['mp','매치 포인트'],['cp','챔피언십 포인트']];
   const picker = `<label class="sim-select"><span>계산 기준</span><select data-sim="source">
     ${modes.map(([v,n]) => option(v,n,id === v)).join('')}
@@ -78,12 +80,16 @@ export function simulator(data, q, ctx) {
     killValue, opponents:others, mp, bonus:cp ? state.bonus : 0 });
   const { total, pp, gap, min, max, need } = result;
   const team = chosen ? `<label class="sim-select"><span>기준 팀</span><select data-sim="team">${rows.map(r => option(r.short, '#' + r.pos + ' · ' + r.short + ' · ' + r.pts, chosen === r)).join('')}</select></label>` : '';
-  const place = `<label><span>예상 게임 순위</span><select data-sim="place">${Array.from({length:lobby},(_,i) => option(i+1,'#'+(i+1),i+1 === state.place)).join('')}</select></label>`;
+  const stepper = (label,control,minus,plus) => `<div class="sim-step"><span>${label}</span><div>
+    <button type="button" data-shift="-1" aria-label="${minus}">−</button>${control}<button type="button" data-shift="1" aria-label="${plus}">+</button>
+  </div></div>`;
+  const kills = stepper('예상 킬', `<input type="number" aria-label="예상 킬" inputmode="numeric" data-sim="kills" min="0" max="99" value="${state.kills}">`, '킬 수 줄이기','킬 수 늘리기');
+  const place = stepper('예상 게임 순위', `<select aria-label="예상 게임 순위" data-sim="place">${Array.from({length:lobby},(_,i) => option(i+1,'#'+(i+1),i+1 === state.place)).join('')}</select>`, '순위 숫자 줄이기','순위 숫자 늘리기');
   const status = s ? live(s) ? '<b class="tag live">LIVE</b>' : '<p class="sim-note">종료된 경기에 한 게임을 추가하는 가상 계산입니다.</p>' : '';
   const remain = live(s || {}) && !mp && Number.isInteger(s.gDone) && s.matches > s.gDone ?
     `<span>남은 게임</span> ${s.matches - s.gDone}` : '';
   const inputs = `<div class="sim-inputs">${manual ? num('base','현재 점수',base) + num('target',mp ? '매치 포인트 기준' : '현재 진출선',state.target) : ''}
-    ${cp ? num('bonus','추가 CP',state.bonus,99999) : place + num('kills','예상 킬',state.kills,99)}
+    ${cp ? num('bonus','추가 CP',state.bonus,99999) : place + kills}
     ${mp ? '' : num('rival',manual ? '진출선 상승 예상' : '경계 팀 추가 점수',state.rival,cp ? 99999 : 999)}</div>`;
   const message = mp ? (base >= target || chosen?.mpe ? '이미 기준점 도달 · 이후 게임 1위가 우승 조건입니다.' :
     total >= target ? '기준점 도달 · 다음 게임부터 우승에 도전합니다.' : '기준점 미달') :
@@ -96,42 +102,72 @@ export function simulator(data, q, ctx) {
     <p><b>${message}</b></p></div>`;
   const table = cp ? '' : `<h2 class="h2">${mp ? '기준점 도달에 필요한 킬' : '비교 점수를 넘는 데 필요한 킬'}</h2>
     <div class="sim-needs">${[...new Set([1,3,5,10,state.place])].filter(r=>r<=lobby).sort((a,b)=>a-b).map(r =>
-      `<div class="${r === state.place ? 'selected' : ''}"><span>#${r}</span><b>${need(r)}</b><span>킬</span></div>`).join('')}</div>`;
+      `<button type="button" data-rank="${r}" data-need="${need(r)}"${need(r)>99 ? ' disabled' : ''} class="${r === state.place ? 'selected' : ''}"><span>#${r}</span><b>${need(r)}</b><span>킬</span></button>`).join('')}</div>
+    <p class="sim-note">순위 카드를 누르면 해당 순위와 최소 킬 수가 적용됩니다.</p>`;
   const detail = `${status}${remain}${team}
     ${cut ? `<p class="sim-note"><span>기준 순위</span> #${cut} ${esc(rule.up || '')}</p>` : ''}
     ${rival ? `<p class="sim-note"><span>경계 팀</span> · ${esc(rival.short)} (${rival.pts})</p>` : ''}
+    <div class="sim-tools">${s ? `<a href="#/schedule/watch?s=${encodeURIComponent(s.id)}&amp;team=${encodeURIComponent(chosen.short)}">LIVE 관전으로 돌아가기</a>` : ''}
+      <button type="button" data-reset>입력 초기화</button></div>
     ${inputs}${score}${table}<p class="sim-note">입력한 점수 외에는 고정합니다. 동점 규정과 다른 팀의 결과에 따라 실제 순위는 달라집니다.</p>
     ${data.meta?.cfgMine === false ? '<p class="sim-note">지난 시즌 규정 기준입니다.</p>' : ''}`;
   return wrap(ctx.protect(detail,s,cp));
 }
 
 export function bindSimulator(root, state, render, preview, translate) {
-  for (const input of root.querySelectorAll('[data-sim]')) {
+  const panel = root.querySelector('.simulator');
+  if (!panel) return;
+  const field = name => panel.querySelector('[data-sim="' + name + '"]');
+  function refresh() {
+    const temp = document.createElement('template');
+    temp.innerHTML = preview();
+    for (const selector of ['.sim-output', '.sim-needs']) {
+      const node = temp.content.querySelector(selector);
+      if (!node) continue;
+      translate(node);
+      panel.querySelector(selector)?.replaceWith(node);
+    }
+  }
+  for (const input of panel.querySelectorAll('[data-sim]')) {
+    const name = input.dataset.sim;
     if (input.type === 'number') input.oninput = () => {
       if (input.value === '' || !input.checkValidity()) return;
-      state[input.dataset.sim] = Number(input.value);
-      const temp = document.createElement('template');
-      temp.innerHTML = preview();
-      for (const selector of ['.sim-output', '.sim-needs']) {
-        const node = temp.content.querySelector(selector);
-        if (!node) continue;
-        translate(node);
-        root.querySelector(selector)?.replaceWith(node);
-      }
+      state[name] = Number(input.value);
+      refresh();
     };
     input.onchange = () => {
-      const field = input.dataset.sim;
-      if (field === 'source') {
+      if (name === 'source') {
         location.hash = '/standings/sim?s=' + encodeURIComponent(input.value);
-        return;
+      } else if (!input.value || !input.checkValidity()) {
+        input.value = state[name];
+      } else if (name === 'team') {
+        state.team = input.value;
+        render();
+      } else if (name === 'place') {
+        state.place = Number(input.value);
+        refresh();
       }
-      if (!input.value || !input.checkValidity()) {
-        input.value = state[field];
-        return;
-      }
-      if (input.type === 'number') return;
-      state[field] = field === 'team' ? input.value : Number(input.value);
-      render();
     };
   }
+  panel.onclick = event => {
+    const button = event.target.closest('button[data-shift],button[data-rank],button[data-reset]');
+    if (!button || button.disabled) return;
+    const {shift, rank, reset} = button.dataset;
+    if (reset != null) Object.assign(state, state.defaults);
+    else if (rank) {
+      state.place = Number(rank);
+      state.kills = Number(button.dataset.need);
+    } else {
+      const name = button.parentElement.querySelector('[data-sim]').dataset.sim;
+      const lo = name === 'place' ? 1 : 0;
+      const hi = name === 'place' ? field(name).options.length : Number(field(name).max);
+      state[name] = Math.max(lo, Math.min(hi, state[name] + Number(shift)));
+    }
+    for (const name of Object.keys(state.defaults)) {
+      const input = field(name);
+      if (input) input.value = state[name];
+    }
+    refresh();
+    if (rank) panel.querySelector('[data-rank="' + rank + '"]')?.focus({preventScroll:true});
+  };
 }
