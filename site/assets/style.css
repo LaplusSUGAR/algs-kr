@@ -2007,6 +2007,46 @@ tr.flash td, li.flash { animation: stFlash 1.6s ease-out; outline: 2px solid tra
 .td-tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .td-tags .tag { font-size: 10.5px; }
 .td-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 0; max-width: 420px; }
+.rank-change {
+  display: block;
+  margin-top: 3px;
+  font: 750 11px/1.2 var(--body);
+  white-space: nowrap;
+}
+.rank-change.up { color: #00705c; }
+.rank-change.down { color: #b42a34; }
+:root[data-theme='dark'] .rank-change.up { color: #62dec3; }
+:root[data-theme='dark'] .rank-change.down { color: #ff9397; }
+.td-form { margin-top: 18px; }
+.td-form > div { display: grid; gap: 5px; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 8px; }
+.td-form a {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 9px 0;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  font-variant-numeric: tabular-nums;
+}
+.td-form a:hover { border-color: var(--apex); }
+.td-form b { font-size: clamp(15px, 4.5vw, 19px); }
+.td-form time, .td-form small { color: var(--steel); font-size: 12px; }
+.channel-filter, .pov-shortcuts { margin: 8px 0 12px; }
+.pov-shortcuts .lv-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--ink);
+}
+.pov-shortcuts .lv-add.on { border-color: var(--apex); }
 .td-btn { padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); color: var(--ink); font: 700 13.5px/1.2 var(--body); cursor: pointer; }
 .td-btn:hover { border-color: var(--apex); }
 .td-btn.on { background: var(--apex); border-color: var(--apex); color: #fff; }

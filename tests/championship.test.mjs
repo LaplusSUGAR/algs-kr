@@ -53,7 +53,7 @@ async function openTournament(page) {
       case '/data/algs-data.js': return script('window.ALGS = ' + JSON.stringify(data));
       case '/assets/app.js':
         return script(readFileSync('site/assets/app.js', 'utf8') +
-          '\nwindow.sim = {A, champsBracket, champsFinal, render, GAMES, seriesLineup};');
+          '\nwindow.sim = {A, champsBracket, champsFinal, render, GAMES, seriesLineup, updateSeriesResults};');
       default: return route.abort();
     }
   });
@@ -143,6 +143,15 @@ function simulate() {
   complete(bracket.f, finalists);
   const final = bracket.f.s;
   final.status = 'live';
+  const original = final.results;
+  const swapped = [finalists[1], finalists[0], ...finalists.slice(2)];
+  const liveRows = () => swapped.map((short, i) => ({ short, pos: i + 1, pts: 60 - i, kills: 10 }));
+  window.sim.updateSeriesResults(final, liveRows(), true);
+  window.sim.updateSeriesResults(final, liveRows(), true);
+  window.sim.updateSeriesResults(final, [], true);
+  check(final.results[0].rankChange === 1 && final.results[1].rankChange === -1, '동일·빈 응답에도 순위 변동 유지');
+  window.sim.updateSeriesResults(final, original, false);
+  check(!final.results.some(row => row.rankChange), '경기 종료 시 순위 변동 제거');
   final.results[0].mpe = true;
   check(!champsFinal(), '매치 포인트 도달과 우승 구분');
   final.results[0].won = true;
