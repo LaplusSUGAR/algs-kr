@@ -6,6 +6,7 @@
 //   - 선수 국적(한국 판별): 공식 API country
 //   - Challenger Circuit·LCQ 참가 명단: Liquipedia 위키 원문(raw/lp/lcq.json, teams-src.json)
 //   - 수동 보정: config/overrides.json (팀 한글명, 색, 한국 판정 강제 등)
+import {calendar, audit, reconcileLcq} from './quality.mjs';
 import { scrimData } from './fetch-scrims.mjs';
 import { unpackIds } from '../site/assets/modules/data.js';
 import fs from 'node:fs';
@@ -673,6 +674,21 @@ function packIds(obj) {
 { const pc = season.povChannels || {};
   const pov = (pc.prefixes || []).flatMap((x) => [...Array.from({ length: pc.teams || 20 }, (_, i) => `${x}_team${i + 1}`), ...(pc.map ? [`${x}_map`] : [])]);
   const txt = JSON.stringify({ channels: streamChannels, intl: streamIntl, pov }); const fp = path.join(ROOT, 'site/data/stream-channels.json'); if (!fs.existsSync(fp) || fs.readFileSync(fp, 'utf8') !== txt) { writeText('site/data/stream-channels.json', txt); console.log(`[build] 방송 채널 목록 ${streamChannels.length}개`); } }
+const scores=readJson('site/data/boxscores.json');
+if (scores?.season===data.seasonId) reconcileLcq(data.series,data.lcq,scores.games,data.teams);
+const checked=readJson('site/data/health.json',{}).checked || data.sources.algs;
+const warnings=audit(data,checked);
+if(scores?.season===data.seasonId)for(const [id,list] of Object.entries(scores.games)){
+  if(list.some(x=>!x)){
+    const s=data.series.find(x=>x.id===id), pl=data.plForm.find(x=>x[0]===id);
+    const label=s?[s.region,s.name]:pl?[pl[2].slice(0,10),pl[3]]:[id];
+    warnings.push({type:'games',item:label.join(' · ')+' · '+list.filter(Boolean).length+'/'+list.length});
+  }
+}
+for(const w of warnings)console.warn('[validation]',w.type,w.item);
+writeText('site/data/health.json',JSON.stringify({checked,warnings}));
+const oldVersion=readJson('site/data/ver.json');
+writeText('site/data/schedule.ics',calendar({...data,generated: data.sources.algs || oldVersion?.generated || data.generated}));
 writeSharePages(sharePages); // 데이터가 안 바뀌어도(아래에서 끝나기 전에) 템플릿·팀 변화는 반영
 const v = hash(JSON.stringify({ ...data, generated: null }));
 const prevVer = readJson('site/data/ver.json');

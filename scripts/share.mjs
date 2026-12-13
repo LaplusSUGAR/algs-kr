@@ -21,6 +21,8 @@ const slug = (x) => String(x || '').toLowerCase().replace(/['’]/g, '').replace
 
 // ---------- 공유 페이지 목록 ----------
 const PAGES = [ // [화면 경로, 제목, 설명]
+  ['home/brief','오늘의 ALGS','한국 팀 일정과 방송, 최근 경기 소식을 살펴봅니다.'],
+  ['home/my','MY ALGS','이 기기에 저장한 응원 팀과 관심 선수 소식을 확인합니다.'],
   ['schedule', '경기 일정·결과', 'ALGS 예정 경기와 지난 결과, 게임 다시보기를 한국 팀 중심으로 확인합니다.'],
   ['schedule/scrims', '스크림', '연습 경기 일정과 참가 팀, 확인된 결과를 살펴봅니다.'],
   ['schedule/watch', 'LIVE 관전', '응원 팀의 시리즈 순위와 진출선 격차, 게임별 기록을 확인합니다.'],
@@ -54,6 +56,7 @@ export function buildSharePages(teams, { seasonName = '', lcq = [], lcqStages = 
   const add = (parts, pairs, title, desc) => pages.push({ path: sharePath(parts, pairs), parts, pairs, title: `${title} · ${BRAND}`, desc });
   for (const [p, title, desc] of PAGES) add(p.split('/'), [], title, desc);
   for (const [p, key, vals, desc] of STATES) for (const [v, title] of Object.entries(vals)) add(p.split('/'), [[key, v]], `${title} · ${{ teams: '팀', streams: '방송', rules: '규칙', schedule: '경기' }[p]}`, desc);
+  for (const [g,title] of Object.entries({compare:'팀 비교',stats:'선수 통계',poi:'POI 분석',power:'파워랭킹',archive:'시즌 아카이브',health:'데이터 상태'}))add(['teams'],[['g',g]],title,seasonName+' · '+title);
   for (const t of Object.values(teams)) {
     if (!t.short) continue;
     const region = REGION_LABEL[t.region] || '';

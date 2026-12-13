@@ -1,4 +1,6 @@
 // EASY ALGS KR — 화면 렌더링 (빌드 도구 없이 동작하는 ES 모듈)
+import { hub, interests, checkAlerts, bindAlerts } from './modules/fans.js';
+import { labNames, labView, card, note, saveTable } from './modules/insights.js';
 import { loadSeason, createVersionPoller } from './modules/data.js';
 import { store } from './modules/storage.js';
 import { parseHash, qsLink, sharePath } from './modules/router.js';
@@ -346,7 +348,7 @@ const seriesState = (s) => s.status === 'completed' ? '종료' : s.live || s.sta
 const TAB_NAME = { schedule: '경기', standings: '순위', points: '포인트', teams: '팀', players: '팀', streams: '방송', rules: '규칙' };
 function setPageTitle(parts, q) {
   const tab = parts[0] || 'home';
-  if (tab === 'home') { document.title = `${I.info.brand} · ${I.info.title}`; return; }
+  if (tab === 'home') { document.title = parts[1] ? (app.querySelector('h1')?.textContent||'ALGS')+' · '+I.info.brand : `${I.info.brand} · ${I.info.title}`; return; }
   let head = '';
   if ((tab === 'teams' || tab === 'players') && parts[1]) head = app.querySelector('h1')?.textContent.trim() || '';
   else head = app.querySelector('.subtabs [aria-current="page"]')?.textContent.trim() || '';
@@ -372,6 +374,11 @@ function shareUrl() {
     }
   }
   // 언어: 이 브라우저의 기본 언어(i18n.js detect 와 같은 규칙)와 다를 때만 담는다. 같으면 받는 사람이 자기 언어로 보고, 링크는 미리보기 카드가 있는 짧은 형태로 남는다
+  if (parts[0]==='teams' && Object.hasOwn(labs,q.get('g'))) {
+    for (const el of app.querySelectorAll('select[data-filter]')) {
+      if (!pairs.some(([k])=>k===el.dataset.filter)) pairs.push([el.dataset.filter,el.value]);
+    }
+  }
   const auto = (() => { const n = String((navigator.languages && navigator.languages[0]) || navigator.language || 'ko').toLowerCase(); return n.startsWith('ko') ? 'ko' : n.startsWith('ja') ? 'ja' : 'en'; })();
   if (I.lang !== auto) pairs.push(['lang', I.lang]);
   const y = new URLSearchParams(location.search).get('y'); if (y) pairs.push(['y', y]);
@@ -547,6 +554,7 @@ function render() {
 function subtabs(tab, parts, q) {
   const g = q.get('g') || 'all', sv = q.get('s') || 'all';
   const SUB = {
+    home:[['홈','#/',!parts[1]],['오늘의 ALGS','#/home/brief',parts[1]==='brief'],['MY ALGS','#/home/my',parts[1]==='my'],['팀 비교','#/teams?g=compare',false],['파워랭킹','#/teams?g=power',false],['시즌 아카이브','#/teams?g=archive',false]],
     schedule: [['예정 경기', '#/schedule', !parts[1] && q.get('view') !== 'results'], ['LIVE 관전', '#/schedule/watch', parts[1] === 'watch'], ['스크림', '#/schedule/scrims', parts[1] === 'scrims'], ['지난 결과', '#/schedule?view=results', !parts[1] && q.get('view') === 'results'], ['게임 다시보기', '#/schedule/replay', parts[1] === 'replay']],
     standings: champsMain()
       ? (() => { const past = parts[1] === 'past' || (champsWait() && !parts[1] && lcqEvents().some((e) => e.region === q.get('r'))); return [['챔피언십', '#/standings', !past], ['이전 결과', '#/standings/past', past]]; })()
@@ -559,6 +567,7 @@ function subtabs(tab, parts, q) {
     streams: [['전체', '#/streams', sv === 'all'], ...(C.streamsUrl ? [['방송 중·영상', '#/streams?s=live', sv === 'live'], ...(povOn() || sv === 'pov' ? [['개인화면', '#/streams?s=pov', sv === 'pov']] : [])] : []), ['ALGS 멀티뷰', '#/streams?s=mv', sv === 'mv'], ['공식 중계', '#/streams?s=official', sv === 'official'], ['선수·코치', '#/streams?s=players', sv === 'players'], ...(A.streams.creators?.length ? [['스트리머', '#/streams?s=creators', sv === 'creators']] : [])],
     rules: [['전체', '#/rules', sv === 'all'], ['영상', '#/rules?s=video', sv === 'video'], ['대회 방식', '#/rules?s=format', sv === 'format'], ['점수·포인트', '#/rules?s=points', sv === 'points']],
   }[tab];
+  if(tab==='teams')SUB.splice(3,0,...Object.entries(labs).map(([k,v])=>[v,'#/teams?g='+k,k===g]));
   if (tab === 'standings') {
     const active = parts[1] === 'sim';
     if (active) for (const item of SUB) item[2] = false;
@@ -737,7 +746,54 @@ function eventHome() {
       <div>${sts.map(board).join('')}</div></div>
     </section>`;
 }
-function home() {
+const extraFiles = {};
+const labs = { ...labNames,health:'데이터 상태' };
+function fanContext(){
+  return { favorites:opt.fav, people:directory(), live:ST?.live||[], now:FROZEN?Date.parse(A.generated):now(), lineup:seriesLineup,
+    stream:l=>l.embed?playHref(l):/^https:\/\//.test(l.url)?l.url:'#/streams', t:I.t,
+    spoil:(html,s)=>spoil(html,s?seriesKey(s):intlKey(),'경기 결과') };
+}
+function labPage(q,g) {
+  const file = ({archive:'history',stats:'boxscores',poi:'boxscores',health:'health'})[g];
+  if(file && !extraFiles[file]){
+    const req={waiting:true};
+    extraFiles[file]=req;
+    fetch('data/'+file+'.json',{cache:'no-cache'}).then(r=>{
+      if(!r.ok)throw Error(r.status);return r.json();
+    }).then(data=>{
+      if(extraFiles[file]!==req)return;
+      extraFiles[file]=data;render();
+    }).catch(()=>{if(extraFiles[file]===req){extraFiles[file]={error:true};render();}});
+  }
+  if(g==='health'){
+    const h=extraFiles.health;
+    if(h?.error)return '<button data-retry>다시 불러오기</button>';
+    const names={lcq:'서킷 팀 대조',identity:'팀 식별',duplicate:'중복 순위',source:'갱신 지연',lineup:'참가 명단',schedule:'일정',kr:'한국 팀 표시',seed:'시드',score:'점수',roster:'소속',departure:'이탈',channel:'방송',series:'시리즈',empty:'결과 누락',games:'게임 기록'};
+    return '<h1 class="title">데이터 상태</h1>'+(h?.waiting?'<p class="fan-wait">공식 경기 기록을 불러오는 중…</p>':card('공식 데이터 확인',`<b>${h.checked?esc(dateTime(h.checked))+' '+TZL:'–'}</b>`+
+      (h.warnings||[]).map(w=>`<div class="fan-line"><span>${names[w.type]||esc(w.type)}</span><b>${esc(w.item)}</b></div>`).join('')+note('일치하지 않는 기록은 임의로 연결하지 않습니다.')));
+  }
+  const html=labView(A,q,g,[...interests(A,opt.fav,directory())],extraFiles,sh=>logo(sh,'fan-emblem'));
+  const sensitive=A.series.find(s=>s.results?.length&&seriesKey(s)&&!revealed.has(seriesKey(s)));
+  return sensitive?spoil(html,seriesKey(sensitive),'경기 결과'):html;
+}
+function bindFans(){
+  bindAlerts(app,render);
+  for(const input of app.querySelectorAll('[data-filter]'))input.onchange=()=>{
+    const {q}=parseHash(), name=input.dataset.filter;
+    q.set(name,input.value);
+    if(name==='event')q.delete('player');
+    if(name==='map'||name==='kr')q.delete('team');
+    if(['map','kr','team'].includes(name))q.delete('spot');
+    location.hash='/teams?'+q;
+  };
+  const save=app.querySelector('[data-export]');
+  if(save)save.onclick=()=>saveTable(app,app.querySelector('h1')?.textContent||'ALGS',A.season.name);
+  const retry=app.querySelector('[data-retry]');
+  if(retry)retry.onclick=()=>{for(const k of Object.keys(extraFiles))if(extraFiles[k]?.error)delete extraFiles[k];render();};
+}
+
+function home(parts=[]) {
+  if(['brief','my'].includes(parts[1]))return hub(A,fanContext(),parts[1]==='my');
   const krs = focusList();
   const lead = krs.find((k) => mainId() && team(k.short)?.id === mainId()) || krs.find((k) => k.level === 'team') || krs[0]; // 대표 응원 팀이 있으면 그 팀이 큰 카드
   const others = krs.filter((k) => k !== lead);
@@ -931,7 +987,9 @@ const RT = { until: (iso) => until(iso) || '진행 중', rel: relDay, dt: (iso) 
 const rt = (iso, f = 'until') => `<span data-rt="${esc(iso)}" data-rf="${f}">${esc(RT[f](iso))}</span>`;
 let homeKey = '';
 function homeTick() {
-  if (document.hidden || parseHash().parts[0]) return;
+  if (document.hidden) return;
+  if (parseHash().parts[0]==='home') {render();return;}
+  if (parseHash().parts[0]) return;
   const t = now();
   const soon = A.series.some((s) => s.status !== 'completed' && !s.live && Math.abs(new Date(s.start) - t) < 3.6e6);
   // 날짜·시각(시)이 바뀌었거나, 1시간 안에 시작하는 경기가 있으면(분 단위 표시) 다시 그린다. 내용이 같으면 render 가 건너뛴다
@@ -2865,6 +2923,7 @@ function teams(parts, q) {
   if (parts[1] === 'pick') return `<h1 class="title">응원 팀 고르기</h1>${favPicker()}`;
   if (parts[1]) return teamDetail(decodeURIComponent(parts[1]), q);
   const g = q.get('g') || 'all';
+  if (Object.hasOwn(labs,g)) return labPage(q,g);
   if (g === 'kr') return krTeams();
   if (g === 'players') return centerView(directory(), q, {
     teamLink, next: perRender(teamNext, short => short),
@@ -3835,6 +3894,7 @@ function streams(parts, q) {
 
 /* ---------- 이벤트 연결 ---------- */
 function bind() {
+  bindFans();
   refreshScoreSignal();
   const watchSeries = document.getElementById('watchSeries');
   if (watchSeries) watchSeries.onchange = () => { location.hash = '/schedule/watch?s=' + encodeURIComponent(watchSeries.value) + (app.querySelector('.watch-layout') ? '&deck=1' : ''); };
@@ -4113,6 +4173,7 @@ document.addEventListener('visibilitychange', () => {
 });
 const pollVer = FROZEN ? () => {} : createVersionPoller(C.verUrl, (data) => {
   A = data;
+  for(const k of Object.keys(extraFiles))delete extraFiles[k];
   loadBrackets();
   applyLive();
   footer();
@@ -4208,4 +4269,9 @@ else if (LIVE.mode === 'direct') { pollDirect(); refreshOfficial(); }
 updatePill();
 // 머리 표시: 실시간 확인 중에는 1초마다('n초 전'), 경기가 없으면 30초마다
 { let pn = 0; setInterval(() => { if (document.hidden || (!LIVE.active.length && !LIVE.lastAt && ++pn % 30)) return; updatePill(); }, 1000); }
+if(!FROZEN){
+  const notify = ()=>{ if(store.get('fanAlerts',[]).length)checkAlerts(A,fanContext()); };
+  notify();
+  setInterval(notify,20000);
+}
 setInterval(homeTick, 60000); // 홈 카운트다운: 시각 글자만 바꾸고, 날짜·시가 바뀔 때만 다시 그린다

@@ -438,7 +438,14 @@ async function collect(season, prev, sameSeason) {
   return { body, matchCounts };
 }
 
-main().catch((e) => {
+main().then(async()=>{
+  const health=readJson('site/data/health.json',{});
+  const checked=new Date(Math.floor(Date.now()/900000)*900000).toISOString();
+  writeJson('site/data/health.json',{...health,checked});
+  for(const file of ['./fetch-history.mjs','./fetch-boxscores.mjs']){
+    try {await import(file);}catch(e){console.warn('[extra]',file,e.message);}
+  }
+}).catch((e) => {
   console.error('[algs] 실패:', e.message);
   console.error('[algs] 이전 스냅샷을 그대로 사용합니다.');
   process.exitCode = 0; // 빌드는 계속

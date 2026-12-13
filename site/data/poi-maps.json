@@ -8864,6 +8864,7176 @@
           "2c1m"
         ]
       ]
+    },
+    "01KRWN0VGANEHNEFT4VYWK9RY0": {
+      "region": null,
+      "name": "Group A vs B",
+      "draft": "01KTCKPENS5PEYS8QFQ4NVNP5P",
+      "date": "2026-06-29T14:30:00.000Z",
+      "completedAt": "2026-06-29T14:37:44.160Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "Storm Point",
+          "base": "poi/base/storm-point.webp",
+          "picks": [
+            [
+              1,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Zeus Station",
+              79,
+              8
+            ],
+            [
+              2,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Ceto Station",
+              38,
+              50
+            ],
+            [
+              3,
+              "01KHPREVWPTXN5RCMV8N6TM8RB",
+              "Virtus Pro",
+              "Storm Catcher",
+              76,
+              37
+            ],
+            [
+              4,
+              "01KHPREX931TTBJDXH1AN6D121",
+              "JD GAMING",
+              "Barometer",
+              36,
+              73
+            ],
+            [
+              5,
+              "01KHPREW40F3JGV2MKBYXYW5RK",
+              "ForFun Esports",
+              "The Pylon",
+              59,
+              67
+            ],
+            [
+              6,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "Lightning Rod",
+              81,
+              23
+            ],
+            [
+              7,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Launch Pad",
+              75,
+              63
+            ],
+            [
+              8,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Cascade Falls",
+              51,
+              38
+            ],
+            [
+              12,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Command Center",
+              69,
+              33
+            ],
+            [
+              13,
+              "01KHPREYJ7SDGPZQ8EDBXJ2FNP",
+              "TriniTY",
+              "The Mill",
+              13,
+              48
+            ],
+            [
+              16,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "The Wall",
+              55,
+              15
+            ],
+            [
+              29,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Forbidden Zone",
+              49,
+              58
+            ],
+            [
+              30,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Cenote Cave",
+              21,
+              69
+            ],
+            [
+              31,
+              "01KHPREXR9RN3TFMXM8PE4MRB7",
+              "Dory",
+              "Devastated Coast",
+              82,
+              73
+            ],
+            [
+              34,
+              "01KHPREY6S6581HS9ZDSYXQJ31",
+              "Kirisame Havoc",
+              "Basin Armory",
+              25,
+              57
+            ],
+            [
+              35,
+              "01KKW8ZE95K53TNB9T0YBQHYVY",
+              "TEAM HERETICS",
+              "Coastal Camp",
+              52,
+              84
+            ],
+            [
+              37,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "GenG Esports",
+              "Echo HQ",
+              66,
+              83
+            ],
+            [
+              38,
+              "01KHPREWZZYVXJSJ489BJRNRR9",
+              "TIE",
+              "Checkpoint",
+              32,
+              29
+            ],
+            [
+              39,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "ZEDI ESPORTS",
+              "North Pad",
+              24,
+              13
+            ],
+            [
+              40,
+              "01KJSEK7XNMD7VYXNHJKRPBFV3",
+              "FLAT",
+              "Downed Beast",
+              16,
+              29
+            ]
+          ]
+        },
+        {
+          "map": "E-District",
+          "base": "poi/base/e-district.webp",
+          "picks": [
+            [
+              9,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Heights",
+              81,
+              36
+            ],
+            [
+              10,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "City Hall",
+              33,
+              41
+            ],
+            [
+              11,
+              "01KHPREXR9RN3TFMXM8PE4MRB7",
+              "Dory",
+              "The Lotus",
+              44,
+              16
+            ],
+            [
+              14,
+              "01KHPREY6S6581HS9ZDSYXQJ31",
+              "Kirisame Havoc",
+              "Neon Square",
+              26,
+              54
+            ],
+            [
+              15,
+              "01KKW8ZE95K53TNB9T0YBQHYVY",
+              "TEAM HERETICS",
+              "Boardwalk",
+              15,
+              36
+            ],
+            [
+              17,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "GenG Esports",
+              "Shipyard Arcade",
+              45,
+              91
+            ],
+            [
+              18,
+              "01KHPREWZZYVXJSJ489BJRNRR9",
+              "TIE",
+              "Energy Bank",
+              53,
+              42
+            ],
+            [
+              19,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "ZEDI ESPORTS",
+              "Draft Point",
+              43,
+              68
+            ],
+            [
+              20,
+              "01KJSEK7XNMD7VYXNHJKRPBFV3",
+              "FLAT",
+              "Viaduct",
+              34,
+              78
+            ],
+            [
+              21,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Street Market",
+              22,
+              72
+            ],
+            [
+              22,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Humbert Labs",
+              70,
+              79
+            ],
+            [
+              23,
+              "01KHPREVWPTXN5RCMV8N6TM8RB",
+              "Virtus Pro",
+              "Canal Plaza",
+              50,
+              33
+            ],
+            [
+              24,
+              "01KHPREX931TTBJDXH1AN6D121",
+              "JD GAMING",
+              "Galleria",
+              64,
+              36
+            ],
+            [
+              25,
+              "01KHPREW40F3JGV2MKBYXYW5RK",
+              "ForFun Esports",
+              "Electro Dam",
+              67,
+              20
+            ],
+            [
+              26,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "Resort",
+              19,
+              19
+            ],
+            [
+              27,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Stadium",
+              79,
+              59
+            ],
+            [
+              28,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Blossom Drive",
+              12,
+              53
+            ],
+            [
+              32,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Uptown",
+              71,
+              50
+            ],
+            [
+              33,
+              "01KHPREYJ7SDGPZQ8EDBXJ2FNP",
+              "TriniTY",
+              "Settlement",
+              65,
+              63
+            ],
+            [
+              36,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Old Town",
+              64,
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    "01KRWN181R12F06TA1YZCBMJGQ": {
+      "region": null,
+      "name": "Group C vs D",
+      "draft": "01KTCKQ96T0G9ZSF2F2FDQMFQR",
+      "date": "2026-06-29T14:30:00.000Z",
+      "completedAt": "2026-06-29T14:37:35.141Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "Storm Point",
+          "base": "poi/base/storm-point.webp",
+          "picks": [
+            [
+              1,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Zeus Station",
+              79,
+              8
+            ],
+            [
+              2,
+              "01KHPREYKNXC01C0G2S5H19F38",
+              "AURORA",
+              "Ceto Station",
+              38,
+              50
+            ],
+            [
+              3,
+              "01KHPREYBBR2PWR9YXF0X2C281",
+              "S8UL",
+              "The Pylon",
+              59,
+              67
+            ],
+            [
+              4,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Cascade Falls",
+              51,
+              38
+            ],
+            [
+              5,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "Storm Catcher",
+              76,
+              37
+            ],
+            [
+              6,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Lightning Rod",
+              81,
+              23
+            ],
+            [
+              7,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "The Wall",
+              55,
+              15
+            ],
+            [
+              9,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "ELITE Esports",
+              "Launch Pad",
+              75,
+              63
+            ],
+            [
+              11,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Barometer",
+              36,
+              73
+            ],
+            [
+              13,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Forbidden Zone",
+              49,
+              58
+            ],
+            [
+              17,
+              "01KHPREYPK26VSEXTX14Y1H1GT",
+              "Geekay Esports",
+              "Downed Beast",
+              16,
+              29
+            ],
+            [
+              18,
+              "01KKCH1ZXT5QVN3B73FS9ZS1PQ",
+              "ZIPLINE MAFIA",
+              "Cenote Cave",
+              21,
+              69
+            ],
+            [
+              20,
+              "01KHPRETY9SBG2WNXQYHXJHNVS",
+              "Team Nemesis",
+              "The Mill",
+              13,
+              48
+            ],
+            [
+              28,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "North Pad",
+              24,
+              13
+            ],
+            [
+              30,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WGR NEO",
+              "Checkpoint",
+              32,
+              29
+            ],
+            [
+              32,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Devastated Coast",
+              82,
+              73
+            ],
+            [
+              34,
+              "01KHPREWB8VZG6KSDWCRVK611X",
+              "TLN Pirates",
+              "Echo HQ",
+              66,
+              83
+            ],
+            [
+              35,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Command Center",
+              69,
+              33
+            ],
+            [
+              36,
+              "01KHPREVHTW9Y3A7FRCKDE8N9C",
+              "Dogred",
+              "Mountain Lift",
+              60,
+              47
+            ],
+            [
+              39,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Coastal Camp",
+              52,
+              84
+            ]
+          ]
+        },
+        {
+          "map": "E-District",
+          "base": "poi/base/e-district.webp",
+          "picks": [
+            [
+              8,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "Boardwalk",
+              15,
+              36
+            ],
+            [
+              10,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WGR NEO",
+              "Street Market",
+              22,
+              72
+            ],
+            [
+              12,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Heights",
+              81,
+              36
+            ],
+            [
+              14,
+              "01KHPREWB8VZG6KSDWCRVK611X",
+              "TLN Pirates",
+              "Draft Point",
+              43,
+              68
+            ],
+            [
+              15,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Galleria",
+              64,
+              36
+            ],
+            [
+              16,
+              "01KHPREVHTW9Y3A7FRCKDE8N9C",
+              "Dogred",
+              "City Hall",
+              33,
+              41
+            ],
+            [
+              19,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Energy Bank",
+              53,
+              42
+            ],
+            [
+              21,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Electro Dam",
+              67,
+              20
+            ],
+            [
+              22,
+              "01KHPREYKNXC01C0G2S5H19F38",
+              "AURORA",
+              "Humbert Labs",
+              70,
+              79
+            ],
+            [
+              23,
+              "01KHPREYBBR2PWR9YXF0X2C281",
+              "S8UL",
+              "Neon Square",
+              26,
+              54
+            ],
+            [
+              24,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "The Lotus",
+              44,
+              16
+            ],
+            [
+              25,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "Stadium",
+              79,
+              59
+            ],
+            [
+              26,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Shipyard Arcade",
+              45,
+              91
+            ],
+            [
+              27,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "Canal Plaza",
+              50,
+              33
+            ],
+            [
+              29,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "ELITE Esports",
+              "Blossom Drive",
+              12,
+              53
+            ],
+            [
+              31,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Resort",
+              19,
+              19
+            ],
+            [
+              33,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Uptown",
+              71,
+              50
+            ],
+            [
+              37,
+              "01KHPREYPK26VSEXTX14Y1H1GT",
+              "Geekay Esports",
+              "Viaduct",
+              34,
+              78
+            ],
+            [
+              38,
+              "01KKCH1ZXT5QVN3B73FS9ZS1PQ",
+              "ZIPLINE MAFIA",
+              "Old Town",
+              64,
+              90
+            ],
+            [
+              40,
+              "01KHPRETY9SBG2WNXQYHXJHNVS",
+              "Team Nemesis",
+              "Settlement",
+              65,
+              63
+            ]
+          ]
+        }
+      ]
+    },
+    "01KRWN1PK3KTBA19ZFA0VPA2M4": {
+      "region": null,
+      "name": "Group B vs D",
+      "draft": "01KTCKWP1GE4XGV0QNBS2EYWFH",
+      "date": "2026-06-29T14:45:00.000Z",
+      "completedAt": "2026-06-29T14:53:45.222Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "World's Edge",
+          "base": "poi/base/worlds-edge.webp",
+          "picks": [
+            [
+              1,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Skyhook West",
+              25,
+              25
+            ],
+            [
+              2,
+              "01KHPREYKNXC01C0G2S5H19F38",
+              "AURORA",
+              "Monument",
+              49,
+              42
+            ],
+            [
+              3,
+              "01KHPREYBBR2PWR9YXF0X2C281",
+              "S8UL",
+              "Lava Siphon",
+              57,
+              72
+            ],
+            [
+              4,
+              "01KHPREVWPTXN5RCMV8N6TM8RB",
+              "Virtus.pro",
+              "Countdown",
+              29,
+              35
+            ],
+            [
+              5,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "Thermal Station",
+              24,
+              75
+            ],
+            [
+              6,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Climatizer",
+              73,
+              17
+            ],
+            [
+              7,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "Harvester",
+              43,
+              62
+            ],
+            [
+              15,
+              "01KKW8ZE95K53TNB9T0YBQHYVY",
+              "TEAM HERETICS",
+              "Overlook",
+              83,
+              38
+            ],
+            [
+              16,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "GenG Esports",
+              "Stacks",
+              73,
+              83
+            ],
+            [
+              17,
+              "01KHPREVHTW9Y3A7FRCKDE8N9C",
+              "Dogred",
+              "Landslide",
+              34,
+              46
+            ],
+            [
+              18,
+              "01KKCH1ZXT5QVN3B73FS9ZS1PQ",
+              "ZIPLINE MAFIA",
+              "Launch Site",
+              55,
+              90
+            ],
+            [
+              28,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Big Maude",
+              79,
+              69
+            ],
+            [
+              29,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Survey Camp",
+              52,
+              22
+            ],
+            [
+              30,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WGR NEO",
+              "The Dome",
+              71,
+              93
+            ],
+            [
+              31,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Lava Fissure",
+              17,
+              40
+            ],
+            [
+              32,
+              "01KHPREXR9RN3TFMXM8PE4MRB7",
+              "Dory",
+              "Mirage A Trois",
+              17,
+              53
+            ],
+            [
+              33,
+              "01KHPREY6S6581HS9ZDSYXQJ31",
+              "Kirisame Havoc",
+              "The Tree",
+              43,
+              83
+            ],
+            [
+              34,
+              "01KHPREWB8VZG6KSDWCRVK611X",
+              "TLN Pirates",
+              "Skyhook East",
+              41,
+              18
+            ],
+            [
+              39,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Staging",
+              31,
+              60
+            ],
+            [
+              40,
+              "01KJSEK7XNMD7VYXNHJKRPBFV3",
+              "FLAT",
+              "The Geyser",
+              76,
+              60
+            ]
+          ]
+        },
+        {
+          "map": "E-District",
+          "base": "poi/base/e-district.webp",
+          "picks": [
+            [
+              8,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Heights",
+              81,
+              36
+            ],
+            [
+              9,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Boardwalk",
+              15,
+              36
+            ],
+            [
+              10,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WGR NEO",
+              "Street Market",
+              22,
+              72
+            ],
+            [
+              11,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "The Lotus",
+              44,
+              16
+            ],
+            [
+              12,
+              "01KHPREXR9RN3TFMXM8PE4MRB7",
+              "Dory",
+              "Shipyard Arcade",
+              45,
+              91
+            ],
+            [
+              13,
+              "01KHPREY6S6581HS9ZDSYXQJ31",
+              "Kirisame Havoc",
+              "City Hall",
+              33,
+              41
+            ],
+            [
+              14,
+              "01KHPREWB8VZG6KSDWCRVK611X",
+              "TLN Pirates",
+              "Draft Point",
+              43,
+              68
+            ],
+            [
+              19,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Energy Bank",
+              53,
+              42
+            ],
+            [
+              20,
+              "01KJSEK7XNMD7VYXNHJKRPBFV3",
+              "FLAT",
+              "Blossom Drive",
+              12,
+              53
+            ],
+            [
+              21,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Humbert Labs",
+              70,
+              79
+            ],
+            [
+              22,
+              "01KHPREYKNXC01C0G2S5H19F38",
+              "AURORA",
+              "Stadium",
+              79,
+              59
+            ],
+            [
+              23,
+              "01KHPREYBBR2PWR9YXF0X2C281",
+              "S8UL",
+              "Neon Square",
+              26,
+              54
+            ],
+            [
+              24,
+              "01KHPREVWPTXN5RCMV8N6TM8RB",
+              "Virtus.pro",
+              "Canal Plaza",
+              50,
+              33
+            ],
+            [
+              25,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "Electro Dam",
+              67,
+              20
+            ],
+            [
+              26,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Viaduct",
+              34,
+              78
+            ],
+            [
+              27,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "Galleria",
+              64,
+              36
+            ],
+            [
+              35,
+              "01KKW8ZE95K53TNB9T0YBQHYVY",
+              "TEAM HERETICS",
+              "Resort",
+              19,
+              19
+            ],
+            [
+              36,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "GenG Esports",
+              "Old Town",
+              64,
+              90
+            ],
+            [
+              37,
+              "01KHPREVHTW9Y3A7FRCKDE8N9C",
+              "Dogred",
+              "Uptown",
+              71,
+              50
+            ],
+            [
+              38,
+              "01KKCH1ZXT5QVN3B73FS9ZS1PQ",
+              "ZIPLINE MAFIA",
+              "Settlement",
+              65,
+              63
+            ]
+          ]
+        }
+      ]
+    },
+    "01KRWN20CVJ2DNBQWZ911X3NFM": {
+      "region": null,
+      "name": "Group A vs C",
+      "draft": "01KTCKZP2BQ0H7H7RJRE7KK1HC",
+      "date": "2026-06-29T14:45:00.000Z",
+      "completedAt": "2026-06-29T14:53:12.758Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "World's Edge",
+          "base": "poi/base/worlds-edge.webp",
+          "picks": [
+            [
+              1,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Skyhook West",
+              25,
+              25
+            ],
+            [
+              2,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Lava Siphon",
+              57,
+              72
+            ],
+            [
+              3,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Monument",
+              49,
+              42
+            ],
+            [
+              5,
+              "01KHPREW40F3JGV2MKBYXYW5RK",
+              "ForFun Esports",
+              "Harvester",
+              43,
+              62
+            ],
+            [
+              7,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "Climatizer",
+              73,
+              17
+            ],
+            [
+              8,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Landslide",
+              34,
+              46
+            ],
+            [
+              10,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "ELITE Esports",
+              "Thermal Station",
+              24,
+              75
+            ],
+            [
+              15,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Staging",
+              31,
+              60
+            ],
+            [
+              16,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Overlook",
+              83,
+              38
+            ],
+            [
+              17,
+              "01KHPREYPK26VSEXTX14Y1H1GT",
+              "Geekay Esports",
+              "Mirage A Trois",
+              17,
+              53
+            ],
+            [
+              18,
+              "01KHPREWZZYVXJSJ489BJRNRR9",
+              "TIE",
+              "Countdown",
+              29,
+              35
+            ],
+            [
+              19,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "ZEDI ESPORTS",
+              "Survey Camp",
+              52,
+              22
+            ],
+            [
+              20,
+              "01KHPRETY9SBG2WNXQYHXJHNVS",
+              "Team Nemesis",
+              "Stacks",
+              73,
+              83
+            ],
+            [
+              24,
+              "01KHPREX931TTBJDXH1AN6D121",
+              "JD GAMING",
+              "The Tree",
+              43,
+              83
+            ],
+            [
+              26,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "The Epicenter",
+              65,
+              29
+            ],
+            [
+              29,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Big Maude",
+              79,
+              69
+            ],
+            [
+              31,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "The Geyser",
+              76,
+              60
+            ],
+            [
+              32,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Launch Site",
+              55,
+              90
+            ],
+            [
+              33,
+              "01KHPREYJ7SDGPZQ8EDBXJ2FNP",
+              "TriniTY",
+              "Lava Fissure",
+              17,
+              40
+            ],
+            [
+              34,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "The Dome",
+              71,
+              93
+            ]
+          ]
+        },
+        {
+          "map": "E-District",
+          "base": "poi/base/e-district.webp",
+          "picks": [
+            [
+              4,
+              "01KHPREX931TTBJDXH1AN6D121",
+              "JD GAMING",
+              "Heights",
+              81,
+              36
+            ],
+            [
+              6,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "Electro Dam",
+              67,
+              20
+            ],
+            [
+              9,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Boardwalk",
+              15,
+              36
+            ],
+            [
+              11,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Stadium",
+              79,
+              59
+            ],
+            [
+              12,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Galleria",
+              64,
+              36
+            ],
+            [
+              13,
+              "01KHPREYJ7SDGPZQ8EDBXJ2FNP",
+              "TriniTY",
+              "City Hall",
+              33,
+              41
+            ],
+            [
+              14,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Uptown",
+              71,
+              50
+            ],
+            [
+              21,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Street Market",
+              22,
+              72
+            ],
+            [
+              22,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Shipyard Arcade",
+              45,
+              91
+            ],
+            [
+              23,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Humbert Labs",
+              70,
+              79
+            ],
+            [
+              25,
+              "01KHPREW40F3JGV2MKBYXYW5RK",
+              "ForFun Esports",
+              "Draft Point",
+              43,
+              68
+            ],
+            [
+              27,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "The Lotus",
+              44,
+              16
+            ],
+            [
+              28,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Neon Square",
+              26,
+              54
+            ],
+            [
+              30,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "ELITE Esports",
+              "Blossom Drive",
+              12,
+              53
+            ],
+            [
+              35,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Energy Bank",
+              53,
+              42
+            ],
+            [
+              36,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Resort",
+              19,
+              19
+            ],
+            [
+              37,
+              "01KHPREYPK26VSEXTX14Y1H1GT",
+              "Geekay Esports",
+              "Viaduct",
+              34,
+              78
+            ],
+            [
+              38,
+              "01KHPREWZZYVXJSJ489BJRNRR9",
+              "TIE",
+              "Canal Plaza",
+              50,
+              33
+            ],
+            [
+              39,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "ZEDI ESPORTS",
+              "Settlement",
+              65,
+              63
+            ],
+            [
+              40,
+              "01KHPRETY9SBG2WNXQYHXJHNVS",
+              "Team Nemesis",
+              "Old Town",
+              64,
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    "01KRWN2CWFSA98SGYPK36Q41P4": {
+      "region": null,
+      "name": "Group B vs C",
+      "draft": "01KTCM0G6VMBCBR8QEH47510H5",
+      "date": "2026-06-29T15:00:00.000Z",
+      "completedAt": "2026-06-29T15:09:32.670Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "Storm Point",
+          "base": "poi/base/storm-point.webp",
+          "picks": [
+            [
+              1,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Zeus Station",
+              79,
+              8
+            ],
+            [
+              2,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Storm Catcher",
+              76,
+              37
+            ],
+            [
+              3,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Cascade Falls",
+              51,
+              38
+            ],
+            [
+              4,
+              "01KHPREVWPTXN5RCMV8N6TM8RB",
+              "Virtus.pro",
+              "Ceto Station",
+              38,
+              50
+            ],
+            [
+              5,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "Barometer",
+              36,
+              73
+            ],
+            [
+              8,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Lightning Rod",
+              81,
+              23
+            ],
+            [
+              10,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "ELITE Esports",
+              "Launch Pad",
+              75,
+              63
+            ],
+            [
+              14,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Forbidden Zone",
+              49,
+              58
+            ],
+            [
+              15,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "The Pylon",
+              59,
+              67
+            ],
+            [
+              17,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "GenG Esports",
+              "Cenote Cave",
+              21,
+              69
+            ],
+            [
+              18,
+              "01KHPREYPK26VSEXTX14Y1H1GT",
+              "Geekay Esports",
+              "The Wall",
+              55,
+              15
+            ],
+            [
+              20,
+              "01KHPRETY9SBG2WNXQYHXJHNVS",
+              "Team Nemesis",
+              "Downed Beast",
+              16,
+              29
+            ],
+            [
+              26,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "Command Center",
+              69,
+              33
+            ],
+            [
+              27,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "North Pad",
+              24,
+              13
+            ],
+            [
+              29,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Devastated Coast",
+              82,
+              73
+            ],
+            [
+              31,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "The Mill",
+              13,
+              48
+            ],
+            [
+              32,
+              "01KHPREXR9RN3TFMXM8PE4MRB7",
+              "Dory",
+              "Echo HQ",
+              66,
+              83
+            ],
+            [
+              33,
+              "01KHPREY6S6581HS9ZDSYXQJ31",
+              "Kirisame Havoc",
+              "Mountain Lift",
+              60,
+              47
+            ],
+            [
+              36,
+              "01KKW8ZE95K53TNB9T0YBQHYVY",
+              "TEAM HERETICS",
+              "Coastal Camp",
+              52,
+              84
+            ],
+            [
+              39,
+              "01KJSEK7XNMD7VYXNHJKRPBFV3",
+              "FLAT",
+              "Checkpoint",
+              32,
+              29
+            ]
+          ]
+        },
+        {
+          "map": "Olympus",
+          "base": "poi/base/olympus.webp",
+          "picks": [
+            [
+              6,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "Grow Towers",
+              74,
+              54
+            ],
+            [
+              7,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "Power Grid",
+              52,
+              29
+            ],
+            [
+              9,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Hammond Labs",
+              50,
+              52
+            ],
+            [
+              11,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Estates",
+              32,
+              53
+            ],
+            [
+              12,
+              "01KHPREXR9RN3TFMXM8PE4MRB7",
+              "Dory",
+              "Oasis",
+              22,
+              39
+            ],
+            [
+              13,
+              "01KHPREY6S6581HS9ZDSYXQJ31",
+              "Kirisame Havoc",
+              "Gravity Engine",
+              61,
+              43
+            ],
+            [
+              16,
+              "01KKW8ZE95K53TNB9T0YBQHYVY",
+              "TEAM HERETICS",
+              "Dockyard",
+              18,
+              57
+            ],
+            [
+              19,
+              "01KJSEK7XNMD7VYXNHJKRPBFV3",
+              "FLAT",
+              "Somers University",
+              80,
+              74
+            ],
+            [
+              21,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Rift",
+              63,
+              26
+            ],
+            [
+              22,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Gardens",
+              76,
+              44
+            ],
+            [
+              23,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Solar Array",
+              61,
+              76
+            ],
+            [
+              24,
+              "01KHPREVWPTXN5RCMV8N6TM8RB",
+              "Virtus.pro",
+              "Terminal",
+              49,
+              67
+            ],
+            [
+              25,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "Hydroponics",
+              20,
+              70
+            ],
+            [
+              28,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Stabilizer",
+              36,
+              21
+            ],
+            [
+              30,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "ELITE Esports",
+              "Bonsai Plaza",
+              52,
+              90
+            ],
+            [
+              34,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Phase Driver",
+              38,
+              78
+            ],
+            [
+              35,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Fight Night",
+              39,
+              30
+            ],
+            [
+              37,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "GenG Esports",
+              "Clinic",
+              88,
+              47
+            ],
+            [
+              38,
+              "01KHPREYPK26VSEXTX14Y1H1GT",
+              "Geekay Esports",
+              "Icarus",
+              69,
+              87
+            ],
+            [
+              40,
+              "01KHPRETY9SBG2WNXQYHXJHNVS",
+              "Team Nemesis",
+              "Elysium",
+              88,
+              34
+            ]
+          ]
+        }
+      ]
+    },
+    "01KRWN2Q9QNQ9T5T84DF26Q956": {
+      "region": null,
+      "name": "Group A vs D",
+      "draft": "01KTCM1TAKE7C21WJQFM7T53G3",
+      "date": "2026-06-29T15:00:00.000Z",
+      "completedAt": "2026-06-29T15:08:43.094Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "Storm Point",
+          "base": "poi/base/storm-point.webp",
+          "picks": [
+            [
+              1,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Zeus Station",
+              79,
+              8
+            ],
+            [
+              2,
+              "01KHPREYKNXC01C0G2S5H19F38",
+              "AURORA",
+              "Ceto Station",
+              38,
+              50
+            ],
+            [
+              3,
+              "01KHPREYBBR2PWR9YXF0X2C281",
+              "S8UL",
+              "The Pylon",
+              59,
+              67
+            ],
+            [
+              4,
+              "01KHPREX931TTBJDXH1AN6D121",
+              "JD GAMING",
+              "Cascade Falls",
+              51,
+              38
+            ],
+            [
+              5,
+              "01KHPREW40F3JGV2MKBYXYW5RK",
+              "ForFun Esports",
+              "Storm Catcher",
+              76,
+              37
+            ],
+            [
+              6,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Lightning Rod",
+              81,
+              23
+            ],
+            [
+              7,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "The Wall",
+              55,
+              15
+            ],
+            [
+              8,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Command Center",
+              69,
+              33
+            ],
+            [
+              9,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Launch Pad",
+              75,
+              63
+            ],
+            [
+              11,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Barometer",
+              36,
+              73
+            ],
+            [
+              12,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Forbidden Zone",
+              49,
+              58
+            ],
+            [
+              13,
+              "01KHPREYJ7SDGPZQ8EDBXJ2FNP",
+              "TriniTY",
+              "The Mill",
+              13,
+              48
+            ],
+            [
+              15,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "North Pad",
+              24,
+              13
+            ],
+            [
+              18,
+              "01KKCH1ZXT5QVN3B73FS9ZS1PQ",
+              "ZIPLINE MAFIA",
+              "Cenote Cave",
+              21,
+              69
+            ],
+            [
+              20,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "ZEDI ESPORTS",
+              "Echo HQ",
+              66,
+              83
+            ],
+            [
+              30,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WGR NEO",
+              "Checkpoint",
+              32,
+              29
+            ],
+            [
+              34,
+              "01KHPREWB8VZG6KSDWCRVK611X",
+              "TLN Pirates",
+              "Coastal Camp",
+              52,
+              84
+            ],
+            [
+              36,
+              "01KHPREVHTW9Y3A7FRCKDE8N9C",
+              "Dogred",
+              "Downed Beast",
+              16,
+              29
+            ],
+            [
+              37,
+              "01KHPREWZZYVXJSJ489BJRNRR9",
+              "TIE",
+              "Devastated Coast",
+              82,
+              73
+            ],
+            [
+              39,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Outpost North",
+              39,
+              22
+            ]
+          ]
+        },
+        {
+          "map": "Olympus",
+          "base": "poi/base/olympus.webp",
+          "picks": [
+            [
+              10,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WGR NEO",
+              "Hydroponics",
+              20,
+              70
+            ],
+            [
+              14,
+              "01KHPREWB8VZG6KSDWCRVK611X",
+              "TLN Pirates",
+              "Dockyard",
+              18,
+              57
+            ],
+            [
+              16,
+              "01KHPREVHTW9Y3A7FRCKDE8N9C",
+              "Dogred",
+              "Power Grid",
+              52,
+              29
+            ],
+            [
+              17,
+              "01KHPREWZZYVXJSJ489BJRNRR9",
+              "TIE",
+              "Hammond Labs",
+              50,
+              52
+            ],
+            [
+              19,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Estates",
+              32,
+              53
+            ],
+            [
+              21,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Gravity Engine",
+              61,
+              43
+            ],
+            [
+              22,
+              "01KHPREYKNXC01C0G2S5H19F38",
+              "AURORA",
+              "Solar Array",
+              61,
+              76
+            ],
+            [
+              23,
+              "01KHPREYBBR2PWR9YXF0X2C281",
+              "S8UL",
+              "Gardens",
+              76,
+              44
+            ],
+            [
+              24,
+              "01KHPREX931TTBJDXH1AN6D121",
+              "JD GAMING",
+              "Grow Towers",
+              74,
+              54
+            ],
+            [
+              25,
+              "01KHPREW40F3JGV2MKBYXYW5RK",
+              "ForFun Esports",
+              "Terminal",
+              49,
+              67
+            ],
+            [
+              26,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Somers University",
+              80,
+              74
+            ],
+            [
+              27,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "Phase Driver",
+              38,
+              78
+            ],
+            [
+              28,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Rift",
+              63,
+              26
+            ],
+            [
+              29,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Oasis",
+              22,
+              39
+            ],
+            [
+              31,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Elysium",
+              88,
+              34
+            ],
+            [
+              32,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Clinic",
+              88,
+              47
+            ],
+            [
+              33,
+              "01KHPREYJ7SDGPZQ8EDBXJ2FNP",
+              "TriniTY",
+              "Bonsai Plaza",
+              52,
+              90
+            ],
+            [
+              35,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Icarus",
+              69,
+              87
+            ],
+            [
+              38,
+              "01KKCH1ZXT5QVN3B73FS9ZS1PQ",
+              "ZIPLINE MAFIA",
+              "Stabilizer",
+              36,
+              21
+            ],
+            [
+              40,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "ZEDI ESPORTS",
+              "Fight Night",
+              39,
+              30
+            ]
+          ]
+        }
+      ]
+    },
+    "01KTCMMBEGEHMS6H25PM35VFFQ": {
+      "region": null,
+      "name": "Survival Stage",
+      "draft": "01KWPCP2WR4ZSP3D4QTKD12G39",
+      "date": "2026-07-09T19:30:00.000Z",
+      "completedAt": "2026-07-09T19:47:18.224Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "Storm Point",
+          "base": "poi/base/storm-point.webp",
+          "picks": [
+            [
+              1,
+              "01KHPREVWPTXN5RCMV8N6TM8RB",
+              "Virtus.pro",
+              "Storm Catcher",
+              76,
+              37
+            ],
+            [
+              2,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Zeus Station",
+              79,
+              8
+            ],
+            [
+              5,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "Ceto Station",
+              38,
+              50
+            ],
+            [
+              11,
+              "01KKCH1ZXT5QVN3B73FS9ZS1PQ",
+              "ZIPLINE MAFIA",
+              "Lightning Rod",
+              81,
+              23
+            ],
+            [
+              12,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Cascade Falls",
+              51,
+              38
+            ],
+            [
+              24,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "The Wall",
+              55,
+              15
+            ],
+            [
+              28,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Forbidden Zone",
+              49,
+              58
+            ],
+            [
+              33,
+              "01KHPREYPK26VSEXTX14Y1H1GT",
+              "Geekay Esports",
+              "Barometer",
+              36,
+              73
+            ],
+            [
+              36,
+              "01KHPREWZZYVXJSJ489BJRNRR9",
+              "TIE",
+              "The Pylon",
+              59,
+              67
+            ],
+            [
+              38,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "GenG Esports",
+              "Launch Pad",
+              75,
+              63
+            ],
+            [
+              39,
+              "01KHPREYKNXC01C0G2S5H19F38",
+              "AURORA",
+              "Cenote Cave",
+              21,
+              69
+            ],
+            [
+              46,
+              "01KHPREW40F3JGV2MKBYXYW5RK",
+              "ForFun Esports",
+              "Command Center",
+              69,
+              33
+            ],
+            [
+              49,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "North Pad",
+              24,
+              13
+            ],
+            [
+              55,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "The Mill",
+              13,
+              48
+            ],
+            [
+              60,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Checkpoint",
+              32,
+              29
+            ],
+            [
+              63,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Downed Beast",
+              16,
+              29
+            ],
+            [
+              67,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Echo HQ",
+              66,
+              83
+            ],
+            [
+              70,
+              "01KHPREX931TTBJDXH1AN6D121",
+              "JD GAMING",
+              "Mountain Lift",
+              60,
+              47
+            ],
+            [
+              74,
+              "01KJSEK7XNMD7VYXNHJKRPBFV3",
+              "FLAT",
+              "Coastal Camp",
+              52,
+              84
+            ],
+            [
+              77,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WGR NEO",
+              "Outpost North",
+              39,
+              22
+            ]
+          ]
+        },
+        {
+          "map": "World's Edge",
+          "base": "poi/base/worlds-edge.webp",
+          "picks": [
+            [
+              3,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Skyhook West",
+              25,
+              25
+            ],
+            [
+              4,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Lava Siphon",
+              57,
+              72
+            ],
+            [
+              6,
+              "01KHPREW40F3JGV2MKBYXYW5RK",
+              "ForFun Esports",
+              "Harvester",
+              43,
+              62
+            ],
+            [
+              7,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Climatizer",
+              73,
+              17
+            ],
+            [
+              8,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Monument",
+              49,
+              42
+            ],
+            [
+              10,
+              "01KHPREX931TTBJDXH1AN6D121",
+              "JD GAMING",
+              "Landslide",
+              34,
+              46
+            ],
+            [
+              13,
+              "01KHPREYPK26VSEXTX14Y1H1GT",
+              "Geekay Esports",
+              "Thermal Station",
+              24,
+              75
+            ],
+            [
+              14,
+              "01KJSEK7XNMD7VYXNHJKRPBFV3",
+              "FLAT",
+              "Stacks",
+              73,
+              83
+            ],
+            [
+              21,
+              "01KHPREVWPTXN5RCMV8N6TM8RB",
+              "Virtus.pro",
+              "Countdown",
+              29,
+              35
+            ],
+            [
+              29,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Staging",
+              31,
+              60
+            ],
+            [
+              31,
+              "01KKCH1ZXT5QVN3B73FS9ZS1PQ",
+              "ZIPLINE MAFIA",
+              "Launch Site",
+              55,
+              90
+            ],
+            [
+              32,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Lava Fissure",
+              17,
+              40
+            ],
+            [
+              35,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "Overlook",
+              83,
+              38
+            ],
+            [
+              40,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Survey Camp",
+              52,
+              22
+            ],
+            [
+              56,
+              "01KHPREWZZYVXJSJ489BJRNRR9",
+              "TIE",
+              "Mirage A Trois",
+              17,
+              53
+            ],
+            [
+              57,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WGR NEO",
+              "Skyhook East",
+              41,
+              18
+            ],
+            [
+              62,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "The Tree",
+              43,
+              83
+            ],
+            [
+              65,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "The Epicenter",
+              65,
+              29
+            ],
+            [
+              78,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "GenG Esports",
+              "Big Maude",
+              79,
+              69
+            ],
+            [
+              79,
+              "01KHPREYKNXC01C0G2S5H19F38",
+              "AURORA",
+              "Fragment",
+              67,
+              49
+            ]
+          ]
+        },
+        {
+          "map": "E-District",
+          "base": "poi/base/e-district.webp",
+          "picks": [
+            [
+              9,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Energy Bank",
+              53,
+              42
+            ],
+            [
+              15,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "Heights",
+              81,
+              36
+            ],
+            [
+              16,
+              "01KHPREWZZYVXJSJ489BJRNRR9",
+              "TIE",
+              "Draft Point",
+              43,
+              68
+            ],
+            [
+              17,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WGR NEO",
+              "Street Market",
+              22,
+              72
+            ],
+            [
+              18,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "GenG Esports",
+              "The Lotus",
+              44,
+              16
+            ],
+            [
+              20,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Boardwalk",
+              15,
+              36
+            ],
+            [
+              22,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Humbert Labs",
+              70,
+              79
+            ],
+            [
+              23,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Stadium",
+              79,
+              59
+            ],
+            [
+              26,
+              "01KHPREW40F3JGV2MKBYXYW5RK",
+              "ForFun Esports",
+              "City Hall",
+              33,
+              41
+            ],
+            [
+              27,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Resort",
+              19,
+              19
+            ],
+            [
+              34,
+              "01KJSEK7XNMD7VYXNHJKRPBFV3",
+              "FLAT",
+              "Shipyard Arcade",
+              45,
+              91
+            ],
+            [
+              45,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "Canal Plaza",
+              50,
+              33
+            ],
+            [
+              48,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Galleria",
+              64,
+              36
+            ],
+            [
+              50,
+              "01KHPREX931TTBJDXH1AN6D121",
+              "JD GAMING",
+              "Uptown",
+              71,
+              50
+            ],
+            [
+              51,
+              "01KKCH1ZXT5QVN3B73FS9ZS1PQ",
+              "ZIPLINE MAFIA",
+              "Settlement",
+              65,
+              63
+            ],
+            [
+              52,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Blossom Drive",
+              12,
+              53
+            ],
+            [
+              53,
+              "01KHPREYPK26VSEXTX14Y1H1GT",
+              "Geekay Esports",
+              "Electro Dam",
+              67,
+              20
+            ],
+            [
+              59,
+              "01KHPREYKNXC01C0G2S5H19F38",
+              "AURORA",
+              "Neon Square",
+              26,
+              54
+            ],
+            [
+              61,
+              "01KHPREVWPTXN5RCMV8N6TM8RB",
+              "Virtus.pro",
+              "Viaduct",
+              34,
+              78
+            ],
+            [
+              64,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Old Town",
+              64,
+              90
+            ]
+          ]
+        },
+        {
+          "map": "Olympus",
+          "base": "poi/base/olympus.webp",
+          "picks": [
+            [
+              19,
+              "01KHPREYKNXC01C0G2S5H19F38",
+              "AURORA",
+              "Hammond Labs",
+              50,
+              52
+            ],
+            [
+              25,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "Grow Towers",
+              74,
+              54
+            ],
+            [
+              30,
+              "01KHPREX931TTBJDXH1AN6D121",
+              "JD GAMING",
+              "Gardens",
+              76,
+              44
+            ],
+            [
+              37,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WGR NEO",
+              "Hydroponics",
+              20,
+              70
+            ],
+            [
+              41,
+              "01KHPREVWPTXN5RCMV8N6TM8RB",
+              "Virtus.pro",
+              "Estates",
+              32,
+              53
+            ],
+            [
+              42,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Somers University",
+              80,
+              74
+            ],
+            [
+              43,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Rift",
+              63,
+              26
+            ],
+            [
+              44,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Gravity Engine",
+              61,
+              43
+            ],
+            [
+              47,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Elysium",
+              88,
+              34
+            ],
+            [
+              54,
+              "01KJSEK7XNMD7VYXNHJKRPBFV3",
+              "FLAT",
+              "Bonsai Plaza",
+              52,
+              90
+            ],
+            [
+              58,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "GenG Esports",
+              "Oasis",
+              22,
+              39
+            ],
+            [
+              66,
+              "01KHPREW40F3JGV2MKBYXYW5RK",
+              "ForFun Esports",
+              "Terminal",
+              49,
+              67
+            ],
+            [
+              68,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Fight Night",
+              39,
+              30
+            ],
+            [
+              69,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Solar Array",
+              61,
+              76
+            ],
+            [
+              71,
+              "01KKCH1ZXT5QVN3B73FS9ZS1PQ",
+              "ZIPLINE MAFIA",
+              "Stabilizer",
+              36,
+              21
+            ],
+            [
+              72,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Phase Driver",
+              38,
+              78
+            ],
+            [
+              73,
+              "01KHPREYPK26VSEXTX14Y1H1GT",
+              "Geekay Esports",
+              "Clinic",
+              88,
+              47
+            ],
+            [
+              75,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "Icarus",
+              69,
+              87
+            ],
+            [
+              76,
+              "01KHPREWZZYVXJSJ489BJRNRR9",
+              "TIE",
+              "Power Grid",
+              52,
+              29
+            ],
+            [
+              80,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Dockyard",
+              18,
+              57
+            ]
+          ]
+        }
+      ]
+    },
+    "01KTCMNNANJ51278PV6CRQ90JP": {
+      "region": null,
+      "name": "Match Point Finals",
+      "draft": "01KX6J9CQ9RQR03K5527D5CXFZ",
+      "date": "2026-07-10T19:40:00.000Z",
+      "completedAt": "2026-07-10T19:59:22.900Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "World's Edge",
+          "base": "poi/base/worlds-edge.webp",
+          "picks": [
+            [
+              1,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "ELITE Esports",
+              "Skyhook West",
+              25,
+              25
+            ],
+            [
+              2,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Lava Siphon",
+              57,
+              72
+            ],
+            [
+              6,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Monument",
+              49,
+              42
+            ],
+            [
+              7,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Harvester",
+              43,
+              62
+            ],
+            [
+              9,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "ZEDI ESPORTS",
+              "Climatizer",
+              73,
+              17
+            ],
+            [
+              11,
+              "01KHPRETY9SBG2WNXQYHXJHNVS",
+              "Team Nemesis",
+              "Thermal Station",
+              24,
+              75
+            ],
+            [
+              28,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Countdown",
+              29,
+              35
+            ],
+            [
+              32,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Landslide",
+              34,
+              46
+            ],
+            [
+              34,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "Survey Camp",
+              52,
+              22
+            ],
+            [
+              35,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Staging",
+              31,
+              60
+            ],
+            [
+              39,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "Overlook",
+              83,
+              38
+            ],
+            [
+              44,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Launch Site",
+              55,
+              90
+            ],
+            [
+              50,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Lava Fissure",
+              17,
+              40
+            ],
+            [
+              53,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "The Tree",
+              43,
+              83
+            ],
+            [
+              60,
+              "01KHPREYPK26VSEXTX14Y1H1GT",
+              "Geekay Esports",
+              "Mirage A Trois",
+              17,
+              53
+            ],
+            [
+              63,
+              "01KHPREYBBR2PWR9YXF0X2C281",
+              "S8UL",
+              "Stacks",
+              73,
+              83
+            ],
+            [
+              65,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Big Maude",
+              79,
+              69
+            ],
+            [
+              76,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "The Geyser",
+              76,
+              60
+            ],
+            [
+              77,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "The Epicenter",
+              65,
+              29
+            ],
+            [
+              78,
+              "01KHPREW40F3JGV2MKBYXYW5RK",
+              "ForFun Esports",
+              "Fragment",
+              67,
+              49
+            ]
+          ]
+        },
+        {
+          "map": "Storm Point",
+          "base": "poi/base/storm-point.webp",
+          "picks": [
+            [
+              3,
+              "01KHPREYBBR2PWR9YXF0X2C281",
+              "S8UL",
+              "The Pylon",
+              59,
+              67
+            ],
+            [
+              4,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Lightning Rod",
+              81,
+              23
+            ],
+            [
+              5,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Zeus Station",
+              79,
+              8
+            ],
+            [
+              8,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Ceto Station",
+              38,
+              50
+            ],
+            [
+              10,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Barometer",
+              36,
+              73
+            ],
+            [
+              12,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Forbidden Zone",
+              49,
+              58
+            ],
+            [
+              14,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "The Wall",
+              55,
+              15
+            ],
+            [
+              16,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Storm Catcher",
+              76,
+              37
+            ],
+            [
+              17,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Command Center",
+              69,
+              33
+            ],
+            [
+              18,
+              "01KHPREW40F3JGV2MKBYXYW5RK",
+              "ForFun Esports",
+              "Cascade Falls",
+              51,
+              38
+            ],
+            [
+              19,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "Launch Pad",
+              75,
+              63
+            ],
+            [
+              20,
+              "01KHPREYPK26VSEXTX14Y1H1GT",
+              "Geekay Esports",
+              "The Mill",
+              13,
+              48
+            ],
+            [
+              21,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "ELITE Esports",
+              "Cenote Cave",
+              21,
+              69
+            ],
+            [
+              22,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Echo HQ",
+              66,
+              83
+            ],
+            [
+              49,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "ZEDI ESPORTS",
+              "Devastated Coast",
+              82,
+              73
+            ],
+            [
+              51,
+              "01KHPRETY9SBG2WNXQYHXJHNVS",
+              "Team Nemesis",
+              "Downed Beast",
+              16,
+              29
+            ],
+            [
+              55,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Checkpoint",
+              32,
+              29
+            ],
+            [
+              66,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Coastal Camp",
+              52,
+              84
+            ],
+            [
+              67,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "North Pad",
+              24,
+              13
+            ],
+            [
+              73,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "Outpost North",
+              39,
+              22
+            ]
+          ]
+        },
+        {
+          "map": "Olympus",
+          "base": "poi/base/olympus.webp",
+          "picks": [
+            [
+              13,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "Gardens",
+              76,
+              44
+            ],
+            [
+              24,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Somers University",
+              80,
+              74
+            ],
+            [
+              27,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Hammond Labs",
+              50,
+              52
+            ],
+            [
+              29,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "ZEDI ESPORTS",
+              "Grow Towers",
+              74,
+              54
+            ],
+            [
+              30,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Solar Array",
+              61,
+              76
+            ],
+            [
+              36,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Rift",
+              63,
+              26
+            ],
+            [
+              43,
+              "01KHPREYBBR2PWR9YXF0X2C281",
+              "S8UL",
+              "Clinic",
+              88,
+              47
+            ],
+            [
+              45,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Terminal",
+              49,
+              67
+            ],
+            [
+              46,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Gravity Engine",
+              61,
+              43
+            ],
+            [
+              52,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Estates",
+              32,
+              53
+            ],
+            [
+              54,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "Fight Night",
+              39,
+              30
+            ],
+            [
+              57,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Bonsai Plaza",
+              52,
+              90
+            ],
+            [
+              58,
+              "01KHPREW40F3JGV2MKBYXYW5RK",
+              "ForFun Esports",
+              "Power Grid",
+              52,
+              29
+            ],
+            [
+              61,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "ELITE Esports",
+              "Oasis",
+              22,
+              39
+            ],
+            [
+              62,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Elysium",
+              88,
+              34
+            ],
+            [
+              68,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Hydroponics",
+              20,
+              70
+            ],
+            [
+              71,
+              "01KHPRETY9SBG2WNXQYHXJHNVS",
+              "Team Nemesis",
+              "Dockyard",
+              18,
+              57
+            ],
+            [
+              75,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Phase Driver",
+              38,
+              78
+            ],
+            [
+              79,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "Icarus",
+              69,
+              87
+            ],
+            [
+              80,
+              "01KHPREYPK26VSEXTX14Y1H1GT",
+              "Geekay Esports",
+              "Turbine",
+              45,
+              41
+            ]
+          ]
+        },
+        {
+          "map": "E-District",
+          "base": "poi/base/e-district.webp",
+          "picks": [
+            [
+              15,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Heights",
+              81,
+              36
+            ],
+            [
+              23,
+              "01KHPREYBBR2PWR9YXF0X2C281",
+              "S8UL",
+              "Neon Square",
+              26,
+              54
+            ],
+            [
+              25,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Galleria",
+              64,
+              36
+            ],
+            [
+              26,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Boardwalk",
+              15,
+              36
+            ],
+            [
+              31,
+              "01KHPRETY9SBG2WNXQYHXJHNVS",
+              "Team Nemesis",
+              "City Hall",
+              33,
+              41
+            ],
+            [
+              33,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "Street Market",
+              22,
+              72
+            ],
+            [
+              37,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Humbert Labs",
+              70,
+              79
+            ],
+            [
+              38,
+              "01KHPREW40F3JGV2MKBYXYW5RK",
+              "ForFun Esports",
+              "Draft Point",
+              43,
+              68
+            ],
+            [
+              40,
+              "01KHPREYPK26VSEXTX14Y1H1GT",
+              "Geekay Esports",
+              "Uptown",
+              71,
+              50
+            ],
+            [
+              41,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "ELITE Esports",
+              "The Lotus",
+              44,
+              16
+            ],
+            [
+              42,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Electro Dam",
+              67,
+              20
+            ],
+            [
+              47,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Resort",
+              19,
+              19
+            ],
+            [
+              48,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Stadium",
+              79,
+              59
+            ],
+            [
+              56,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Energy Bank",
+              53,
+              42
+            ],
+            [
+              59,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "Viaduct",
+              34,
+              78
+            ],
+            [
+              64,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Blossom Drive",
+              12,
+              53
+            ],
+            [
+              69,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "ZEDI ESPORTS",
+              "Shipyard Arcade",
+              45,
+              91
+            ],
+            [
+              70,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Settlement",
+              65,
+              63
+            ],
+            [
+              72,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Canal Plaza",
+              50,
+              33
+            ],
+            [
+              74,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "Old Town",
+              64,
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    "01KTHXWSJBAMMSP7N2HB14M8Q5": {
+      "region": null,
+      "name": "Group A vs B",
+      "draft": "01M3830T0YWPN82PZWX3SMHBRH",
+      "date": "2026-10-12T14:30:00.000Z",
+      "completedAt": "2026-10-12T14:38:54.794Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "Storm Point",
+          "base": "poi/base/storm-point.webp",
+          "picks": [
+            [
+              1,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Lightning Rod",
+              81,
+              23
+            ],
+            [
+              2,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Cascade Falls",
+              51,
+              38
+            ],
+            [
+              3,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Ceto Station",
+              38,
+              50
+            ],
+            [
+              5,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Barometer",
+              36,
+              73
+            ],
+            [
+              6,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "Geekay Esports",
+              "Downed Beast",
+              16,
+              29
+            ],
+            [
+              7,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Forbidden Zone",
+              49,
+              58
+            ],
+            [
+              8,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "The Mill",
+              13,
+              48
+            ],
+            [
+              9,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Command Center",
+              69,
+              33
+            ],
+            [
+              10,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Zeus Station",
+              79,
+              8
+            ],
+            [
+              11,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "The Pylon",
+              59,
+              67
+            ],
+            [
+              12,
+              "01KHPREVCG4KW85GDKW4B811Y0",
+              "ForFun Esports",
+              "Checkpoint",
+              32,
+              29
+            ],
+            [
+              13,
+              "01KHPREXADNBT3YBAPQC8K39C8",
+              "NRG",
+              "Storm Catcher",
+              76,
+              37
+            ],
+            [
+              14,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WhiteGrimReaper",
+              "The Wall",
+              55,
+              15
+            ],
+            [
+              15,
+              "01KHPREXY6ACYJFDBYCH61WC8E",
+              "LawsonTicketXone",
+              "Launch Pad",
+              75,
+              63
+            ],
+            [
+              18,
+              "01KHPREYVAK3KCYDMH8PMXA0GZ",
+              "NOEZ FOXX",
+              "Devastated Coast",
+              82,
+              73
+            ],
+            [
+              24,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "North Pad",
+              24,
+              13
+            ],
+            [
+              36,
+              "01KME84B9DFWTQWPTCTEXRHSD0",
+              "Team WaR",
+              "Echo HQ",
+              66,
+              83
+            ],
+            [
+              37,
+              "01KHPREZ4208EN3K1VJB0G8S6N",
+              "7VEN",
+              "Mountain Lift",
+              60,
+              47
+            ],
+            [
+              39,
+              "01KKX6TB0GXSA1T51XH4J90BCB",
+              "Forged Wolves",
+              "Cenote Cave",
+              21,
+              69
+            ],
+            [
+              40,
+              "01KHPREZCQZ8Z8DHDM6AR3ZT5N",
+              "VexX Gaming",
+              "Coastal Camp",
+              52,
+              84
+            ]
+          ]
+        },
+        {
+          "map": "E-District",
+          "base": "poi/base/e-district.webp",
+          "picks": [
+            [
+              4,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "Boardwalk",
+              15,
+              36
+            ],
+            [
+              16,
+              "01KME84B9DFWTQWPTCTEXRHSD0",
+              "Team WaR",
+              "Draft Point",
+              43,
+              68
+            ],
+            [
+              17,
+              "01KHPREZ4208EN3K1VJB0G8S6N",
+              "7VEN",
+              "Galleria",
+              64,
+              36
+            ],
+            [
+              19,
+              "01KKX6TB0GXSA1T51XH4J90BCB",
+              "Forged Wolves",
+              "City Hall",
+              33,
+              41
+            ],
+            [
+              20,
+              "01KHPREZCQZ8Z8DHDM6AR3ZT5N",
+              "VexX Gaming",
+              "Electro Dam",
+              67,
+              20
+            ],
+            [
+              21,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Heights",
+              81,
+              36
+            ],
+            [
+              22,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Canal Plaza",
+              50,
+              33
+            ],
+            [
+              23,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "The Lotus",
+              44,
+              16
+            ],
+            [
+              25,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Street Market",
+              22,
+              72
+            ],
+            [
+              26,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "Geekay Esports",
+              "Uptown",
+              71,
+              50
+            ],
+            [
+              27,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Energy Bank",
+              53,
+              42
+            ],
+            [
+              28,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "Humbert Labs",
+              70,
+              79
+            ],
+            [
+              29,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Settlement",
+              65,
+              63
+            ],
+            [
+              30,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Neon Square",
+              26,
+              54
+            ],
+            [
+              31,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Old Town",
+              64,
+              90
+            ],
+            [
+              32,
+              "01KHPREVCG4KW85GDKW4B811Y0",
+              "ForFun Esports",
+              "Viaduct",
+              34,
+              78
+            ],
+            [
+              33,
+              "01KHPREXADNBT3YBAPQC8K39C8",
+              "NRG",
+              "Stadium",
+              79,
+              59
+            ],
+            [
+              34,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WhiteGrimReaper",
+              "Shipyard Arcade",
+              45,
+              91
+            ],
+            [
+              35,
+              "01KHPREXY6ACYJFDBYCH61WC8E",
+              "LawsonTicketXone",
+              "Resort",
+              19,
+              19
+            ],
+            [
+              38,
+              "01KHPREYVAK3KCYDMH8PMXA0GZ",
+              "NOEZ FOXX",
+              "Blossom Drive",
+              12,
+              53
+            ]
+          ]
+        }
+      ]
+    },
+    "01KTHXXV55HMCYAC58694S888H": {
+      "region": null,
+      "name": "Group C vs D",
+      "draft": "01M383X4ECYR11HENGQHFCW7XF",
+      "date": "2026-10-12T14:30:00.000Z",
+      "completedAt": "2026-10-12T14:40:27.232Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "Storm Point",
+          "base": "poi/base/storm-point.webp",
+          "picks": [
+            [
+              1,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Lightning Rod",
+              81,
+              23
+            ],
+            [
+              2,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "Barometer",
+              36,
+              73
+            ],
+            [
+              3,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Ceto Station",
+              38,
+              50
+            ],
+            [
+              4,
+              "01KHPREW7EJXVPJCD4RCPQSZSE",
+              "Aurora",
+              "Storm Catcher",
+              76,
+              37
+            ],
+            [
+              5,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "The Wall",
+              55,
+              15
+            ],
+            [
+              6,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Downed Beast",
+              16,
+              29
+            ],
+            [
+              7,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "The Pylon",
+              59,
+              67
+            ],
+            [
+              8,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "PVISION",
+              "Zeus Station",
+              79,
+              8
+            ],
+            [
+              9,
+              "01KHPREWX8J5GD5QTZ62E4VRVD",
+              "Crazy Thieves",
+              "Cascade Falls",
+              51,
+              38
+            ],
+            [
+              11,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "Gen.G Citadel",
+              "Launch Pad",
+              75,
+              63
+            ],
+            [
+              12,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Forbidden Zone",
+              49,
+              58
+            ],
+            [
+              14,
+              "01KHPREVFR66EX54TN3WXASC3F",
+              "TitanEsportsClub",
+              "Command Center",
+              69,
+              33
+            ],
+            [
+              30,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Cenote Cave",
+              21,
+              69
+            ],
+            [
+              33,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "North Pad",
+              24,
+              13
+            ],
+            [
+              35,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Devastated Coast",
+              82,
+              73
+            ],
+            [
+              36,
+              "01KHPREXKPB1ZHBC2S31AN0P7E",
+              "RIDDLEORDER ZERO",
+              "The Mill",
+              13,
+              48
+            ],
+            [
+              37,
+              "01KHPREWJ40HYNJSHV1D5GWDGY",
+              "World Wide",
+              "Checkpoint",
+              32,
+              29
+            ],
+            [
+              38,
+              "01KHPREYY3VBJ72QFHDHTGFV3K",
+              "KINOTROPE gaming",
+              "Coastal Camp",
+              52,
+              84
+            ],
+            [
+              39,
+              "01KHPREZ17WVRXCCZD256CRP5C",
+              "TEAM ECLIPSE",
+              "Outpost North",
+              39,
+              22
+            ],
+            [
+              40,
+              "01KHPREYRD48P80Q2ME3FWEX57",
+              "Nice Guys",
+              "Echo HQ",
+              66,
+              83
+            ]
+          ]
+        },
+        {
+          "map": "E-District",
+          "base": "poi/base/e-district.webp",
+          "picks": [
+            [
+              10,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Resort",
+              19,
+              19
+            ],
+            [
+              13,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Uptown",
+              71,
+              50
+            ],
+            [
+              15,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Heights",
+              81,
+              36
+            ],
+            [
+              16,
+              "01KHPREXKPB1ZHBC2S31AN0P7E",
+              "RIDDLEORDER ZERO",
+              "Draft Point",
+              43,
+              68
+            ],
+            [
+              17,
+              "01KHPREWJ40HYNJSHV1D5GWDGY",
+              "World Wide",
+              "Canal Plaza",
+              50,
+              33
+            ],
+            [
+              18,
+              "01KHPREYY3VBJ72QFHDHTGFV3K",
+              "KINOTROPE gaming",
+              "Galleria",
+              64,
+              36
+            ],
+            [
+              19,
+              "01KHPREZ17WVRXCCZD256CRP5C",
+              "TEAM ECLIPSE",
+              "Energy Bank",
+              53,
+              42
+            ],
+            [
+              20,
+              "01KHPREYRD48P80Q2ME3FWEX57",
+              "Nice Guys",
+              "Humbert Labs",
+              70,
+              79
+            ],
+            [
+              21,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Stadium",
+              79,
+              59
+            ],
+            [
+              22,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "Boardwalk",
+              15,
+              36
+            ],
+            [
+              23,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "City Hall",
+              33,
+              41
+            ],
+            [
+              24,
+              "01KHPREW7EJXVPJCD4RCPQSZSE",
+              "Aurora",
+              "Old Town",
+              64,
+              90
+            ],
+            [
+              25,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "The Lotus",
+              44,
+              16
+            ],
+            [
+              26,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Electro Dam",
+              67,
+              20
+            ],
+            [
+              27,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Street Market",
+              22,
+              72
+            ],
+            [
+              28,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "PVISION",
+              "Blossom Drive",
+              12,
+              53
+            ],
+            [
+              29,
+              "01KHPREWX8J5GD5QTZ62E4VRVD",
+              "Crazy Thieves",
+              "Shipyard Arcade",
+              45,
+              91
+            ],
+            [
+              31,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "Gen.G Citadel",
+              "Neon Square",
+              26,
+              54
+            ],
+            [
+              32,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Settlement",
+              65,
+              63
+            ],
+            [
+              34,
+              "01KHPREVFR66EX54TN3WXASC3F",
+              "TitanEsportsClub",
+              "Viaduct",
+              34,
+              78
+            ]
+          ]
+        }
+      ]
+    },
+    "01KTHXZ1XD6XGZQGT4A294RCWS": {
+      "region": null,
+      "name": "Group B vs D",
+      "draft": "01M3854W5SF2AMCGPW7F2TKPJN",
+      "date": "2026-10-12T14:45:00.000Z",
+      "completedAt": "2026-10-12T14:54:49.129Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "Olympus",
+          "base": "poi/base/olympus.webp",
+          "picks": [
+            [
+              1,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "Gardens",
+              76,
+              44
+            ],
+            [
+              2,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Hammond Labs",
+              50,
+              52
+            ],
+            [
+              3,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Rift",
+              63,
+              26
+            ],
+            [
+              4,
+              "01KHPREW7EJXVPJCD4RCPQSZSE",
+              "Aurora",
+              "Estates",
+              32,
+              53
+            ],
+            [
+              5,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Power Grid",
+              52,
+              29
+            ],
+            [
+              6,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Grow Towers",
+              74,
+              54
+            ],
+            [
+              7,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Gravity Engine",
+              61,
+              43
+            ],
+            [
+              8,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Solar Array",
+              61,
+              76
+            ],
+            [
+              9,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Oasis",
+              22,
+              39
+            ],
+            [
+              10,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Somers University",
+              80,
+              74
+            ],
+            [
+              12,
+              "01KHPREVCG4KW85GDKW4B811Y0",
+              "ForFun Esports",
+              "Terminal",
+              49,
+              67
+            ],
+            [
+              19,
+              "01KHPREZ4208EN3K1VJB0G8S6N",
+              "7VEN",
+              "Dockyard",
+              18,
+              57
+            ],
+            [
+              20,
+              "01KHPREZCQZ8Z8DHDM6AR3ZT5N",
+              "VexX Gaming",
+              "Elysium",
+              88,
+              34
+            ],
+            [
+              31,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "Gen.G Citadel",
+              "Hydroponics",
+              20,
+              70
+            ],
+            [
+              33,
+              "01KHPREXADNBT3YBAPQC8K39C8",
+              "NRG",
+              "Clinic",
+              88,
+              47
+            ],
+            [
+              34,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Phase Driver",
+              38,
+              78
+            ],
+            [
+              35,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WhiteGrimReaper",
+              "Turbine",
+              45,
+              41
+            ],
+            [
+              36,
+              "01KHPREXKPB1ZHBC2S31AN0P7E",
+              "RIDDLEORDER ZERO",
+              "Fight Night",
+              39,
+              30
+            ],
+            [
+              37,
+              "01KHPREWJ40HYNJSHV1D5GWDGY",
+              "World Wide",
+              "Bonsai Plaza",
+              52,
+              90
+            ],
+            [
+              38,
+              "01KHPREYY3VBJ72QFHDHTGFV3K",
+              "KINOTROPE gaming",
+              "Icarus",
+              69,
+              87
+            ]
+          ]
+        },
+        {
+          "map": "E-District",
+          "base": "poi/base/e-district.webp",
+          "picks": [
+            [
+              11,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "Gen.G Citadel",
+              "Shipyard Arcade",
+              45,
+              91
+            ],
+            [
+              13,
+              "01KHPREXADNBT3YBAPQC8K39C8",
+              "NRG",
+              "Draft Point",
+              43,
+              68
+            ],
+            [
+              14,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Heights",
+              81,
+              36
+            ],
+            [
+              15,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WhiteGrimReaper",
+              "Galleria",
+              64,
+              36
+            ],
+            [
+              16,
+              "01KHPREXKPB1ZHBC2S31AN0P7E",
+              "RIDDLEORDER ZERO",
+              "City Hall",
+              33,
+              41
+            ],
+            [
+              17,
+              "01KHPREWJ40HYNJSHV1D5GWDGY",
+              "World Wide",
+              "Uptown",
+              71,
+              50
+            ],
+            [
+              18,
+              "01KHPREYY3VBJ72QFHDHTGFV3K",
+              "KINOTROPE gaming",
+              "Canal Plaza",
+              50,
+              33
+            ],
+            [
+              21,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "Boardwalk",
+              15,
+              36
+            ],
+            [
+              22,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Energy Bank",
+              53,
+              42
+            ],
+            [
+              23,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "The Lotus",
+              44,
+              16
+            ],
+            [
+              24,
+              "01KHPREW7EJXVPJCD4RCPQSZSE",
+              "Aurora",
+              "Stadium",
+              79,
+              59
+            ],
+            [
+              25,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Street Market",
+              22,
+              72
+            ],
+            [
+              26,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Electro Dam",
+              67,
+              20
+            ],
+            [
+              27,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Humbert Labs",
+              70,
+              79
+            ],
+            [
+              28,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Settlement",
+              65,
+              63
+            ],
+            [
+              29,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Neon Square",
+              26,
+              54
+            ],
+            [
+              30,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Resort",
+              19,
+              19
+            ],
+            [
+              32,
+              "01KHPREVCG4KW85GDKW4B811Y0",
+              "ForFun Esports",
+              "Viaduct",
+              34,
+              78
+            ],
+            [
+              39,
+              "01KHPREZ4208EN3K1VJB0G8S6N",
+              "7VEN",
+              "Blossom Drive",
+              12,
+              53
+            ],
+            [
+              40,
+              "01KHPREZCQZ8Z8DHDM6AR3ZT5N",
+              "VexX Gaming",
+              "Old Town",
+              64,
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    "01KTHY13GFJXRECT13W892HMP5": {
+      "region": null,
+      "name": "Group A vs C",
+      "draft": "01M385BRFWTJ6EG8QCDYPTJXF0",
+      "date": "2026-10-12T14:45:00.000Z",
+      "completedAt": "2026-10-12T14:55:05.327Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "Olympus",
+          "base": "poi/base/olympus.webp",
+          "picks": [
+            [
+              1,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Somers University",
+              80,
+              74
+            ],
+            [
+              2,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Gardens",
+              76,
+              44
+            ],
+            [
+              3,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Hammond Labs",
+              50,
+              52
+            ],
+            [
+              4,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "Estates",
+              32,
+              53
+            ],
+            [
+              5,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "Rift",
+              63,
+              26
+            ],
+            [
+              6,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "Geekay Esports",
+              "Grow Towers",
+              74,
+              54
+            ],
+            [
+              7,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Gravity Engine",
+              61,
+              43
+            ],
+            [
+              8,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "Solar Array",
+              61,
+              76
+            ],
+            [
+              9,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "PVISION",
+              "Terminal",
+              49,
+              67
+            ],
+            [
+              11,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Elysium",
+              88,
+              34
+            ],
+            [
+              14,
+              "01KHPREVFR66EX54TN3WXASC3F",
+              "TitanEsportsClub",
+              "Power Grid",
+              52,
+              29
+            ],
+            [
+              18,
+              "01KHPREYVAK3KCYDMH8PMXA0GZ",
+              "NOEZ FOXX",
+              "Fight Night",
+              39,
+              30
+            ],
+            [
+              20,
+              "01KHPREYRD48P80Q2ME3FWEX57",
+              "Nice Guys",
+              "Dockyard",
+              18,
+              57
+            ],
+            [
+              30,
+              "01KHPREWX8J5GD5QTZ62E4VRVD",
+              "Crazy Thieves",
+              "Clinic",
+              88,
+              47
+            ],
+            [
+              32,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Oasis",
+              22,
+              39
+            ],
+            [
+              33,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Hydroponics",
+              20,
+              70
+            ],
+            [
+              35,
+              "01KHPREZ17WVRXCCZD256CRP5C",
+              "TEAM ECLIPSE",
+              "Turbine",
+              45,
+              41
+            ],
+            [
+              36,
+              "01KHPREXY6ACYJFDBYCH61WC8E",
+              "LawsonTicketXone",
+              "Icarus",
+              69,
+              87
+            ],
+            [
+              37,
+              "01KME84B9DFWTQWPTCTEXRHSD0",
+              "Team WaR",
+              "Phase Driver",
+              38,
+              78
+            ],
+            [
+              39,
+              "01KKX6TB0GXSA1T51XH4J90BCB",
+              "Forged Wolves",
+              "Bonsai Plaza",
+              52,
+              90
+            ]
+          ]
+        },
+        {
+          "map": "E-District",
+          "base": "poi/base/e-district.webp",
+          "picks": [
+            [
+              10,
+              "01KHPREWX8J5GD5QTZ62E4VRVD",
+              "Crazy Thieves",
+              "Heights",
+              81,
+              36
+            ],
+            [
+              12,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Galleria",
+              64,
+              36
+            ],
+            [
+              13,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Uptown",
+              71,
+              50
+            ],
+            [
+              15,
+              "01KHPREZ17WVRXCCZD256CRP5C",
+              "TEAM ECLIPSE",
+              "Energy Bank",
+              53,
+              42
+            ],
+            [
+              16,
+              "01KHPREXY6ACYJFDBYCH61WC8E",
+              "LawsonTicketXone",
+              "Draft Point",
+              43,
+              68
+            ],
+            [
+              17,
+              "01KME84B9DFWTQWPTCTEXRHSD0",
+              "Team WaR",
+              "Boardwalk",
+              15,
+              36
+            ],
+            [
+              19,
+              "01KKX6TB0GXSA1T51XH4J90BCB",
+              "Forged Wolves",
+              "City Hall",
+              33,
+              41
+            ],
+            [
+              21,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Stadium",
+              79,
+              59
+            ],
+            [
+              22,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "The Lotus",
+              44,
+              16
+            ],
+            [
+              23,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Humbert Labs",
+              70,
+              79
+            ],
+            [
+              24,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "Street Market",
+              22,
+              72
+            ],
+            [
+              25,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "Electro Dam",
+              67,
+              20
+            ],
+            [
+              26,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "Geekay Esports",
+              "Canal Plaza",
+              50,
+              33
+            ],
+            [
+              27,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Settlement",
+              65,
+              63
+            ],
+            [
+              28,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "Neon Square",
+              26,
+              54
+            ],
+            [
+              29,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "PVISION",
+              "Blossom Drive",
+              12,
+              53
+            ],
+            [
+              31,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Viaduct",
+              34,
+              78
+            ],
+            [
+              34,
+              "01KHPREVFR66EX54TN3WXASC3F",
+              "TitanEsportsClub",
+              "Resort",
+              19,
+              19
+            ],
+            [
+              38,
+              "01KHPREYVAK3KCYDMH8PMXA0GZ",
+              "NOEZ FOXX",
+              "Shipyard Arcade",
+              45,
+              91
+            ],
+            [
+              40,
+              "01KHPREYRD48P80Q2ME3FWEX57",
+              "Nice Guys",
+              "Old Town",
+              64,
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    "01KTHY1XVCHYCGW8M7HMHX6NH2": {
+      "region": null,
+      "name": "Group B vs C",
+      "draft": "01M385KHXRF9VP86TR58E608PR",
+      "date": "2026-10-12T15:00:00.000Z",
+      "completedAt": "2026-10-12T15:10:04.633Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "World's Edge",
+          "base": "poi/base/worlds-edge.webp",
+          "picks": [
+            [
+              1,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "SKYHOOK WEST",
+              25.1,
+              24.8
+            ],
+            [
+              2,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "BIG MAUDE",
+              34.5,
+              45.7
+            ],
+            [
+              3,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "HARVESTER",
+              43.9,
+              65.4
+            ],
+            [
+              4,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "MONUMENT",
+              51,
+              41.9
+            ],
+            [
+              5,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "War Camp",
+              56,
+              20
+            ],
+            [
+              6,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "THERMAL STATION",
+              24.4,
+              75
+            ],
+            [
+              11,
+              "01KHPREVCG4KW85GDKW4B811Y0",
+              "ForFun Esports",
+              "STAGING",
+              31.1,
+              60.1
+            ],
+            [
+              16,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WhiteGrimReaper",
+              "SORTING FACTORY",
+              57.4,
+              75.5
+            ],
+            [
+              18,
+              "01KHPREZ4208EN3K1VJB0G8S6N",
+              "7VEN",
+              "TREE SETTLEMENT",
+              40.8,
+              82.3
+            ],
+            [
+              20,
+              "01KHPREYRD48P80Q2ME3FWEX57",
+              "Nice Guys",
+              "OVERLOOK",
+              82,
+              39
+            ],
+            [
+              27,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "PVISION",
+              "EAST VILLAGE",
+              75.2,
+              17.3
+            ],
+            [
+              28,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "COUNTDOWN",
+              29,
+              37.2
+            ],
+            [
+              29,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "LAVA FISSURE",
+              17.7,
+              39.9
+            ],
+            [
+              30,
+              "01KHPREWX8J5GD5QTZ62E4VRVD",
+              "Crazy Thieves",
+              "LAUNCH SITE",
+              54.6,
+              89.1
+            ],
+            [
+              32,
+              "01KHPREXADNBT3YBAPQC8K39C8",
+              "NRG",
+              "THE GEYSER",
+              75.9,
+              60.5
+            ],
+            [
+              33,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "SKYHOOK EAST",
+              41.9,
+              17.6
+            ],
+            [
+              34,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "STACKS",
+              79.4,
+              79.3
+            ],
+            [
+              35,
+              "01KHPREVFR66EX54TN3WXASC3F",
+              "TitanEsportsClub",
+              "THE EPICENTER",
+              66.2,
+              28.6
+            ],
+            [
+              37,
+              "01KHPREZ17WVRXCCZD256CRP5C",
+              "TEAM ECLIPSE",
+              "MIRAGE A TROIS",
+              18.7,
+              52.2
+            ],
+            [
+              39,
+              "01KHPREZCQZ8Z8DHDM6AR3ZT5N",
+              "VexX Gaming",
+              "THE DOME",
+              72.3,
+              92.2
+            ]
+          ]
+        },
+        {
+          "map": "Storm Point",
+          "base": "poi/base/storm-point.webp",
+          "picks": [
+            [
+              7,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "PVISION",
+              "Lightning Rod",
+              81,
+              23
+            ],
+            [
+              8,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Cascade Falls",
+              51,
+              38
+            ],
+            [
+              9,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Zeus Station",
+              79,
+              8
+            ],
+            [
+              10,
+              "01KHPREWX8J5GD5QTZ62E4VRVD",
+              "Crazy Thieves",
+              "The Wall",
+              55,
+              15
+            ],
+            [
+              12,
+              "01KHPREXADNBT3YBAPQC8K39C8",
+              "NRG",
+              "Forbidden Zone",
+              49,
+              58
+            ],
+            [
+              13,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Ceto Station",
+              38,
+              50
+            ],
+            [
+              14,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Downed Beast",
+              16,
+              29
+            ],
+            [
+              15,
+              "01KHPREVFR66EX54TN3WXASC3F",
+              "TitanEsportsClub",
+              "The Pylon",
+              59,
+              67
+            ],
+            [
+              17,
+              "01KHPREZ17WVRXCCZD256CRP5C",
+              "TEAM ECLIPSE",
+              "Storm Catcher",
+              76,
+              37
+            ],
+            [
+              19,
+              "01KHPREZCQZ8Z8DHDM6AR3ZT5N",
+              "VexX Gaming",
+              "Launch Pad",
+              75,
+              63
+            ],
+            [
+              21,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Cenote Cave",
+              21,
+              69
+            ],
+            [
+              22,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Command Center",
+              69,
+              33
+            ],
+            [
+              23,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Barometer",
+              36,
+              73
+            ],
+            [
+              24,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "The Mill",
+              13,
+              48
+            ],
+            [
+              25,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Devastated Coast",
+              82,
+              73
+            ],
+            [
+              26,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "North Pad",
+              24,
+              13
+            ],
+            [
+              31,
+              "01KHPREVCG4KW85GDKW4B811Y0",
+              "ForFun Esports",
+              "Checkpoint",
+              32,
+              29
+            ],
+            [
+              36,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WhiteGrimReaper",
+              "Echo HQ",
+              66,
+              83
+            ],
+            [
+              38,
+              "01KHPREZ4208EN3K1VJB0G8S6N",
+              "7VEN",
+              "Mountain Lift",
+              60,
+              47
+            ],
+            [
+              40,
+              "01KHPREYRD48P80Q2ME3FWEX57",
+              "Nice Guys",
+              "Coastal Camp",
+              52,
+              84
+            ]
+          ]
+        }
+      ]
+    },
+    "01KTHY2ES9S2NFDQTDDCD25SSB": {
+      "region": null,
+      "name": "Group A vs D",
+      "draft": "01M385ZXM8VEKW14GDDKTGVBNK",
+      "date": "2026-10-12T15:00:00.000Z",
+      "completedAt": "2026-10-12T15:10:24.167Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "World's Edge",
+          "base": "poi/base/worlds-edge.webp",
+          "picks": [
+            [
+              1,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "SKYHOOK WEST",
+              25.1,
+              24.8
+            ],
+            [
+              2,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "THERMAL STATION",
+              24.4,
+              75
+            ],
+            [
+              4,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "War Camp",
+              56,
+              20
+            ],
+            [
+              5,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "EAST VILLAGE",
+              75.2,
+              17.3
+            ],
+            [
+              6,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "Geekay Esports",
+              "BIG MAUDE",
+              34.5,
+              45.7
+            ],
+            [
+              7,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "HARVESTER",
+              43.9,
+              65.4
+            ],
+            [
+              8,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "TREE SETTLEMENT",
+              40.8,
+              82.3
+            ],
+            [
+              9,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "MONUMENT",
+              51,
+              41.9
+            ],
+            [
+              11,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "Gen.G Citadel",
+              "OVERLOOK",
+              82,
+              39
+            ],
+            [
+              13,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "SORTING FACTORY",
+              57.4,
+              75.5
+            ],
+            [
+              14,
+              "01KHPREXKPB1ZHBC2S31AN0P7E",
+              "RIDDLEORDER ZERO",
+              "STAGING",
+              31.1,
+              60.1
+            ],
+            [
+              16,
+              "01KHPREYY3VBJ72QFHDHTGFV3K",
+              "KINOTROPE gaming",
+              "COUNTDOWN",
+              29,
+              37.2
+            ],
+            [
+              19,
+              "01KHPREYVAK3KCYDMH8PMXA0GZ",
+              "NOEZ FOXX",
+              "LAUNCH SITE",
+              54.6,
+              89.1
+            ],
+            [
+              20,
+              "01KKX6TB0GXSA1T51XH4J90BCB",
+              "Forged Wolves",
+              "THE GEYSER",
+              75.9,
+              60.5
+            ],
+            [
+              23,
+              "01KHPREW7EJXVPJCD4RCPQSZSE",
+              "Aurora",
+              "STACKS",
+              79.4,
+              79.3
+            ],
+            [
+              30,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "LAVA FISSURE",
+              17.7,
+              39.9
+            ],
+            [
+              32,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "THE DOME",
+              72.3,
+              92.2
+            ],
+            [
+              35,
+              "01KHPREWJ40HYNJSHV1D5GWDGY",
+              "World Wide",
+              "THE EPICENTER",
+              66.2,
+              28.6
+            ],
+            [
+              37,
+              "01KHPREXY6ACYJFDBYCH61WC8E",
+              "LawsonTicketXone",
+              "MIRAGE A TROIS",
+              18.7,
+              52.2
+            ],
+            [
+              38,
+              "01KME84B9DFWTQWPTCTEXRHSD0",
+              "Team WaR",
+              "FRAGMENT",
+              67.3,
+              44.2
+            ]
+          ]
+        },
+        {
+          "map": "Storm Point",
+          "base": "poi/base/storm-point.webp",
+          "picks": [
+            [
+              3,
+              "01KHPREW7EJXVPJCD4RCPQSZSE",
+              "Aurora",
+              "Lightning Rod",
+              81,
+              23
+            ],
+            [
+              10,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Ceto Station",
+              38,
+              50
+            ],
+            [
+              12,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Forbidden Zone",
+              49,
+              58
+            ],
+            [
+              15,
+              "01KHPREWJ40HYNJSHV1D5GWDGY",
+              "World Wide",
+              "Cascade Falls",
+              51,
+              38
+            ],
+            [
+              17,
+              "01KHPREXY6ACYJFDBYCH61WC8E",
+              "LawsonTicketXone",
+              "Storm Catcher",
+              76,
+              37
+            ],
+            [
+              18,
+              "01KME84B9DFWTQWPTCTEXRHSD0",
+              "Team WaR",
+              "Barometer",
+              36,
+              73
+            ],
+            [
+              21,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Zeus Station",
+              79,
+              8
+            ],
+            [
+              22,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "The Mill",
+              13,
+              48
+            ],
+            [
+              24,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "North Pad",
+              24,
+              13
+            ],
+            [
+              25,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Downed Beast",
+              16,
+              29
+            ],
+            [
+              26,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "Geekay Esports",
+              "The Pylon",
+              59,
+              67
+            ],
+            [
+              27,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "The Wall",
+              55,
+              15
+            ],
+            [
+              28,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Launch Pad",
+              75,
+              63
+            ],
+            [
+              29,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "Command Center",
+              69,
+              33
+            ],
+            [
+              31,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "Gen.G Citadel",
+              "Devastated Coast",
+              82,
+              73
+            ],
+            [
+              33,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Echo HQ",
+              66,
+              83
+            ],
+            [
+              34,
+              "01KHPREXKPB1ZHBC2S31AN0P7E",
+              "RIDDLEORDER ZERO",
+              "Checkpoint",
+              32,
+              29
+            ],
+            [
+              36,
+              "01KHPREYY3VBJ72QFHDHTGFV3K",
+              "KINOTROPE gaming",
+              "Coastal Camp",
+              52,
+              84
+            ],
+            [
+              39,
+              "01KHPREYVAK3KCYDMH8PMXA0GZ",
+              "NOEZ FOXX",
+              "Cenote Cave",
+              21,
+              69
+            ],
+            [
+              40,
+              "01KKX6TB0GXSA1T51XH4J90BCB",
+              "Forged Wolves",
+              "Mountain Lift",
+              60,
+              47
+            ]
+          ]
+        }
+      ]
+    },
+    "01KTHY87A3KJQYZ0GZC28KHXT0": {
+      "region": null,
+      "name": "Elimination Round 1",
+      "draft": "01M5KG6FBBGEB890KDJFZDKKSD",
+      "date": "2026-10-31T05:50:00.000Z",
+      "completedAt": "2026-10-31T06:00:41.724Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "World's Edge",
+          "base": "poi/base/worlds-edge.webp",
+          "picks": [
+            [
+              1,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "War Camp",
+              56,
+              20
+            ],
+            [
+              2,
+              "01KHPREZCQZ8Z8DHDM6AR3ZT5N",
+              "VexX Gaming",
+              "EAST VILLAGE",
+              75.2,
+              17.3
+            ],
+            [
+              3,
+              "01KHPREZ17WVRXCCZD256CRP5C",
+              "TEAM ECLIPSE",
+              "BIG MAUDE",
+              34.5,
+              45.7
+            ],
+            [
+              5,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "HARVESTER",
+              43.9,
+              65.4
+            ],
+            [
+              6,
+              "01KHPREXADNBT3YBAPQC8K39C8",
+              "NRG",
+              "SKYHOOK WEST",
+              25.1,
+              24.8
+            ],
+            [
+              7,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "MONUMENT",
+              51,
+              41.9
+            ],
+            [
+              8,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "SORTING FACTORY",
+              57.4,
+              75.5
+            ],
+            [
+              9,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "TREE SETTLEMENT",
+              40.8,
+              82.3
+            ],
+            [
+              10,
+              "01KHPREYRD48P80Q2ME3FWEX57",
+              "Nice Guys",
+              "LAVA FISSURE",
+              17.7,
+              39.9
+            ],
+            [
+              12,
+              "01KME84B9DFWTQWPTCTEXRHSD0",
+              "Team WaR",
+              "COUNTDOWN",
+              29,
+              37.2
+            ],
+            [
+              13,
+              "01KHPREYY3VBJ72QFHDHTGFV3K",
+              "KINOTROPE gaming",
+              "STAGING",
+              31.1,
+              60.1
+            ],
+            [
+              16,
+              "01KHPREZ4208EN3K1VJB0G8S6N",
+              "7VEN",
+              "STACKS",
+              79.4,
+              79.3
+            ],
+            [
+              17,
+              "01KHPREYVAK3KCYDMH8PMXA0GZ",
+              "NOEZ FOXX",
+              "THERMAL STATION",
+              24.4,
+              75
+            ],
+            [
+              24,
+              "01KHPREVFR66EX54TN3WXASC3F",
+              "TitanEsportsClub",
+              "OVERLOOK",
+              82,
+              39
+            ],
+            [
+              31,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "THE GEYSER",
+              75.9,
+              60.5
+            ],
+            [
+              34,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "LAUNCH SITE",
+              54.6,
+              89.1
+            ],
+            [
+              35,
+              "01KHPREXKPB1ZHBC2S31AN0P7E",
+              "RIDDLEORDER ZERO",
+              "MIRAGE A TROIS",
+              18.7,
+              52.2
+            ],
+            [
+              38,
+              "01KHPREXY6ACYJFDBYCH61WC8E",
+              "LawsonTicketXone",
+              "THE EPICENTER",
+              66.2,
+              28.6
+            ],
+            [
+              39,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "PVISION",
+              "THE DOME",
+              72.3,
+              92.2
+            ],
+            [
+              40,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "SKYHOOK EAST",
+              41.9,
+              17.6
+            ]
+          ]
+        },
+        {
+          "map": "E-District",
+          "base": "poi/base/e-district.webp",
+          "picks": [
+            [
+              4,
+              "01KHPREVFR66EX54TN3WXASC3F",
+              "TitanEsportsClub",
+              "City Hall",
+              33,
+              41
+            ],
+            [
+              11,
+              "01KHPREYZJPA7ZQ3AMR94XEB6J",
+              "VK GAMING",
+              "Humbert Labs",
+              70,
+              79
+            ],
+            [
+              14,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Shipyard Arcade",
+              45,
+              91
+            ],
+            [
+              15,
+              "01KHPREXKPB1ZHBC2S31AN0P7E",
+              "RIDDLEORDER ZERO",
+              "Heights",
+              81,
+              36
+            ],
+            [
+              18,
+              "01KHPREXY6ACYJFDBYCH61WC8E",
+              "LawsonTicketXone",
+              "Uptown",
+              71,
+              50
+            ],
+            [
+              19,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "PVISION",
+              "Boardwalk",
+              15,
+              36
+            ],
+            [
+              20,
+              "01KHPREW8YFA3WZDFTAH7WMVHA",
+              "PXX",
+              "Draft Point",
+              43,
+              68
+            ],
+            [
+              21,
+              "01KHPREWCZGM90NRYMFFN8RWQR",
+              "Relove DCG",
+              "Resort",
+              19,
+              19
+            ],
+            [
+              22,
+              "01KHPREZCQZ8Z8DHDM6AR3ZT5N",
+              "VexX Gaming",
+              "Electro Dam",
+              67,
+              20
+            ],
+            [
+              23,
+              "01KHPREZ17WVRXCCZD256CRP5C",
+              "TEAM ECLIPSE",
+              "Energy Bank",
+              53,
+              42
+            ],
+            [
+              25,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Settlement",
+              65,
+              63
+            ],
+            [
+              26,
+              "01KHPREXADNBT3YBAPQC8K39C8",
+              "NRG",
+              "Stadium",
+              79,
+              59
+            ],
+            [
+              27,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Street Market",
+              22,
+              72
+            ],
+            [
+              28,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Galleria",
+              64,
+              36
+            ],
+            [
+              29,
+              "01KHPREV3DXVRZDG7Z61J7XXG2",
+              "ENTER FORCE.36",
+              "The Lotus",
+              44,
+              16
+            ],
+            [
+              30,
+              "01KHPREYRD48P80Q2ME3FWEX57",
+              "Nice Guys",
+              "Neon Square",
+              26,
+              54
+            ],
+            [
+              32,
+              "01KME84B9DFWTQWPTCTEXRHSD0",
+              "Team WaR",
+              "Canal Plaza",
+              50,
+              33
+            ],
+            [
+              33,
+              "01KHPREYY3VBJ72QFHDHTGFV3K",
+              "KINOTROPE gaming",
+              "Viaduct",
+              34,
+              78
+            ],
+            [
+              36,
+              "01KHPREZ4208EN3K1VJB0G8S6N",
+              "7VEN",
+              "Blossom Drive",
+              12,
+              53
+            ],
+            [
+              37,
+              "01KHPREYVAK3KCYDMH8PMXA0GZ",
+              "NOEZ FOXX",
+              "Old Town",
+              64,
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    "01KTHY8RRZVMTTQBK361ZPQCBZ": {
+      "region": null,
+      "name": "Winners Round",
+      "draft": "01M67FXF6HY7R6AK6B11RTF0SA",
+      "date": "2026-10-31T05:50:00.000Z",
+      "completedAt": "2026-10-31T05:58:09.434Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "Storm Point",
+          "base": "poi/base/storm-point.webp",
+          "picks": [
+            [
+              1,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Lightning Rod",
+              81,
+              23
+            ],
+            [
+              2,
+              "01KHPREW7EJXVPJCD4RCPQSZSE",
+              "Aurora",
+              "Storm Catcher",
+              76,
+              37
+            ],
+            [
+              3,
+              "01KHPREWJ40HYNJSHV1D5GWDGY",
+              "World Wide",
+              "Cascade Falls",
+              51,
+              38
+            ],
+            [
+              4,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "The Pylon",
+              59,
+              67
+            ],
+            [
+              5,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "The Wall",
+              55,
+              15
+            ],
+            [
+              6,
+              "01KHPREWX8J5GD5QTZ62E4VRVD",
+              "Crazy Thieves",
+              "Zeus Station",
+              79,
+              8
+            ],
+            [
+              7,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Barometer",
+              36,
+              73
+            ],
+            [
+              8,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Ceto Station",
+              38,
+              50
+            ],
+            [
+              9,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Downed Beast",
+              16,
+              29
+            ],
+            [
+              10,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WhiteGrimReaper",
+              "Launch Pad",
+              75,
+              63
+            ],
+            [
+              11,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Forbidden Zone",
+              49,
+              58
+            ],
+            [
+              13,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Cenote Cave",
+              21,
+              69
+            ],
+            [
+              14,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "Geekay Esports",
+              "The Mill",
+              13,
+              48
+            ],
+            [
+              17,
+              "01KKX6TB0GXSA1T51XH4J90BCB",
+              "Forged Wolves",
+              "Command Center",
+              69,
+              33
+            ],
+            [
+              20,
+              "01KHPREVCG4KW85GDKW4B811Y0",
+              "ForFun Esports",
+              "Checkpoint",
+              32,
+              29
+            ],
+            [
+              32,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "North Pad",
+              24,
+              13
+            ],
+            [
+              35,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Echo HQ",
+              66,
+              83
+            ],
+            [
+              36,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Coastal Camp",
+              52,
+              84
+            ],
+            [
+              38,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Devastated Coast",
+              82,
+              73
+            ],
+            [
+              39,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "Gen.G Citadel",
+              "East Trail",
+              91,
+              37
+            ]
+          ]
+        },
+        {
+          "map": "E-District",
+          "base": "poi/base/e-district.webp",
+          "picks": [
+            [
+              12,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "Boardwalk",
+              15,
+              36
+            ],
+            [
+              15,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Galleria",
+              64,
+              36
+            ],
+            [
+              16,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Electro Dam",
+              67,
+              20
+            ],
+            [
+              18,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Heights",
+              81,
+              36
+            ],
+            [
+              19,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "Gen.G Citadel",
+              "Shipyard Arcade",
+              45,
+              91
+            ],
+            [
+              21,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Uptown",
+              71,
+              50
+            ],
+            [
+              22,
+              "01KHPREW7EJXVPJCD4RCPQSZSE",
+              "Aurora",
+              "Stadium",
+              79,
+              59
+            ],
+            [
+              23,
+              "01KHPREWJ40HYNJSHV1D5GWDGY",
+              "World Wide",
+              "Draft Point",
+              43,
+              68
+            ],
+            [
+              24,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Street Market",
+              22,
+              72
+            ],
+            [
+              25,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "The Lotus",
+              44,
+              16
+            ],
+            [
+              26,
+              "01KHPREWX8J5GD5QTZ62E4VRVD",
+              "Crazy Thieves",
+              "Blossom Drive",
+              12,
+              53
+            ],
+            [
+              27,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Neon Square",
+              26,
+              54
+            ],
+            [
+              28,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Humbert Labs",
+              70,
+              79
+            ],
+            [
+              29,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Viaduct",
+              34,
+              78
+            ],
+            [
+              30,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WhiteGrimReaper",
+              "City Hall",
+              33,
+              41
+            ],
+            [
+              31,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Canal Plaza",
+              50,
+              33
+            ],
+            [
+              33,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Resort",
+              19,
+              19
+            ],
+            [
+              34,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "Geekay Esports",
+              "Old Town",
+              64,
+              90
+            ],
+            [
+              37,
+              "01KKX6TB0GXSA1T51XH4J90BCB",
+              "Forged Wolves",
+              "Energy Bank",
+              53,
+              42
+            ],
+            [
+              40,
+              "01KHPREVCG4KW85GDKW4B811Y0",
+              "ForFun Esports",
+              "Settlement",
+              65,
+              63
+            ]
+          ]
+        }
+      ]
+    },
+    "01KTHYARYX570S02426WRYJ4ZC": {
+      "region": null,
+      "name": "Elimination Round 2",
+      "draft": "01M69DFA9VYHVJSBR4PXNZ7G5G",
+      "date": "2026-11-01T00:30:00.000Z",
+      "completedAt": "2026-11-01T00:38:29.707Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "Storm Point",
+          "base": "poi/base/storm-point.webp",
+          "picks": [
+            [
+              1,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "Downed Beast",
+              16,
+              29
+            ],
+            [
+              2,
+              "01KHPREWJ40HYNJSHV1D5GWDGY",
+              "World Wide",
+              "Cascade Falls",
+              51,
+              38
+            ],
+            [
+              3,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "Lightning Rod",
+              81,
+              23
+            ],
+            [
+              4,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Ceto Station",
+              38,
+              50
+            ],
+            [
+              5,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "Barometer",
+              36,
+              73
+            ],
+            [
+              7,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Storm Catcher",
+              76,
+              37
+            ],
+            [
+              10,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "Gen.G Citadel",
+              "Zeus Station",
+              79,
+              8
+            ],
+            [
+              12,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Forbidden Zone",
+              49,
+              58
+            ],
+            [
+              14,
+              "01KME84B9DFWTQWPTCTEXRHSD0",
+              "Team WaR",
+              "The Pylon",
+              59,
+              67
+            ],
+            [
+              15,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Launch Pad",
+              75,
+              63
+            ],
+            [
+              17,
+              "01KHPREYRD48P80Q2ME3FWEX57",
+              "Nice Guys",
+              "The Mill",
+              13,
+              48
+            ],
+            [
+              18,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Cenote Cave",
+              21,
+              69
+            ],
+            [
+              19,
+              "01KHPREYVAK3KCYDMH8PMXA0GZ",
+              "NOEZ FOXX",
+              "Devastated Coast",
+              82,
+              73
+            ],
+            [
+              26,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "Geekay Esports",
+              "The Wall",
+              55,
+              15
+            ],
+            [
+              28,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "North Pad",
+              24,
+              13
+            ],
+            [
+              29,
+              "01KHPREVCG4KW85GDKW4B811Y0",
+              "ForFun Esports",
+              "Checkpoint",
+              32,
+              29
+            ],
+            [
+              31,
+              "01KHPREZCQZ8Z8DHDM6AR3ZT5N",
+              "VexX Gaming",
+              "Coastal Camp",
+              52,
+              84
+            ],
+            [
+              33,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Command Center",
+              69,
+              33
+            ],
+            [
+              36,
+              "01KHPREXADNBT3YBAPQC8K39C8",
+              "NRG",
+              "Echo HQ",
+              66,
+              83
+            ],
+            [
+              40,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "PVISION",
+              "Mountain Lift",
+              60,
+              47
+            ]
+          ]
+        },
+        {
+          "map": "World's Edge",
+          "base": "poi/base/worlds-edge.webp",
+          "picks": [
+            [
+              6,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "Geekay Esports",
+              "SKYHOOK WEST",
+              25.1,
+              24.8
+            ],
+            [
+              8,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "THERMAL STATION",
+              24.4,
+              75
+            ],
+            [
+              9,
+              "01KHPREVCG4KW85GDKW4B811Y0",
+              "ForFun Esports",
+              "BIG MAUDE",
+              34.5,
+              45.7
+            ],
+            [
+              11,
+              "01KHPREZCQZ8Z8DHDM6AR3ZT5N",
+              "VexX Gaming",
+              "EAST VILLAGE",
+              75.2,
+              17.3
+            ],
+            [
+              13,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "HARVESTER",
+              43.9,
+              65.4
+            ],
+            [
+              16,
+              "01KHPREXADNBT3YBAPQC8K39C8",
+              "NRG",
+              "MONUMENT",
+              51,
+              41.9
+            ],
+            [
+              20,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "PVISION",
+              "War Camp",
+              56,
+              20
+            ],
+            [
+              21,
+              "01KHPREX5NAJ267Q5TT8TPA6QF",
+              "DINOS",
+              "STAGING",
+              31.1,
+              60.1
+            ],
+            [
+              22,
+              "01KHPREWJ40HYNJSHV1D5GWDGY",
+              "World Wide",
+              "SORTING FACTORY",
+              57.4,
+              75.5
+            ],
+            [
+              23,
+              "01KHPREY4M77GTWNWD0VHCK60M",
+              "UNLIMIT",
+              "STACKS",
+              79.4,
+              79.3
+            ],
+            [
+              24,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "OVERLOOK",
+              82,
+              39
+            ],
+            [
+              25,
+              "01KME2AHGDBRH2T7FSQNCDPY1M",
+              "ZETA DIVISION",
+              "TREE SETTLEMENT",
+              40.8,
+              82.3
+            ],
+            [
+              27,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "COUNTDOWN",
+              29,
+              37.2
+            ],
+            [
+              30,
+              "01KHPREYD403WZ7N0JWCAZ73TC",
+              "Gen.G Citadel",
+              "THE EPICENTER",
+              66.2,
+              28.6
+            ],
+            [
+              32,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "THE GEYSER",
+              75.9,
+              60.5
+            ],
+            [
+              34,
+              "01KME84B9DFWTQWPTCTEXRHSD0",
+              "Team WaR",
+              "MIRAGE A TROIS",
+              18.7,
+              52.2
+            ],
+            [
+              35,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "LAVA FISSURE",
+              17.7,
+              39.9
+            ],
+            [
+              37,
+              "01KHPREYRD48P80Q2ME3FWEX57",
+              "Nice Guys",
+              "SKYHOOK EAST",
+              41.9,
+              17.6
+            ],
+            [
+              38,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "LAUNCH SITE",
+              54.6,
+              89.1
+            ],
+            [
+              39,
+              "01KHPREYVAK3KCYDMH8PMXA0GZ",
+              "NOEZ FOXX",
+              "THE DOME",
+              72.3,
+              92.2
+            ]
+          ]
+        }
+      ]
+    },
+    "01KTHYD6X5FB3NQVZCHFH1J8XR": {
+      "region": null,
+      "name": "Match Point Finals",
+      "draft": "01M6ABVDVGYBEJT242KN3K4QCX",
+      "date": "2026-11-01T05:00:00.000Z",
+      "completedAt": "2026-11-01T05:17:49.890Z",
+      "done": true,
+      "checked": 83203,
+      "maps": [
+        {
+          "map": "World's Edge",
+          "base": "poi/base/worlds-edge.webp",
+          "picks": [
+            [
+              1,
+              "01KHPREW7EJXVPJCD4RCPQSZSE",
+              "Aurora",
+              "THERMAL STATION",
+              24.4,
+              75
+            ],
+            [
+              2,
+              "01KHPREWX8J5GD5QTZ62E4VRVD",
+              "Crazy Thieves",
+              "EAST VILLAGE",
+              75.2,
+              17.3
+            ],
+            [
+              3,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "SKYHOOK WEST",
+              25.1,
+              24.8
+            ],
+            [
+              5,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "TREE SETTLEMENT",
+              40.8,
+              82.3
+            ],
+            [
+              9,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "War Camp",
+              56,
+              20
+            ],
+            [
+              10,
+              "01KKX6TB0GXSA1T51XH4J90BCB",
+              "Forged Wolves",
+              "BIG MAUDE",
+              34.5,
+              45.7
+            ],
+            [
+              12,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "OVERLOOK",
+              82,
+              39
+            ],
+            [
+              13,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "MONUMENT",
+              51,
+              41.9
+            ],
+            [
+              17,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "HARVESTER",
+              43.9,
+              65.4
+            ],
+            [
+              19,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "COUNTDOWN",
+              29,
+              37.2
+            ],
+            [
+              20,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "PVISION",
+              "SORTING FACTORY",
+              57.4,
+              75.5
+            ],
+            [
+              26,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "LAUNCH SITE",
+              54.6,
+              89.1
+            ],
+            [
+              47,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WhiteGrimReaper",
+              "STAGING",
+              31.1,
+              60.1
+            ],
+            [
+              54,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "Geekay Esports",
+              "STACKS",
+              79.4,
+              79.3
+            ],
+            [
+              58,
+              "01KME84B9DFWTQWPTCTEXRHSD0",
+              "Team WaR",
+              "MIRAGE A TROIS",
+              18.7,
+              52.2
+            ],
+            [
+              64,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "THE EPICENTER",
+              66.2,
+              28.6
+            ],
+            [
+              68,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "THE GEYSER",
+              75.9,
+              60.5
+            ],
+            [
+              71,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "LAVA FISSURE",
+              17.7,
+              39.9
+            ],
+            [
+              75,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "THE DOME",
+              72.3,
+              92.2
+            ],
+            [
+              76,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "SKYHOOK EAST",
+              41.9,
+              17.6
+            ]
+          ]
+        },
+        {
+          "map": "Storm Point",
+          "base": "poi/base/storm-point.webp",
+          "picks": [
+            [
+              4,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Lightning Rod",
+              81,
+              23
+            ],
+            [
+              6,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Downed Beast",
+              16,
+              29
+            ],
+            [
+              7,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WhiteGrimReaper",
+              "Zeus Station",
+              79,
+              8
+            ],
+            [
+              8,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Cascade Falls",
+              51,
+              38
+            ],
+            [
+              11,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Ceto Station",
+              38,
+              50
+            ],
+            [
+              14,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "Geekay Esports",
+              "Barometer",
+              36,
+              73
+            ],
+            [
+              15,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Forbidden Zone",
+              49,
+              58
+            ],
+            [
+              18,
+              "01KME84B9DFWTQWPTCTEXRHSD0",
+              "Team WaR",
+              "The Pylon",
+              59,
+              67
+            ],
+            [
+              21,
+              "01KHPREW7EJXVPJCD4RCPQSZSE",
+              "Aurora",
+              "Storm Catcher",
+              76,
+              37
+            ],
+            [
+              23,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Launch Pad",
+              75,
+              63
+            ],
+            [
+              25,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "The Wall",
+              55,
+              15
+            ],
+            [
+              37,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Command Center",
+              69,
+              33
+            ],
+            [
+              42,
+              "01KHPREWX8J5GD5QTZ62E4VRVD",
+              "Crazy Thieves",
+              "Cenote Cave",
+              21,
+              69
+            ],
+            [
+              49,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Devastated Coast",
+              82,
+              73
+            ],
+            [
+              50,
+              "01KKX6TB0GXSA1T51XH4J90BCB",
+              "Forged Wolves",
+              "Checkpoint",
+              32,
+              29
+            ],
+            [
+              56,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "The Mill",
+              13,
+              48
+            ],
+            [
+              72,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "North Pad",
+              24,
+              13
+            ],
+            [
+              73,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Echo HQ",
+              66,
+              83
+            ],
+            [
+              79,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Outpost North",
+              39,
+              22
+            ],
+            [
+              80,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "PVISION",
+              "Mountain Lift",
+              60,
+              47
+            ]
+          ]
+        },
+        {
+          "map": "Olympus",
+          "base": "poi/base/olympus.webp",
+          "picks": [
+            [
+              16,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Hammond Labs",
+              50,
+              52
+            ],
+            [
+              22,
+              "01KHPREWX8J5GD5QTZ62E4VRVD",
+              "Crazy Thieves",
+              "Gardens",
+              76,
+              44
+            ],
+            [
+              28,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Grow Towers",
+              74,
+              54
+            ],
+            [
+              31,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Estates",
+              32,
+              53
+            ],
+            [
+              32,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "Somers University",
+              80,
+              74
+            ],
+            [
+              33,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Rift",
+              63,
+              26
+            ],
+            [
+              35,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Solar Array",
+              61,
+              76
+            ],
+            [
+              38,
+              "01KME84B9DFWTQWPTCTEXRHSD0",
+              "Team WaR",
+              "Terminal",
+              49,
+              67
+            ],
+            [
+              39,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Gravity Engine",
+              61,
+              43
+            ],
+            [
+              44,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Power Grid",
+              52,
+              29
+            ],
+            [
+              46,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Dockyard",
+              18,
+              57
+            ],
+            [
+              60,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "PVISION",
+              "Clinic",
+              88,
+              47
+            ],
+            [
+              61,
+              "01KHPREW7EJXVPJCD4RCPQSZSE",
+              "Aurora",
+              "Oasis",
+              22,
+              39
+            ],
+            [
+              63,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Phase Driver",
+              38,
+              78
+            ],
+            [
+              65,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Stabilizer",
+              36,
+              21
+            ],
+            [
+              67,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WhiteGrimReaper",
+              "Fight Night",
+              39,
+              30
+            ],
+            [
+              69,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Elysium",
+              88,
+              34
+            ],
+            [
+              70,
+              "01KKX6TB0GXSA1T51XH4J90BCB",
+              "Forged Wolves",
+              "Turbine",
+              45,
+              41
+            ],
+            [
+              74,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "Geekay Esports",
+              "Bonsai Plaza",
+              52,
+              90
+            ],
+            [
+              77,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Icarus",
+              69,
+              87
+            ]
+          ]
+        },
+        {
+          "map": "E-District",
+          "base": "poi/base/e-district.webp",
+          "picks": [
+            [
+              24,
+              "01KHPREXGF2G62Y6H5QG87ZYEE",
+              "Team Falcons",
+              "Heights",
+              81,
+              36
+            ],
+            [
+              27,
+              "01KME2AGVDK6XFG76BXCJ3QEPW",
+              "WhiteGrimReaper",
+              "The Lotus",
+              44,
+              16
+            ],
+            [
+              29,
+              "01KHPREWVFQ8KJBCB3AY6Q42T2",
+              "ShopifyRebellion",
+              "Boardwalk",
+              15,
+              36
+            ],
+            [
+              30,
+              "01KKX6TB0GXSA1T51XH4J90BCB",
+              "Forged Wolves",
+              "City Hall",
+              33,
+              41
+            ],
+            [
+              34,
+              "01KHPREXF10RF8GQKJJ6N16YHS",
+              "Geekay Esports",
+              "Draft Point",
+              43,
+              68
+            ],
+            [
+              36,
+              "01KHPREVRNJA90XSYQQ4NBG32E",
+              "Wolves Esports",
+              "Galleria",
+              64,
+              36
+            ],
+            [
+              40,
+              "01KHPREV6NS3VKTPR8KAHX31N0",
+              "PVISION",
+              "Canal Plaza",
+              50,
+              33
+            ],
+            [
+              41,
+              "01KHPREW7EJXVPJCD4RCPQSZSE",
+              "Aurora",
+              "Stadium",
+              79,
+              59
+            ],
+            [
+              43,
+              "01KHPREWNWEZSQCQDGZVAF5CCW",
+              "Team Liquid",
+              "Street Market",
+              22,
+              72
+            ],
+            [
+              45,
+              "01KHPRETW5SA96GN6HXY5N6V2F",
+              "NinjasinPyjamas",
+              "Electro Dam",
+              67,
+              20
+            ],
+            [
+              48,
+              "01KHPREXSN4ECWZQ35M6W1YP5S",
+              "KINOTROPE CLUB",
+              "Energy Bank",
+              53,
+              42
+            ],
+            [
+              51,
+              "01KHPREZ7K2SCE2CCYGXHMDQAZ",
+              "Team RRQ",
+              "Humbert Labs",
+              70,
+              79
+            ],
+            [
+              52,
+              "01KHPREV8NHAB1CHG0W7MEFS6P",
+              "Alliance",
+              "Neon Square",
+              26,
+              54
+            ],
+            [
+              53,
+              "01KHPREX30SHMDHM5YQ3ENN0SQ",
+              "REJECT",
+              "Uptown",
+              71,
+              50
+            ],
+            [
+              55,
+              "01KHPREVAQ5N265YD102VN8SK9",
+              "GaiminGladiators",
+              "Settlement",
+              65,
+              63
+            ],
+            [
+              57,
+              "01KHPREXDFYWX2GJ7Z1VNARJDV",
+              "Sentinels",
+              "Viaduct",
+              34,
+              78
+            ],
+            [
+              59,
+              "01KHPREX79D112W371YQ819V49",
+              "AG GLOBAL",
+              "Resort",
+              19,
+              19
+            ],
+            [
+              62,
+              "01KHPREWX8J5GD5QTZ62E4VRVD",
+              "Crazy Thieves",
+              "Shipyard Arcade",
+              45,
+              91
+            ],
+            [
+              66,
+              "01KHPREWRGXCYNBGJVNSGD6ZBY",
+              "Team Vision",
+              "Blossom Drive",
+              12,
+              53
+            ],
+            [
+              78,
+              "01KME84B9DFWTQWPTCTEXRHSD0",
+              "Team WaR",
+              "Old Town",
+              64,
+              90
+            ]
+          ]
+        }
+      ]
     }
   },
   "ends": {
@@ -8882,6 +16052,14 @@
     "01KTHVG2X5J4ZK75WZXGVYMM66": {
       "n": 6,
       "at": "2026-11-23T03:44:37.817Z"
+    },
+    "01KRWK2RNSBM9CRF0KMNYJ8B5A": {
+      "n": 8,
+      "at": "2026-12-13T23:44:52.269Z"
+    },
+    "01KTHWVM9YD9XBN3GFMDJPRDSF": {
+      "n": 10,
+      "at": "2026-12-13T23:44:52.269Z"
     }
   }
 }

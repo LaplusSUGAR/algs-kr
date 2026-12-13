@@ -54,7 +54,7 @@ function audit(label, chosen, locs) {
   return warn.length;
 }
 
-for (const ev of snap.events.filter((e) => /^last-chance-qualifier/.test(e[1]))) {
+for (const ev of snap.events.filter((e) => /^(last-chance-qualifier|split-\d+-playoffs|champs)/.test(e[1]))) {
   const region = normRegion(ev[3]);
   // 앞 라운드 종료 감지: 끝난 시리즈 수가 늘어난 때를 적는다 (끝난 시각이 API에 없어 처음 본 때로)
   const nDone = snap.series.filter((x) => x[1] === ev[0] && x[4] === 'completed').length;
@@ -64,13 +64,15 @@ for (const ev of snap.events.filter((e) => /^last-chance-qualifier/.test(e[1])))
     const [id, , , name] = s;
     const old = man.series[id] || {};
     if (old.done && !FORCE) continue;
+    if (!FORCE && old.noDraft && s[4]==='completed') continue;
+    if (s[4]==='pending' && Date.parse(s[5])-now>7*86400000) continue;
     // 시작 전 드래프트는 시각 가까이(앞 2시간~뒤 6시간)일 때만, 그 밖에는 6시간에 한 번만 확인
     const near = fresh || (old.date && now > Date.parse(old.date) - 2 * 3600e3 && now < Date.parse(old.date) + 6 * 3600e3);
     if (!FORCE && old.checked === bucket && !near) continue;
     checked++;
     try {
       const draft = old.draft || (await fetchJson(`${API}/series/${id}`)).poiDraftId;
-      if (!draft) { man.series[id] = { region, name, checked: bucket }; continue; }
+      if (!draft) { man.series[id] = { region, name, checked: bucket, noDraft:s[4]==='completed' }; continue; }
       const d = (await fetchJson(`${API}/poi-drafts/${draft}`)).poiDraft || {};
       if (!d.completed) { man.series[id] = { region, name, draft, date: d.date || null, checked: bucket }; continue; }
       const picks = (await fetchJson(`${API}/poi-drafts/${draft}/pick`)).picks || [];
@@ -83,7 +85,7 @@ for (const ev of snap.events.filter((e) => /^last-chance-qualifier/.test(e[1])))
         const base = `${slug(mapName)}.webp`;
         if (!fs.existsSync(path.join(ROOT, BASE, base))) console.warn(`[poi] 경고 바탕 지도가 없음: ${BASE}/${base} (공식 사이트의 ${mapName} 그림을 이 이름으로 넣으세요)`);
         const mp = chosen.filter((p) => p.map.name === mapName).sort((a, b) => a.pickNumber - b.pickNumber);
-        return { map: mapName, base: `poi/base/${base}`, picks: mp.map((p) => [p.pickNumber, p.team?.id, p.team?.name, p.spawnLocation.name, Number(p.spawnLocation.x), Number(p.spawnLocation.y)]) };
+        return { map: mapName, base: fs.existsSync(path.join(ROOT,BASE,base)) ? `poi/base/${base}` : null, picks: mp.map((p) => [p.pickNumber, p.team?.id, p.team?.name, p.spawnLocation.name, Number(p.spawnLocation.x), Number(p.spawnLocation.y)]) };
       });
       man.series[id] = { region, name, draft, date: d.date || null, completedAt: d.completedAt || null, done: true, checked: bucket, maps, ...(missed.length ? { missed: [...new Map(missed).entries()] } : {}) };
       added++;
