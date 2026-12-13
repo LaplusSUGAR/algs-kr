@@ -4,6 +4,7 @@ import { store } from './modules/storage.js';
 import { parseHash, qsLink, sharePath } from './modules/router.js';
 import { watchView, onAir } from './modules/watch.js';
 import { simulator, bindSimulator, scenarioRule } from './modules/simulator.js';
+import { powerReport, verifiedGames } from './modules/performance.js';
 import { formView } from './modules/form.js';
 import { centerView, playerDirectory, followButton } from './modules/players.js';
 import { marketView, bindMarket } from './modules/market.js';
@@ -167,7 +168,7 @@ const GOPEN = new Set(); // 휴대폰에서 펼친 팀 줄: '시리즈 ID|약칭
 const gamesWant = (x) => gamesWide() || [...GOPEN].some((k) => k.startsWith(x.id + '|'));
 const GM_KEEP = 40; // 브라우저에 저장해 두는 끝난 시리즈 수
 function gamesStored(id) { const v = store.get('gm:' + id, null); if (v?.by) GAMES[id] = { by: v.by, settled: true }; return !!GAMES[id]; }
-async function loadGames(x) {
+async function loadGames(x, quiet=false) {
   const g = (GAMES[x.id] ||= { by: {}, settled: false });
   if (g.settled || g.loading) return;
   g.loading = true;
@@ -190,7 +191,7 @@ async function loadGames(x) {
       store.set('gmKeys', keys); store.set('gm:' + x.id, { by: g.by });
     }
     g.at = Date.now();
-    if (before !== JSON.stringify(g.by) || g.settled) render();
+    if (!quiet && (before !== JSON.stringify(g.by) || g.settled)) render();
   } finally { g.loading = false; }
 }
 // 공식 규정 부록 C7.1 동점 기준: ① 단일 게임 점수(가장 높은 게임부터 차례로) ② 단일 게임 순위(가장 좋은 게임부터) ③ 단일 게임 킬.
@@ -516,7 +517,7 @@ function render() {
   const sameTab = navTab === lastNav; lastNav = navTab;
   const sameAddr = location.hash === lastHashPrev; lastHashPrev = location.hash;
   const hx = sameTab ? H_SCROLL.map((sel) => [...app.querySelectorAll(sel)].map((el) => el.scrollLeft)) : null;
-  app.innerHTML = html;
+  if (!refreshDesk(html)) app.innerHTML = html;
   if (tab === 'standings' && parts[1] !== 'sim') { lastTpl = document.createElement('template'); lastTpl.innerHTML = html; }
   if (hx) H_SCROLL.forEach((sel, i) => app.querySelectorAll(sel).forEach((el, j) => { if (hx[i][j]) el.scrollLeft = hx[i][j]; }));
   // 고른 세부 메뉴가 화면 밖이면 보이는 곳까지만 민다
@@ -1485,16 +1486,81 @@ function replayView(q) {
       <div class="chips rp-vods">${vodLinks(D, m.matchNumber, krs)}</div>
     </section>`;
 }
+// 관전 대시보드에서는 시리즈가 같을 때 플레이어 DOM을 유지한다.
+const deskState = {};
+function deskCalculator(id,short) {
+  return simulator(A,new URLSearchParams({s:id,team:short}),{
+    compact:true, state:deskState, favorite:()=>false, protect:html=>html,
+  });
+}
+function deskView(s,r,arena,hasRule) {
+  const official = officialLive(s.region);
+  const streams = (ST?.live || []).filter(l=>l.kind==='official' ||
+    (r && (l.kind==='player'||l.kind==='pov') && !l.map && liveTeam(l)===r.short));
+  if (official && streams.includes(official)) streams.unshift(...streams.splice(streams.indexOf(official),1));
+  const buttons = streams.map(l=>{
+    const label = esc([...new Set([l.kind==='official'?'ALGS':r.short,l.who,PLAT[l.platform]].filter(Boolean))].join(' · '));
+    return l.embed ? `<button type="button" data-feed="${esc(liveId(l))}">▶ ${label}</button>` : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${label} ↗</a>`;
+  }).join('');
+  const calc = r && hasRule ? spoil(`<div class="desk-calc" data-series="${esc(s.id)}" data-short="${esc(r.short)}"><h2 class="h2"><span>진출 계산기</span> · ${esc(r.short)}</h2>${deskCalculator(s.id,r.short)}</div>`,seriesKey(s),'경기 결과') : '';
+  return `<div class="watch-layout" data-desk="${esc(s.id)}"><div class="desk-left">
+    <div class="desk-menu"><h2 class="h2">공식 중계 · 팀 POV</h2>
+    <div class="desk-feeds">${buttons || '<a href="#/streams?s=official">중계 채널</a>'}</div>
+    <p class="sim-note">${buttons?'방송을 선택하면 최대 두 화면을 함께 볼 수 있습니다.':'현재 연결할 수 있는 생방송이 없습니다.'}</p></div>
+    <div class="desk-video"></div><div class="desk-tools">${calc}</div>
+    </div>${arena}</div>`;
+}
+function refreshDesk(html) {
+  const old = app.querySelector('.watch-layout');
+  if (!old || !html.includes('data-desk=')) return false;
+  const tmp = document.createElement('template');
+  tmp.innerHTML = html;
+  const next = tmp.content.querySelector('.watch-layout');
+  if (!next || next.dataset.desk!==old.dataset.desk) return false;
+  for (const selector of ['.desk-menu','.desk-tools','.arena']) {
+    old.querySelector(selector).replaceWith(next.querySelector(selector));
+  }
+  return true;
+}
+function bindDesk() {
+  const desk = app.querySelector('.watch-layout');
+  if (!desk) return;
+  const calc = desk.querySelector('.desk-calc');
+  if (calc) bindSimulator(calc,deskState,render,()=>deskCalculator(calc.dataset.series,calc.dataset.short),I.tree);
+  const videos = desk.querySelector('.desk-video');
+  const sync = () => {
+    for (const b of desk.querySelectorAll('[data-feed]')) {
+      b.setAttribute('aria-pressed',String([...videos.children].some(x=>x.dataset.channel===b.dataset.feed)));
+    }
+  };
+  for (const b of desk.querySelectorAll('[data-feed]')) b.onclick = () => {
+    const l = ST?.live?.find(x=>liveId(x)===b.dataset.feed);
+    if (!l?.embed) return;
+    const old = [...videos.children].find(x=>x.dataset.channel===b.dataset.feed);
+    if (old) { old.remove(); sync(); return; }
+    if (videos.children.length>=2) videos.lastElementChild.remove();
+    const tile = document.createElement('div');
+    tile.dataset.channel = b.dataset.feed;
+    tile.innerHTML = `<div><b>${esc(l.who || l.key)}</b><button type="button">닫기</button></div>
+      <iframe title="${esc(l.who || l.key)}" src="${esc(livePlayerSrc(l.embed,!!videos.children.length))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    tile.querySelector('button').onclick = ()=>{ tile.remove();sync(); };
+    I.tree(tile);
+    videos.append(tile);
+    sync();
+  };
+  sync();
+}
+
 function schedule(parts, q) {
   if (parts[1] === 'watch') return watchView(A,q,{
-    signal: scoreSource,
+    signal: scoreSource, desk:deskView,
     now: now(), frozen: FROZEN, follow: isKrSeries, game: gameNow, broadcast: watchBtn,
     priority: sh => mainTeam()?.short === sh ? 3 : opt.fav.includes(team(sh)?.id) ? 2 : isF(sh) ? 1 : 0,
     chips: s => focusChips(seriesLineup(s)), protect: (html,s) => spoil(html,seriesKey(s),'경기 결과'),
     games: (s,sh) => {
       if (FROZEN) return [];
       const by = watchGames(s), id = team(sh)?.id || A.xteams?.[sh]?.id;
-      return Object.entries(by).filter(([,g]) => id && g.st === 'completed' && g.t[id]).map(([n,g]) => [Number(n),g.t[id]]);
+      return Object.entries(by).filter(([,g]) => id && g.st === 'completed' && g.t[id]).map(([n,g]) => [Number(n),g.t[id],g.map]);
     },
   });
   if (parts[1] === 'scrims') return scrimsView(A.scrims, q, { teams: A.teams, favorites: opt.fav, teamLink, spoil, now: FROZEN ? Date.parse(A.generated) : Date.now() });
@@ -2921,6 +2987,43 @@ function recentSeries(series, short) {
   return spoil(`<section class="td-form"><h2 class="h2">최근 경기</h2><div>${cards.join('')}</div></section>`, hidden, '경기 결과');
 }
 
+const powerRequests = new Map();
+function teamPower(t,sample) {
+  if (FROZEN) return '';
+  const key = JSON.stringify([t.id,...sample.map(({id,games,pts,kills})=>({id,games,pts,kills}))]);
+  const games = verifiedGames(sample,id=>powerLog(id,t.id));
+  const expected = sample.reduce((n,r)=>n+r.games,0);
+  const status = powerRequests.get(key);
+  const label = status==='loading'?'게임 기록 확인 중':status==='done'?'누락된 기록 다시 확인':'상세 전력 분석 불러오기';
+  const action = games.length===expected ? '' : `<button class="power-load" type="button" data-power="${esc(key)}" ${status==='loading'?'disabled':''}>${label}</button>`;
+  return powerReport(games,expected) + action;
+}
+function powerLog(id,teamId) {
+  return Object.entries(GAMES[id]?.by||{}).filter(([,g])=>g.st==='completed' && g.t[teamId])
+    .map(([n,g])=>[Number(n),g.t[teamId],g.map]);
+}
+async function requestPower(button) {
+  const key = button.dataset.power;
+  if (powerRequests.get(key)==='loading') return;
+  powerRequests.set(key,'loading');
+  render();
+  try {
+    const [teamId,...records] = JSON.parse(key);
+    for (const record of records) {
+      const {id} = record;
+      if (!app.querySelector('[data-power]') || app.querySelector('[data-power]').dataset.power!==key) break;
+      if (!GAMES[id]) gamesStored(id);
+      if (GAMES[id]?.loading || verifiedGames([record],()=>powerLog(id,teamId)).length) continue;
+      const old = GAMES[id];
+      if (old?.settled) GAMES[id] = {by:{},settled:false};
+      await loadGames({id,status:'completed'},true);
+      if (old?.settled && !GAMES[id]?.settled) GAMES[id] = old;
+    }
+  } finally {
+    powerRequests.set(key,'done');
+    render();
+  }
+}
 function teamDetail(short, q) {
   const t = team(short);
   if (!t) return `<h1 class="title">팀</h1><p class="empty">${esc(short)} 팀을 찾지 못했습니다. <a href="#/teams">팀 목록</a>에서 다시 고르세요.</p>`;
@@ -2940,7 +3043,7 @@ function teamDetail(short, q) {
     ${si?.text ? spoil(`<p class="lead"><b>${esc(ko(A.intl.name, EVENT_KO))}</b> · ${esc(si.text)}</p>`, intlKey(), '대회 성적') : ''}
     ${liveFor((l) => l.team === short)}
     ${recentSeries(ss, short)}
-    ${formView(A, t, q, (html, sample) => spoil(html, sample.map(seriesKey).find(k => k && !revealed.has(k)), '경기 결과'))}
+    ${formView(A, t, q, (html, sample) => spoil(html, sample.map(seriesKey).find(k => k && !revealed.has(k)), '경기 결과'), teamPower)}
     <div class="td-cols"><div class="td-col">
     ${t.roster?.length ? `<section class="sec"><h2 class="h2">로스터</h2><ul class="roster-list">${t.roster.map((p) => `<li><span>${isKrP(p) ? `<span class="krdot ${p.r === 'k' ? 'k-coach' : 'k-team'}"></span>` : ''}${playerLink(p.n, pName(p))}${liveTag(p.n, short)}</span><span class="muted small">${esc(p.c || '')}${p.rep ? ` (대표 ${esc(p.rep)})` : ''}${roleKo[p.r] ? ', ' + (p.title || roleKo[p.r]) : ''}${p.mix ? ', 한국계' : ''}</span></li>`).join('')}</ul></section>` : ''}
     ${spoil(`${(() => { const c = A.cp.find((r) => r.id === t.id); return c ? `<section class="sec"><h2 class="h2">챔피언십 포인트 내역</h2><p class="lead">팀 CP ${fmt(c.total)} = 상위 3인 합</p>${c.players.map(([n, p, id]) => cpBreak(id, n, p, t.short)).join('')}</section>` : ''; })()}`, ir ? intlKey() : null, '챔피언십 포인트')}
@@ -3659,7 +3762,7 @@ async function pollStreams(force) {
     retriedStale = false;
   }
   try { localStorage.setItem('algskr.streams', JSON.stringify({ t: Date.now(), j })); } catch { /* 저장 못 해도 동작에는 지장 없음 */ }
-  const sig = JSON.stringify([ST.live.map((l) => [l.key, l.platform]), (j.videos || []).length, j.ok]);
+  const sig = JSON.stringify([ST.live.map((l) => [l.key, l.platform,l.embed?.id,l.embed?.channel]), (j.videos || []).length, j.ok]);
   liveBadge();
   const osig = JSON.stringify(ST.live.filter((l) => l.kind === 'official').map((l) => [l.key, l.platform]));
   const oChanged = osig !== stOSig; stOSig = osig;
@@ -3667,7 +3770,7 @@ async function pollStreams(force) {
   if (sig === stSig && !first) { if (tab === 'streams') patchLive(); return; }
   stSig = sig;
   // 방송 목록이 보이는 화면(홈·방송·팀/선수 상세)만 다시 그린다. 경기·순위 화면은 공식 중계가 켜지거나 꺼질 때만 ('중계 보기' 버튼)
-  if (!(tab === 'home' || tab === 'streams' || (tab === 'teams' && parts[1]) || tab === 'players' || oChanged)) return;
+  if (!(tab === 'home' || parts[1]==='watch' || tab === 'streams' || (tab === 'teams' && parts[1]) || tab === 'players' || oChanged)) return;
   if (document.activeElement?.matches?.('input, textarea, select')) { if (tab === 'streams') patchLive(); return; }
   // 재생 중인 플레이어가 있으면 화면 전체는 다시 그리지 않는다(영상이 끊기지 않게). 방송 탭은 '지금 방송 중'만 바꾼다
   if (document.querySelector('#lvPlayer iframe, iframe.yt-frame, dialog[open]')) { if (tab === 'streams') patchLive(); return; }
@@ -3734,8 +3837,11 @@ function streams(parts, q) {
 function bind() {
   refreshScoreSignal();
   const watchSeries = document.getElementById('watchSeries');
-  if (watchSeries) watchSeries.onchange = () => { location.hash = '/schedule/watch?s=' + encodeURIComponent(watchSeries.value); };
-  bindSimulator(app, simState, render, () => standings(['standings', 'sim'], parseHash().q), I.tree);
+  if (watchSeries) watchSeries.onchange = () => { location.hash = '/schedule/watch?s=' + encodeURIComponent(watchSeries.value) + (app.querySelector('.watch-layout') ? '&deck=1' : ''); };
+  const power = app.querySelector('[data-power]');
+  if (power) power.onclick = () => requestPower(power);
+  bindDesk();
+  if (parseHash().parts[1]==='sim') bindSimulator(app, simState, render, () => standings(['standings', 'sim'], parseHash().q), I.tree);
   app.querySelectorAll('[data-player-follow]').forEach(b => b.onclick = () => {
     const person = directory()[Number(b.dataset.playerFollow)];
     if (!person) return;

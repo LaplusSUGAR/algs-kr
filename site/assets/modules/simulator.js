@@ -28,9 +28,49 @@ export function scenarioRule(s, season) {
 }
 
 const option = (id, label, active) => `<option value="${esc(id)}"${active ? ' selected' : ''}>${esc(label)}</option>`;
-const num = (name, label, value, max = 999) => `<label><span>${label}</span><input type="number" inputmode="numeric" data-sim="${name}" min="${name === 'target' ? 1 : 0}" max="${max}" step="1" value="${value}"></label>`;
+const num = (name, label, value, max = 999) => `<label><span>${label}</span><input type="number" inputmode="numeric" data-sim="${name}" min="${name === 'target' || name === 'count' ? 1 : 0}" max="${max}" step="1" value="${value}"></label>`;
 const points = (n) => n > 0 ? '+' + n : String(n);
 const live = s => s.status !== 'completed' && (s.live || s.status === 'live');
+export function remainingPlan({base, gain, count, target, mp, opponents=[]}) {
+  const total = base + gain*count;
+  const needed = Math.max(0,target + (mp ? 0 : 1) - base);
+  const min = 1 + opponents.filter(n=>n>total).length;
+  const max = 1 + opponents.filter(n=>n>=total).length;
+  const average = Math.ceil(needed*100/count)/100;
+  const reach = !needed ? 0 : gain>0 ? Math.ceil(needed/gain) : null;
+  return {total,needed,min,max,average,reach};
+}
+
+function multiGame({state,base,mp,manual,s,rows,chosen,cut,gain,target}) {
+  const fixed = !manual && !mp && Number.isInteger(s.gDone) && Number.isInteger(s.matches);
+  if ((!manual && !live(s)) || (fixed && s.matches<=s.gDone)) return '';
+  const count = fixed ? s.matches-s.gDone : state.count;
+  const rivals = rows.filter(r=>r!==chosen);
+  const opponents = rivals.map(r=>r.pts+(state.extras.get(r.short)||0)).sort((a,b)=>b-a);
+  const line = manual || mp ? target : opponents[cut-1];
+  const plan = remainingPlan({base,gain,count,target:line,mp,opponents});
+  const lines = mp ? [line] : [line,line+5,line+10];
+  const inputs = !mp && !manual ? `<details class="scenario-rivals"${state.expanded?' open':''}><summary>경쟁팀별 추가 점수</summary>
+    <div class="sim-inputs">${rivals.map(r=>`<label><span>${esc(r.short)} · ${r.pts} PT</span><input type="number" inputmode="numeric" min="0" max="999" data-extra="${esc(r.short)}" value="${state.extras.get(r.short)||0}"></label>`).join('')}</div></details>` : '';
+  const rank = plan.min===plan.max ? '#'+plan.min : '#'+plan.min+'–'+plan.max;
+  const message = mp ? plan.reach===0 ? '이미 기준점 도달' : plan.reach && plan.reach<=count ? '기준점 도달' : '기준점 미달'
+    : manual ? plan.total===line?'진출선 동점':plan.total>line?'진출선 초과':'진출선 미달'
+    : plan.max<=cut?'예상 진출권':plan.min<=cut?'진출선 동점':'예상 진출권 밖';
+  return `<section class="scenario"><h2 class="h2">${mp?'매치 포인트 시나리오':'남은 경기 시나리오'}</h2>
+    <p class="sim-note">위 순위와 킬 수를 매 게임 반복한다고 가정합니다.</p>
+    ${fixed?'':num('count','가정할 게임 수',count,30)}
+    ${inputs}
+    <div class="scenario-result" role="status"><div class="plan-total"><span>${base} + ${gain} × ${count}</span><b>${plan.total} PT ${mp||manual?'':rank}</b></div>
+      <strong>${message}</strong>
+      ${mp && plan.reach!=null && plan.reach<=count ? `<p><span>우승 도전 가능</span> · G+${plan.reach+1}</p>` : ''}
+      <div class="plan-row"><span>${mp?'매치 포인트 기준':'예상 진출선'}</span><span>필요 점수</span><span>필요 평균</span></div>
+      ${lines.map(t=>{
+        const p=remainingPlan({base,gain,count,target:t,mp});
+        return `<div class="plan-row"><b>${t}</b><span>+${p.needed}</span><b>${p.average.toFixed(2)} PT</b></div>`;
+      }).join('')}
+    </div><p class="sim-note">${mp?'기준점에 도달한 다음 게임부터 1위로 우승할 수 있습니다.':manual?'진출선 상승 예상치를 한 번 반영합니다.':'경쟁팀의 추가 점수는 남은 경기 합계입니다. 위 한 게임 계산과 별개입니다.'}</p></section>`;
+}
+
 export function simulator(data, q, ctx) {
   const { season } = data;
   const scoring = season.scoring?.game;
@@ -48,9 +88,9 @@ export function simulator(data, q, ctx) {
   const mp = id === 'mp' || !!rule.mp;
   const state = ctx.state;
   const requested = q.get('team');
-  const defaults = { place:Math.min(5,lobby), kills:4, base:34, target:mp ? season.brief?.mp || 50 : 41, rival:0, bonus:0 };
+  const defaults = { place:Math.min(5,lobby), kills:4, base:34, target:mp ? season.brief?.mp || 50 : 41, rival:0, bonus:0, count:2 };
   state.defaults = defaults;
-  if (state.id !== id || state.requested !== requested) Object.assign(state, { id, requested, team:requested, ...defaults });
+  if (state.id !== id || state.requested !== requested) Object.assign(state, { id, requested, team:requested, extras:new Map(), expanded:false, ...defaults });
   const modes = [['manual','직접 입력'],['mp','매치 포인트'],['cp','챔피언십 포인트']];
   const picker = `<label class="sim-select"><span>계산 기준</span><select data-sim="source">
     ${modes.map(([v,n]) => option(v,n,id === v)).join('')}
@@ -100,16 +140,19 @@ export function simulator(data, q, ctx) {
     <p>${base} + ${cp ? state.bonus + ' CP' : '<span>순위 점수</span> ' + pp + ' + <span>킬 점수</span> ' + state.kills * killValue}</p>
     <div><span>${mp ? '매치 포인트 기준' : '비교 기준'}</span><b>${target} (${points(gap)})</b></div>
     <p><b>${message}</b></p></div>`;
+  if (ctx.compact) return `<div class="simulator">${inputs}${score}</div>`;
   const table = cp ? '' : `<h2 class="h2">${mp ? '기준점 도달에 필요한 킬' : '비교 점수를 넘는 데 필요한 킬'}</h2>
     <div class="sim-needs">${[...new Set([1,3,5,10,state.place])].filter(r=>r<=lobby).sort((a,b)=>a-b).map(r =>
       `<button type="button" data-rank="${r}" data-need="${need(r)}"${need(r)>99 ? ' disabled' : ''} class="${r === state.place ? 'selected' : ''}"><span>#${r}</span><b>${need(r)}</b><span>킬</span></button>`).join('')}</div>
     <p class="sim-note">순위 카드를 누르면 해당 순위와 최소 킬 수가 적용됩니다.</p>`;
+  const plan = cp || ctx.compact ? '' : multiGame({state,base,mp,manual,s,rows,chosen,cut,gain:total-base,target});
   const detail = `${status}${remain}${team}
     ${cut ? `<p class="sim-note"><span>기준 순위</span> #${cut} ${esc(rule.up || '')}</p>` : ''}
     ${rival ? `<p class="sim-note"><span>경계 팀</span> · ${esc(rival.short)} (${rival.pts})</p>` : ''}
     <div class="sim-tools">${s ? `<a href="#/schedule/watch?s=${encodeURIComponent(s.id)}&amp;team=${encodeURIComponent(chosen.short)}">LIVE 관전으로 돌아가기</a>` : ''}
       <button type="button" data-reset>입력 초기화</button></div>
     ${inputs}${score}${table}<p class="sim-note">입력한 점수 외에는 고정합니다. 동점 규정과 다른 팀의 결과에 따라 실제 순위는 달라집니다.</p>
+    ${plan}
     ${data.meta?.cfgMine === false ? '<p class="sim-note">지난 시즌 규정 기준입니다.</p>' : ''}`;
   return wrap(ctx.protect(detail,s,cp));
 }
@@ -121,12 +164,22 @@ export function bindSimulator(root, state, render, preview, translate) {
   function refresh() {
     const temp = document.createElement('template');
     temp.innerHTML = preview();
-    for (const selector of ['.sim-output', '.sim-needs']) {
+    for (const selector of ['.sim-output', '.sim-needs', '.scenario-result']) {
       const node = temp.content.querySelector(selector);
       if (!node) continue;
       translate(node);
       panel.querySelector(selector)?.replaceWith(node);
     }
+  }
+  const rivals = panel.querySelector('.scenario-rivals');
+  if (rivals) rivals.ontoggle = () => { state.expanded = rivals.open; };
+  for (const input of panel.querySelectorAll('[data-extra]')) {
+    input.oninput = () => {
+      if (input.value === '' || !input.checkValidity()) return;
+      state.extras.set(input.dataset.extra,Number(input.value));
+      refresh();
+    };
+    input.onchange = () => { input.value = state.extras.get(input.dataset.extra)||0; };
   }
   for (const input of panel.querySelectorAll('[data-sim]')) {
     const name = input.dataset.sim;
@@ -142,6 +195,8 @@ export function bindSimulator(root, state, render, preview, translate) {
         input.value = state[name];
       } else if (name === 'team') {
         state.team = input.value;
+        state.rival = 0;
+        state.extras.clear();
         render();
       } else if (name === 'place') {
         state.place = Number(input.value);
@@ -153,7 +208,11 @@ export function bindSimulator(root, state, render, preview, translate) {
     const button = event.target.closest('button[data-shift],button[data-rank],button[data-reset]');
     if (!button || button.disabled) return;
     const {shift, rank, reset} = button.dataset;
-    if (reset != null) Object.assign(state, state.defaults);
+    if (reset != null) {
+      Object.assign(state, state.defaults);
+      state.extras.clear();
+      for (const el of panel.querySelectorAll('[data-extra]')) el.value = 0;
+    }
     else if (rank) {
       state.place = Number(rank);
       state.kills = Number(button.dataset.need);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nearbyRows, watchStats, watchView, onAir } from '../site/assets/modules/watch.js';
+import { rankHistory, nearbyRows, watchStats, watchView, onAir } from '../site/assets/modules/watch.js';
 import { simulator } from '../site/assets/modules/simulator.js';
 
 const season = {brief:{mp:50},scoring:{game:[[1,12]]},brackets:{championship:{stages:[{name:'Elimination Round 1',cut:2}]}}};
@@ -87,4 +87,44 @@ test('waiting, stale worker and slow polls are distinguished per series',()=>{
   assert.equal(scoreSignal({liveAt:1},90001,30000).delayed,true);
   assert.equal(scoreSignal({liveAt:500,liveStale:true},600).delayed,true);
   assert.equal(scoreSignal({liveAt:NaN},600).at,null);
+});
+
+const logs = {
+  A:[[1,[20,8,1]],[2,[30,18,1]]],
+  B:[[1,[12,5,3]],[2,[29,20,2]]],
+  C:[[1,[24,15,2]],[2,[10,3,3]]],
+};
+const historyView = (s, games) => watchView({season,series:[s]},new URLSearchParams('team=B'),
+  {...ctx,games:(_,short)=>games[short] || []});
+
+test('history compares consecutive complete games and highlights both cutoff crossings',()=>{
+  const html = historyView({...game,gDone:2},logs);
+  assert.match(html,/G1 #3, G2 #2/);
+  assert.match(html,/진출권 진입/);
+  assert.match(html,/진출권 이탈/);
+  assert.match(html,/최대 하락<\/span> <b>C<\/b>/);
+  assert.doesNotMatch(historyView({...game,gDone:2,mp:true},logs),/진출권 진입|진출권 이탈/);
+});
+
+test('missing, nonconsecutive or unsynchronized games do not create a trend',()=>{
+  assert.doesNotMatch(historyView(game,logs),/class="trend"/);
+  const s = {...game,gDone:2};
+  for (const B of [[],[logs.B[0]],[logs.B[0],[3,[29,20,2]]],[logs.B[0],[2,[28,19,2]]]]) {
+    assert.doesNotMatch(historyView(s,{...logs,B}),/class="trend"/);
+  }
+});
+
+test('unresolved prior ties have no invented movement and official final ranks prevail',()=>{
+  const tied = {...logs,B:[[1,[20,8,1]],[2,[21,12,2]]]};
+  const history = rankHistory(game.results,sh=>tied[sh],2);
+  assert.equal(history[0].get('B'),undefined);
+  assert.equal(history[1].get('B'),2);
+  assert.doesNotMatch(historyView({...game,gDone:2},tied),/최대 상승/);
+});
+
+test('live standings changes are labelled separately from game comparisons',()=>{
+  const s = {...game,results:game.results.map((r,i)=>({...r,rankChange:[0,1,-1][i]}))};
+  assert.match(draw(s),/직전 순위 변동 기준/);
+  assert.doesNotMatch(draw({...s,status:'completed'}),/직전 순위 변동 기준/);
+  assert.doesNotMatch(draw({...s,results:s.results.slice(0,2)}),/직전 순위 변동 기준/);
 });

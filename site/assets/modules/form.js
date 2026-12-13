@@ -39,7 +39,7 @@ export function summarize(records) {
   };
 }
 
-export function formView(data, team, query, protect) {
+export function formView(data, team, query, protect, power) {
   const all = teamSeries(data, team);
   if (!all.length) return '';
   const categories = [['all','전체'],['pl','프로리그'],['intl','국제전'],['lcq','LCQ']]
@@ -80,6 +80,7 @@ export function formView(data, team, query, protect) {
     <div class="tf-legend"><span>과거 → 최근</span><span class="tf-pp">순위 점수</span><span class="tf-kp">킬 점수</span></div>
     <p class="tf-source"><span>분석 표본</span> · ${sample.length}<span>시리즈</span> / ${stat.games}<span>게임</span>
       ${stat.killShare === null ? '' : ` · <span>킬 점수 비중</span> ${stat.killShare}%`}</p>
+    ${power?.(team,sample)||''}
     <details><summary>시리즈별 점수 내역</summary><div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>경기</th><th class="r">게임</th><th class="r">#</th>${PTS_TH}</tr></thead>
       <tbody>${info}</tbody></table></div></details>

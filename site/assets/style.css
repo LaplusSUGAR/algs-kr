@@ -2565,3 +2565,75 @@ table.rl tr.rl-day th { text-align: left; padding: 14px 2px 6px; font: 800 12px/
 .score-signal { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; font-size:13px; font-variant-numeric:tabular-nums; color:var(--steel); margin:10px 0; }
 .score-signal.delayed { border-left:3px solid var(--ring); padding:8px; background:var(--ring-soft); color:var(--ink); font-weight:700; }
 .score-signal a { text-decoration:underline; }
+
+/* LIVE 관전 · 누적 순위 */
+.trend { background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:14px; margin:16px 0; }
+.trend-head,.trend-leaders { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+.trend-head { font-size:16px; }
+.trend small,.trend-leaders { font-size:13px; color:var(--steel); }
+.trend-scroll { overflow-x:auto; margin:8px 0; }
+.trend svg { display:block; width:100%; max-width:430px; max-height:145px; margin:auto; font:12px system-ui; text-anchor:middle; fill:currentColor; }
+.trend-leaders:not(:empty) { margin-top:10px; border-top:1px solid var(--rule); padding-top:10px; }
+.trend-leaders b { color:var(--ink); }
+.trend .rank-change,.arena-table .rank-change { font-weight:750; display:inline-block; font-size:13px; margin-left:4px; }
+.arena-table small.rank-change { display:block; margin:0; font-size:11px; }
+@media (prefers-reduced-motion:no-preference) {
+  .trend-head .rank-change { animation:trend-shift .32s ease-out; }
+  .trend-head .down { --shift:-6px; }
+  @keyframes trend-shift { from { transform:translateY(var(--shift,6px)); opacity:.35; } }
+}
+
+/* 경기 분석과 전력 지표 */
+.report-panel,.scenario-result,.desk-calc,.desk-menu { background:var(--card); border:1px solid var(--rule); border-radius:14px; padding:16px; }
+.report-panel,.power-panel,.scenario { font-variant-numeric:tabular-nums; }
+.report-panel .tbl,.power-panel .tbl { min-width:100%; font-size:13px; }
+.report-panel .tbl :is(th,td),.power-panel .tbl :is(th,td) { padding:8px 5px; text-align:right; }
+.report-panel .tbl :is(th,td):first-child,.power-panel .tbl :is(th,td):first-child { text-align:left; }
+.sum-bars { display:flex; gap:8px; align-items:flex-end; overflow-x:auto; padding:12px 0 18px; }
+.sum-bars>div { flex:1 0 30px; text-align:center; font-size:14px; }
+.sum-bars i { display:block; margin:5px auto; width:68%; max-width:40px; background:var(--ring); border-radius:4px 4px 0 0; }
+.report-split,.plan-total,.power-grid>div>div { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; font-size:14px; }
+.share-track { height:8px; background:var(--steel); border-radius:8px; margin:8px 0 16px; overflow:hidden; }
+.share-track i { float:right; height:100%; background:var(--ring); }
+.report-pair,.power-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.report-pair>div { border:1px solid var(--rule); border-radius:10px; padding:10px; font-size:13px; }
+.report-pair b { display:block; font-size:22px; }
+.power-panel { padding:14px 0; border-top:1px solid var(--rule); }
+.power-grid { align-items:center; margin:14px 0; }
+.power-grid svg { width:100%; max-width:285px; margin:auto; fill:currentColor; text-anchor:middle; font:700 13px system-ui; }
+.power-grid>div>div { border-bottom:1px solid var(--rule); padding:6px 0; }
+.power-load,.desk-feeds :is(button,a),.desk-toggle,.desk-video button { cursor:pointer; font-size:14px; font-weight:700; border:1px solid var(--rule); border-radius:9px; padding:10px 12px; color:var(--ink); background:var(--card); }
+.power-load { margin:12px 0; width:100%; }
+.scenario { margin:26px 0; }
+.scenario>label { display:grid; gap:6px; max-width:210px; }
+.scenario summary,.power-panel summary { cursor:pointer; font-weight:700; }
+.scenario-rivals { margin:14px 0; }
+.scenario-result { margin-top:14px; }
+.plan-total { margin-bottom:8px; }
+.plan-total b { font-size:22px; }
+.plan-row { display:grid; grid-template-columns:1fr 1fr 1.15fr; gap:6px; border-top:1px solid var(--rule); text-align:right; font-size:14px; padding:9px 0; }
+.plan-row> :first-child { text-align:left; }
+.scenario-result>strong { display:block; color:var(--ring); margin-bottom:14px; }
+.desk-toggle { display:block; text-align:center; margin-bottom:14px; }
+.watch-layout { display:grid; gap:18px; max-width:1440px; margin:16px auto; align-items:start; }
+.watch-layout>* { min-width:0; }
+.watch-layout .arena { width:100%; margin:0 auto; }
+.desk-left { display:grid; gap:12px; grid-template-columns:minmax(0,1fr); }
+.desk-feeds { display:flex; flex-wrap:wrap; gap:6px; }
+.desk-feeds button[aria-pressed=true],.desk-toggle { background:var(--ink); color:var(--card); }
+.desk-video:empty { display:none; }
+.desk-video>div { overflow:hidden; background:#13171e; color:white; border-radius:12px; margin-bottom:8px; }
+.desk-video>div>div { display:flex; justify-content:space-between; align-items:center; padding:6px 10px; }
+.desk-video button { padding:5px 10px; }
+.desk-video iframe { display:block; width:100%; aspect-ratio:16/9; border:0; }
+.desk-left .h2 { margin:0 0 10px; }
+.desk-calc .simulator,.desk-menu p { margin-bottom:0; }
+@media(min-width:900px) {
+ .watch-layout { grid-template-columns:minmax(0,1.38fr) minmax(360px,1fr); }
+ .desk-left { position:sticky; top:90px; max-height:calc(100dvh - 120px); overflow:auto; }
+}
+@media(max-width:520px) {
+ .power-grid { grid-template-columns:1fr; }
+ .power-grid svg { max-width:210px; }
+ .report-panel,.scenario-result,.desk-calc { padding:12px; }
+}
