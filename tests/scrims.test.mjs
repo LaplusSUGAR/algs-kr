@@ -57,3 +57,22 @@ test('시즌과 출처가 일치하는 결과만 표시하고 취소된 미래 �
   assert.equal(check().length, 0);
   assert.equal(mergeSchedule(prev, 'year-7', [], feed.checked).rows.length, 0);
 });
+
+test('운영자 확인 편성은 명단·대기 명단·그래픽만 싣고 결과는 쓰지 않는다', () => {
+  const rows = scheduleRows(fixture('2026-12-14T16:00:00Z'));
+  const id = rows[0].id, season = 'year-6';
+  const feed = mergeSchedule(null, season, rows, '2026-12-14T00:00:00Z');
+  const match = { source: 'operator', participants: ['E36', 'TL'], waitlist: ['GG'], image: 'scrims/a.png',
+    results: [{ short: 'E36', rank: 1, points: 45 }] };
+  const [r] = scrimData(feed, { season, matches: { [id]: match } }, season).rows;
+  assert.equal(r.operator, true);
+  assert.deepEqual(r.participants, ['E36', 'TL']);
+  assert.deepEqual(r.waitlist, ['GG']);
+  assert.equal(r.image, 'scrims/a.png');
+  assert.equal(r.results, undefined);
+  assert.equal(r.evidence, undefined);
+  match.image = 'https://evil.example/x.png';
+  assert.equal(scrimData(feed, { season, matches: { [id]: match } }, season).rows[0].image, undefined);
+  match.source = 'someone';
+  assert.equal(scrimData(feed, { season, matches: { [id]: match } }, season).rows[0].participants, undefined);
+});

@@ -1,0 +1,17 @@
+{
+  "season": "year-6",
+  "matches": {
+    "059a2d48": {
+      "source": "operator",
+      "image": "scrims/2026-12-15-blocks.png",
+      "participants": ["5S", "ALT", "AURA", "CRT", "DINO", "FFUN", "FLCN", "GEN", "LEGA", "PV", "PXX", "RRQ", "S8UL", "SLG", "SR", "STAL", "TL", "UNL", "WAR", "VSN"],
+      "waitlist": ["ALL", "WOL", "GG", "VKG", "DCG"]
+    },
+    "1f96f3c7": {
+      "source": "operator",
+      "image": "scrims/2026-12-15-blocks.png",
+      "participants": ["5S", "ALL", "CPR", "CRT", "DLS", "FFS", "FFUN", "FLCN", "GG", "NFX", "PV", "S8UL", "SEN", "SR", "STAL", "TL", "TLNP", "VKG", "WAR", "ZETA"],
+      "waitlist": ["CRT", "LEGA", "GEN", "AURA", "RRQ", "SLG"]
+    }
+  }
+}

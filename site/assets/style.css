@@ -2421,6 +2421,11 @@ table.rl tr.rl-day th { text-align: left; padding: 14px 2px 6px; font: 800 12px/
 .sc-results :is(td,th):last-child { text-align:right; }
 .sc-foot a,.sc-card>a { text-decoration:underline; text-underline-offset:3px; display:inline-block; padding:8px 0; }
 .sc-foot a+a { margin-left:10px; }
+.sc-wait { margin-top:12px; padding-top:10px; border-top:1px dashed var(--rule); }
+.sc-wait>span { display:block; margin-bottom:8px; color:var(--brass); font-size:13px; font-weight:800; }
+.sc-wn { display:inline-flex; align-items:center; gap:5px; }
+.sc-wn i { font-style:normal; font-size:11px; font-weight:800; min-width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; border-radius:4px; background:var(--brass); color:#0B0F15; }
+.sc-card>a+a { margin-left:10px; }
 
 /* 이적시장 */
 .market .mk-controls { display:grid; gap:12px; margin:18px 0; }

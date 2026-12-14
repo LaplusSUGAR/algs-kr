@@ -3,7 +3,7 @@ import { esc, dayKey, dayLabel, hhmm, dateTime } from './format.js';
 const matches = {
   'Winner Round': '승자조', 'Winners Round': '승자조', 'Elim Round': '패자조', 'Match Point': '매치 포인트',
 };
-const external = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+const external = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>${label}</span> ↗</a>`;
 
 export function scrimsView(feed, q, { teams, favorites, teamLink, spoil, now = Date.now() }) {
   const tab = q.get('show');
@@ -36,7 +36,9 @@ export function scrimsView(feed, q, { teams, favorites, teamLink, spoil, now = D
       ${row.start ? `<span><b>${hhmm(row.start)}</b> KST · <span>잠정</span></span>` : '<span class="sc-tbd">시각 미정</span>'}</div>
       <h3>${esc(title)}</h3>
       ${result || (lineup.length ? `<div class="sc-players">${[...lineup].sort((a,b) => Number(fav(b)) - Number(fav(a)) || Number(kr(b)) - Number(kr(a))).map(tagged).join('')}</div>` : '<p class="sc-note">참가 명단 미확인</p>')}
-      ${row.evidence ? external(row.evidence, '근거 보기') : ''}
+      ${!result && row.waitlist?.length ? `<div class="sc-wait"><span>대기 명단</span><div class="sc-players">${row.waitlist.map((n, i) => `<span class="sc-wn"><i>${i + 1}</i>${tagged(n)}</span>`).join('')}</div></div>` : ''}
+      ${row.evidence ? external(row.evidence, '근거 보기') : row.operator ? '<p class="sc-note">운영자 확인 편성</p>' : ''}
+      ${row.image ? external(row.image, '편성 그래픽') : ''}
     </article>`;
   };
   const stale = feed && now - Date.parse(feed.checked) > 24 * 3600000;
