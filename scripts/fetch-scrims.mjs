@@ -41,22 +41,30 @@ export function mergeSchedule(prev, season, rows, checked) {
   return { season, checked, rows: [...rows, ...past] };
 }
 
-// 참가·결과 확인 자료는 같은 시즌, 같은 경기와 HTTPS 근거가 있을 때만 사용한다.
+// 참가·결과 확인 자료는 같은 시즌, 같은 경기와 근거가 있을 때만 사용한다.
+// 근거: HTTPS 주소, 또는 운영자가 직접 받은 편성(source: "operator", 결과에는 쓰지 않음).
 export function scrimData(feed, verified, season) {
   if (!feed || feed.season !== season) return null;
   const rows = feed.rows.map(row => {
     const extra = verified?.season === season && verified.matches?.[row.id];
-    if (!extra || !/^https:\/\/[^/\s]+\//i.test(extra.source)) return row;
+    const operator = extra?.source === 'operator';
+    if (!extra || (!operator && !/^https:\/\/[^/\s]+\//i.test(extra.source))) return row;
     const validTeams = names => Array.isArray(names) && names.length > 0 &&
       names.every(n => typeof n === 'string' && n.trim()) && new Set(names).size === names.length;
     const participants = validTeams(extra.participants) ? extra.participants : [];
+    const lineup = {
+      ...(validTeams(extra.waitlist) ? { waitlist: extra.waitlist } : {}),
+      // 편성 그래픽: site/ 안의 상대 경로(scrims/…png)만
+      ...(typeof extra.image === 'string' && /^scrims\/[\w.-]+\.(png|webp)$/.test(extra.image) ? { image: extra.image } : {}),
+    };
+    if (operator) return participants.length ? { ...row, operator: true, participants, ...lineup } : row;
     const scores = extra.results;
     const valid = Array.isArray(scores) && validTeams(scores.map(r => r?.short)) &&
       scores.every(r => Number.isInteger(r.points) && r.points >= 0 &&
         Number.isInteger(r.rank) && r.rank > 0 && (!participants.length || participants.includes(r.short))) &&
       new Set(scores.map(r => r.rank)).size === scores.length;
     const results = valid ? scores.map(({ short, rank, points }) => ({ short, rank, points })).sort((a,b) => a.rank - b.rank) : [];
-    return { ...row, evidence: extra.source, participants: participants.length ? participants : results.map(r => r.short), results };
+    return { ...row, evidence: extra.source, participants: participants.length ? participants : results.map(r => r.short), results, ...lineup };
   });
   const today = seoul.format(new Date(feed.checked));
   return { source, checked: feed.checked, rows: rows.filter(r => !r.day || r.day >= today || r.results?.length) };
