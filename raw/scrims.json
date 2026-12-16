@@ -1,15 +1,7 @@
 {
   "season": "year-6",
-  "checked": "2026-12-16T10:47:41.282Z",
+  "checked": "2026-12-16T16:49:19.088Z",
   "rows": [
-    {
-      "id": "6f7d608a",
-      "region": "INTERNATIONAL",
-      "matchup": "BvC (+AvD)",
-      "day": "2026-12-17",
-      "start": null,
-      "status": "time-conflict"
-    },
     {
       "id": "bb14574d",
       "region": "INTERNATIONAL",
