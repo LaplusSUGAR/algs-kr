@@ -4,6 +4,7 @@
 
 | 시각 (KST) | 종류 | 지역 | 팀 | 빠진 선수 | 들어온 선수 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 21:20 | 팀 명단 이탈 (Liquipedia) | APAC South | VOID (Void Esports OCE) | yukoi, Middoh (2026-12-16) |  |
 | 2026-12-14 20:42 | 팀 명단 이탈 (Liquipedia) | APAC North | NE (noEND) | Gsnkryu, tap, AyanaMeMy (2026-12-14) |  |
 | 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | Americas | DKF (Geekay Esports) | Jxmo (2026-10-21) |  |
 | 2026-12-12 21:45 | 팀 명단 이탈 (Liquipedia) | Americas | DKF (Geekay Esports) | DROPPED, knoqd (2026-09-21) |  |

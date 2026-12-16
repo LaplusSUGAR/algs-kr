@@ -1,5 +1,20 @@
 [
  {
+  "at": "2026-12-16T12:20:52.211Z",
+  "team": "VOID",
+  "page": "Void Esports OCE",
+  "out": [
+   "yukoi",
+   "Middoh"
+  ],
+  "in": [],
+  "date": "2026-12-16",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "Void Esports OCE",
+  "region": "apac-s"
+ },
+ {
   "at": "2026-12-14T11:42:56.801Z",
   "team": "NE",
   "page": "NoEND",
