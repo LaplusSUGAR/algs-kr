@@ -1,15 +1,7 @@
 {
   "season": "year-6",
-  "checked": "2026-12-17T16:58:46.050Z",
+  "checked": "2026-12-17T23:02:00.041Z",
   "rows": [
-    {
-      "id": "61841666",
-      "region": "INTERNATIONAL",
-      "matchup": "Elim Round",
-      "day": "2026-12-18",
-      "start": null,
-      "status": "time-conflict"
-    },
     {
       "id": "beb3c139",
       "region": "INTERNATIONAL",
