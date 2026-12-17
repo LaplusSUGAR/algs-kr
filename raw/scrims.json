@@ -1,15 +1,7 @@
 {
   "season": "year-6",
-  "checked": "2026-12-17T10:57:56.612Z",
+  "checked": "2026-12-17T16:58:46.050Z",
   "rows": [
-    {
-      "id": "d79e2b45",
-      "region": "INTERNATIONAL",
-      "matchup": "Winner Round",
-      "day": "2026-12-18",
-      "start": null,
-      "status": "time-conflict"
-    },
     {
       "id": "61841666",
       "region": "INTERNATIONAL",
