@@ -51,8 +51,14 @@ export function scrimData(feed, verified, season) {
     if (!extra || (!operator && !/^https:\/\/[^/\s]+\//i.test(extra.source))) return row;
     const validTeams = names => Array.isArray(names) && names.length > 0 &&
       names.every(n => typeof n === 'string' && n.trim()) && new Set(names).size === names.length;
-    const participants = validTeams(extra.participants) ? extra.participants : [];
+    // 로비가 여럿이면(lobbies: [{ name, participants, cancelRisk }]) 참가 명단은 로비 명단을 합친 것
+    const lobbies = Array.isArray(extra.lobbies) && extra.lobbies.length &&
+      extra.lobbies.every(l => typeof l?.name === 'string' && /^[\w ]{1,12}$/.test(l.name) && validTeams(l.participants)) &&
+      validTeams(extra.lobbies.flatMap(l => l.participants))
+      ? extra.lobbies.map(l => ({ name: l.name, participants: l.participants, ...(l.cancelRisk === true ? { cancelRisk: true } : {}) })) : null;
+    const participants = lobbies ? lobbies.flatMap(l => l.participants) : validTeams(extra.participants) ? extra.participants : [];
     const lineup = {
+      ...(lobbies ? { lobbies } : {}),
       ...(validTeams(extra.waitlist) ? { waitlist: extra.waitlist } : {}),
       // 편성 그래픽: site/ 안의 상대 경로(scrims/…png)만
       ...(typeof extra.image === 'string' && /^scrims\/[\w.-]+\.(png|webp)$/.test(extra.image) ? { image: extra.image } : {}),

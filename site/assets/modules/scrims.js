@@ -25,6 +25,7 @@ export function scrimsView(feed, q, { teams, favorites, teamLink, spoil, now = D
   const dates = [...groups.keys()].sort((a,b) => !a ? 1 : !b ? -1 : (mode === 'scores' ? -1 : 1) * a.localeCompare(b));
   const chips = [['all', '전체 일정'], ['kr', '한국 관련'], ['fav', '응원 팀'], ['scores', '확인된 결과']]
     .map(([k, label]) => `<a aria-current="${mode === k}" href="#/schedule/scrims${k === 'all' ? '' : '?show=' + k}">${label}</a>`).join('');
+  const players = list => [...list].sort((a,b) => Number(fav(b)) - Number(fav(a)) || Number(kr(b)) - Number(kr(a))).map(tagged).join('');
   const card = row => {
     const lineup = row.participants || [];
     const title = Object.hasOwn(matches, row.matchup) ? matches[row.matchup] : row.matchup.replace(/([A-D])v([A-D])/g, '$1 vs $2');
@@ -35,7 +36,9 @@ export function scrimsView(feed, q, { teams, favorites, teamLink, spoil, now = D
       <div class="sc-line"><span>${row.region === 'INTERNATIONAL' ? '국제 스크림' : esc(row.region)}</span>
       ${row.start ? `<span><b>${hhmm(row.start)}</b> KST · <span>잠정</span></span>` : '<span class="sc-tbd">시각 미정</span>'}</div>
       <h3>${esc(title)}</h3>
-      ${result || (lineup.length ? `<div class="sc-players">${[...lineup].sort((a,b) => Number(fav(b)) - Number(fav(a)) || Number(kr(b)) - Number(kr(a))).map(tagged).join('')}</div>` : '<p class="sc-note">참가 명단 미확인</p>')}
+      ${result || (row.lobbies?.length ? row.lobbies.map(l => `<div class="sc-lobby"><div class="sc-lh"><b>LOBBY ${esc(l.name)}</b><span>${l.participants.length}팀</span>${l.cancelRisk ? '<span class="sc-risk">취소 가능성</span>' : ''}</div>
+        <div class="sc-players">${players(l.participants)}</div></div>`).join('')
+        : lineup.length ? `<div class="sc-players">${players(lineup)}</div>` : '<p class="sc-note">참가 명단 미확인</p>')}
       ${!result && row.waitlist?.length ? `<div class="sc-wait"><span>대기 명단</span><div class="sc-players">${row.waitlist.map((n, i) => `<span class="sc-wn"><i>${i + 1}</i>${tagged(n)}</span>`).join('')}</div></div>` : ''}
       ${row.evidence ? external(row.evidence, '근거 보기') : row.operator ? '<p class="sc-note">운영자 확인 편성</p>' : ''}
       ${row.image ? external(row.image, '편성 그래픽') : ''}

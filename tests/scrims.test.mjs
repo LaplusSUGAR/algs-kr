@@ -76,3 +76,15 @@ test('운영자 확인 편성은 명단·대기 명단·그래픽만 싣고 결�
   match.source = 'someone';
   assert.equal(scrimData(feed, { season, matches: { [id]: match } }, season).rows[0].participants, undefined);
 });
+
+test('운영자 편성의 로비 여럿은 로비별 명단과 취소 가능성을 싣는다', () => {
+  const rows = scheduleRows(fixture('2026-12-14T16:00:00Z'));
+  const id = rows[0].id, season = 'year-6';
+  const feed = mergeSchedule(null, season, rows, '2026-12-14T00:00:00Z');
+  const match = { source: 'operator', lobbies: [{ name: 'A', participants: ['E36', 'TL'] }, { name: 'B', participants: ['GG'], cancelRisk: true }] };
+  const [r] = scrimData(feed, { season, matches: { [id]: match } }, season).rows;
+  assert.deepEqual(r.participants, ['E36', 'TL', 'GG']);
+  assert.deepEqual(r.lobbies, [{ name: 'A', participants: ['E36', 'TL'] }, { name: 'B', participants: ['GG'], cancelRisk: true }]);
+  match.lobbies[1].participants = ['TL'];
+  assert.equal(scrimData(feed, { season, matches: { [id]: match } }, season).rows[0].lobbies, undefined);
+});
