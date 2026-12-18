@@ -85,6 +85,9 @@ test('운영자 편성의 로비 여럿은 로비별 명단과 취소 가능성�
   const [r] = scrimData(feed, { season, matches: { [id]: match } }, season).rows;
   assert.deepEqual(r.participants, ['E36', 'TL', 'GG']);
   assert.deepEqual(r.lobbies, [{ name: 'A', participants: ['E36', 'TL'] }, { name: 'B', participants: ['GG'], cancelRisk: true }]);
+  match.lobbies[1].canceled = true;
+  assert.deepEqual(scrimData(feed, { season, matches: { [id]: match } }, season).rows[0].lobbies[1], { name: 'B', participants: ['GG'], canceled: true });
+  assert.deepEqual(scrimData(feed, { season, matches: { [id]: match } }, season).rows[0].participants, ['E36', 'TL']);
   match.lobbies[1].participants = ['TL'];
   assert.equal(scrimData(feed, { season, matches: { [id]: match } }, season).rows[0].lobbies, undefined);
 });

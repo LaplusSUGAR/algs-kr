@@ -36,7 +36,7 @@ export function scrimsView(feed, q, { teams, favorites, teamLink, spoil, now = D
       <div class="sc-line"><span>${row.region === 'INTERNATIONAL' ? '국제 스크림' : esc(row.region)}</span>
       ${row.start ? `<span><b>${hhmm(row.start)}</b> KST · <span>잠정</span></span>` : '<span class="sc-tbd">시각 미정</span>'}</div>
       <h3>${esc(title)}</h3>
-      ${result || (row.lobbies?.length ? row.lobbies.map(l => `<div class="sc-lobby"><div class="sc-lh"><b>LOBBY ${esc(l.name)}</b><span>${l.participants.length}팀</span>${l.cancelRisk ? '<span class="sc-risk">취소 가능성</span>' : ''}</div>
+      ${result || (row.lobbies?.length ? row.lobbies.map(l => `<div class="sc-lobby${l.canceled ? ' off' : ''}"><div class="sc-lh"><b>LOBBY ${esc(l.name)}</b><span>${l.participants.length}팀</span>${l.canceled ? '<span class="sc-risk off">취소</span>' : l.cancelRisk ? '<span class="sc-risk">취소 가능성</span>' : ''}</div>
         <div class="sc-players">${players(l.participants)}</div></div>`).join('')
         : lineup.length ? `<div class="sc-players">${players(lineup)}</div>` : '<p class="sc-note">참가 명단 미확인</p>')}
       ${!result && row.waitlist?.length ? `<div class="sc-wait"><span>대기 명단</span><div class="sc-players">${row.waitlist.map((n, i) => `<span class="sc-wn"><i>${i + 1}</i>${tagged(n)}</span>`).join('')}</div></div>` : ''}
