@@ -12,6 +12,21 @@
       "image": "scrims/2026-12-15-blocks.png",
       "participants": ["5S", "ALL", "CPR", "CRT", "DLS", "FFS", "FFUN", "FLCN", "GG", "NFX", "PV", "S8UL", "SEN", "SR", "STAL", "TL", "TLNP", "VKG", "WAR", "ZETA"],
       "waitlist": ["CRT", "LEGA", "GEN", "AURA", "RRQ", "SLG"]
+    },
+    "beb3c139": {
+      "source": "operator",
+      "image": "scrims/2026-12-19-match-point.png",
+      "lobbies": [
+        {
+          "name": "A",
+          "participants": ["5S", "ALL", "AURA", "CRT", "DINO", "DLS", "FFS", "FLCN", "GK", "LEGA", "NFX", "NIP", "PV", "S8UL", "SR", "TL", "TLNP", "TOP", "UNL", "VSN"]
+        },
+        {
+          "name": "B",
+          "participants": ["ALT", "CPR", "DCG", "FFUN", "GEN", "GG", "NRG", "PXX", "RC", "RRQ", "SEN", "SLG", "STAL", "VKG", "WAR", "WGR"],
+          "cancelRisk": true
+        }
+      ]
     }
   }
 }
