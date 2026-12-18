@@ -24,7 +24,7 @@
         {
           "name": "B",
           "participants": ["ALT", "CPR", "DCG", "FFUN", "GEN", "GG", "NRG", "PXX", "RC", "RRQ", "SEN", "SLG", "STAL", "VKG", "WAR", "WGR"],
-          "cancelRisk": true
+          "canceled": true
         }
       ]
     }

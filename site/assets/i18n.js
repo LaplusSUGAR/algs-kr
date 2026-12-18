@@ -267,6 +267,7 @@
     ["대기 명단","ウェイトリスト","Waitlist"],
     ["운영자 확인 편성","運営者確認の編成","Lineup confirmed by site admin"],
     ["취소 가능성","中止の可能性","May be canceled"],
+    ["취소","中止","Canceled"],
     ["편성 그래픽","編成画像","Lineup graphic"],
     ["출처가 확인된 결과가 아직 없습니다.","確認済みの結果はまだありません。","No verified results yet."],
     ["팀 탭에서 응원 팀을 먼저 선택해 주세요.","チームタブで応援チームを選んでください。","Choose a favorite in Teams first."],
