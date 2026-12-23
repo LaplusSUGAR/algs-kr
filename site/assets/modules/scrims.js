@@ -48,7 +48,7 @@ export function scrimsView(feed, q, { teams, favorites, teamLink, spoil, now = D
   const empty = mode === 'scores' ? '출처가 확인된 결과가 아직 없습니다.' :
     mode === 'fav' && !favorites.length ? '팀 탭에서 응원 팀을 먼저 선택해 주세요.' :
     mode === 'kr' || mode === 'fav' ? '참가가 확인된 경기가 없습니다. 명단 미확인은 불참을 뜻하지 않습니다.' : '등록된 스크림 일정이 없습니다.';
-  return `<div class="sc-center"><h1 class="title">스크림</h1>
+  return `<h1 class="title">스크림</h1><div class="sc-center">
     <p class="lead">연습 경기입니다. 공식 순위와 포인트에는 반영되지 않습니다.</p>
     <div class="sch-chips" role="group" aria-label="경기 필터">${chips}</div>
     ${stale ? '<p class="sc-alert">마지막 확인 후 하루가 지났습니다. 최신 일정은 출처에서 확인하세요.</p>' : ''}
