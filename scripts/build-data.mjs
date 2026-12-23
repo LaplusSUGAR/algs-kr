@@ -33,11 +33,16 @@ function stampAssets() {
     imports[url] = url + '?v=' + hash(fs.readFileSync(path.join(modules, name), 'utf8'));
   }
   const importMap = `<script type="importmap">${JSON.stringify({ imports })}</script>`;
-  html = html.replace(/(?:<script type="importmap">.*?<\/script>\s*)?(?=<script type="module" src="assets\/app\.js)/, importMap + '\n  ');
+  // 하위 모듈을 app.js 와 함께 바로 받기 시작한다(없으면 app.js 를 다 받은 뒤에야 받기 시작해 휴대폰 첫 화면이 늦다).
+  const preload = Object.values(imports).map((u) => `<link rel="modulepreload" href="${u.slice(2)}">`).join('');
+  html = html.replace(/(?:<script type="importmap">.*?<\/script>\s*)?(?:<link rel="modulepreload"[^\n]*\s*)?(?=<script type="module" src="assets\/app\.js)/, importMap + '\n  ' + preload + '\n  ');
   for (const rel of ['assets/style.css', 'assets/app.js', 'assets/config.js', 'assets/i18n.js']) {
     const h = hash(fs.readFileSync(path.join(ROOT, 'site', rel), 'utf8'));
     html = html.replace(new RegExp(`${rel.replace('.', '\\.')}(\\?v=\\w+)?"`), `${rel}?v=${h}"`);
   }
+  // 번역 사전은 i18n.js 가 data-dict 주소로 받고, 머리 스크립트가 같은 주소를 미리 받는다(두 곳 모두)
+  const dictV = hash(fs.readFileSync(path.join(ROOT, 'site/assets/i18n-dict.js'), 'utf8'));
+  html = html.replace(/assets\/i18n-dict\.js(\?v=\w+)?(?=['"])/g, `assets/i18n-dict.js?v=${dictV}`);
   if (html !== before) { fs.writeFileSync(idx, html); console.log('[build] index.html 자산 버전 갱신'); }
 }
 stampAssets();

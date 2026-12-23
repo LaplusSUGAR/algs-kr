@@ -40,6 +40,8 @@ const app = document.getElementById('app');
 
 // 언어 (assets/i18n.js): 화면은 한국어로 그리고, 다른 언어면 그린 뒤 문구를 바꾼다
 const I = window.I18N || { lang: 'ko', info: { tz: 'KST' }, t: (x) => x, tree() {}, chrome() {}, setLang() {} };
+// 한국어가 아니면 번역 사전(assets/i18n-dict.js)을 다 받은 뒤 그린다
+if (I.ready) await I.ready;
 const TZL = I.info.tz;
 const opt = { spoiler: store.get('spoiler', false), krOnly: store.get('krOnly', false), mode: store.get('mode', 'kr'), fav: store.get('fav', []), main: store.get('main', null) };
 
@@ -1120,7 +1122,6 @@ function krStageInfo(short) {
   if (last.status === 'live') return { text: `${last.ko} 진행 중${r ? ` (현재 ${r.pos}위, ${ptsLine(r.pts, r.kills)})` : ''}`, next: last.s };
   return { text: `${last.ko} ${last.src === 'projected' ? '진출 예정' : '출전'}, ${stageState(last)}`, next: last.s };
 }
-const krStage = (short) => krStageInfo(short).text;
 function focusTeams(lineup) {
   return krIn(lineup).sort((a, b) => (team(b)?.id === mainId()) - (team(a)?.id === mainId()));
 }
@@ -3327,8 +3328,6 @@ const streamRow = (p) => `<div class="pl-row"><span class="nm"><span class="krdo
 // ST = { at, ok, live: [...], videos: [...] } | null(아직 못 받음). 60초마다 다시 받는다(화면이 보일 때만)
 let ST = null, stSig = '', stOSig = '';
 const vidSeen0 = store.get('vidSeen', null); // 이번 방문 전에 방송 탭을 마지막으로 본 시각 (새 영상 표시 기준)
-// 내가 별표(응원)한 팀인지 (보기 모드와 상관없이)
-const starred = (short) => { const t = team(short); return !!t && opt.fav.includes(t.id); };
 // 해외 선수 방송(l.intl: 전 팀 선수의 Twitch)은 별표한 팀·관심 팀 선수만 카드로 보여 준다. 나머지는 방송 탭 아래 목록과 팀·선수 화면의 LIVE 표시로
 // 스트리머·전 프로가 Apex가 아닌 게임을 방송 중인가 (방송 탭에는 게임 이름과 함께 보이고, 홈에는 올리지 않는다)
 // 대전제: 선수·코치·스트리머의 방송은 Apex를 하고 있을 때만 '방송 중'으로 친다.
