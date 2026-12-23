@@ -69,7 +69,8 @@ async function openTournament(page) {
     switch (url.pathname) {
       case '/': return route.fulfill({ path: 'site/index.html' });
       case '/assets/style.css':
-      case '/assets/i18n.js': return route.fulfill({ path: 'site' + url.pathname });
+      case '/assets/i18n.js':
+      case '/assets/i18n-dict.js': return route.fulfill({ path: 'site' + url.pathname });
       case '/assets/config.js': return script('window.ALGS_CONFIG = {liveMode:"off"};');
       case '/data/algs-data.js': return script('window.ALGS = ' + JSON.stringify(data));
       case '/assets/app.js':
