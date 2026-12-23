@@ -806,7 +806,7 @@ function home(parts=[]) {
   const upList = `<div class="up-list">${upMix.map((o) => o.h()).join('') || '<p class="empty">예정된 경기가 없습니다.</p>'}</div>`;
   const modeBar = `<div class="mode-bar">${modeSwitch()}${opt.mode === 'custom' ? `<a class="more" href="#/teams/pick">${opt.fav.length ? '응원 팀 바꾸기' : '응원 팀 고르기'}</a>` : ''}</div>`;
   if (opt.mode === 'custom' && !opt.fav.length) return modeBar + `<section class="sec"><h1 class="title">내 응원 팀</h1>${favPicker()}</section>`;
-  return `${modeBar}${upcoming.some(onAir) ? '<a class="arena-enter" href="#/schedule/watch">LIVE 관전</a>' : ''}${liveStrip()}${nextCard(upcoming)}${seasonEnd()}${evHome}${showFlow ? `<section class="sec flow-sec" aria-labelledby="h-up">
+  return `${modeBar}${upcoming.some(onAir) ? '<a class="arena-enter" href="#/schedule/watch">LIVE 관전</a>' : ''}${liveStrip()}${nextCard(upcoming)}${homeVideo()}${seasonEnd()}${evHome}${showFlow ? `<section class="sec flow-sec" aria-labelledby="h-up">
       <div class="sec-head"><h2 class="h2" id="h-up">${esc(ko(A.intl.name, EVENT_KO))} 진출 구조</h2><a class="more" href="#/standings">전체 순위</a></div>
       <div class="flow-grid"><div>${spoil(bracketFlow(B), intlKey(), '진출 결과')}</div><div><h3 class="h3 up-h">다가오는 경기</h3>${upList}<a class="more" href="#/schedule">경기 전체</a></div></div>
     </section>` : ''}
@@ -1069,6 +1069,22 @@ function seasonEnd() {
     <div class="sec-head"><h2 class="h2" id="h-end">${esc(yearLabel())} 챔피언십 결과</h2><a class="more" href="#/standings">전체 결과</a></div>
     ${spoil(`<div class="tbl-wrap"><table class="tbl"><tbody>${rows.map((r) => `<tr class="${rowCls(r)}"><td class="rank">${r.pos ?? '–'}</td><td class="team">${krDot(null, r.short)}${teamLink(r.short, xteam(r.short)?.name || r.short)}</td><td class="r small">${r.won || r.pos === 1 ? '<span class="tag mpe">우승</span>' : esc(r.label)}</td></tr>`).join('')}</tbody></table></div>`, key, '챔피언십 결과')}
     <p class="lead">${esc(A.season.name)} 시즌이 끝났습니다.${nx ? ` <span>다음 시즌 ${esc(A.next.name)}: ${esc(nx.name)} ${esc(nx.start.slice(5).replace('-', '.'))} 시작.</span>` : FROZEN ? '' : ' <span>다음 시즌 일정이 공식 발표되면 여기에 표시됩니다.</span>'}</p>
+  </section>`;
+}
+// 홈: 대회 소개 영상 (config/season.json rulesVideos 의 home = 일정표 key). 그 대회 첫 경기가 시작되기 전까지 '다음 경기' 카드 바로 아래에 크게 둔다.
+//   시작하면(tlState 가 'next' 가 아니면) 홈에서 내려가고 규칙 탭 '영상으로 보기'에만 남는다. 재생은 누를 때만 iframe 을 만든다(bind 의 button.yt)
+function homeVideo() {
+  if (FROZEN) return '';
+  const tl = A.season.timeline || [];
+  const v = (A.season.rulesVideos || []).map((x) => ({ x, e: x.home && tl.find((e) => e.key === x.home) })).filter((o) => o.e && tlState(o.e) === 'next').sort((a, b) => a.e.start.localeCompare(b.e.start))[0];
+  if (!v) return '';
+  const { x, e } = v;
+  return `<section class="hv" aria-labelledby="h-hv">
+    <button class="yt" type="button" data-yt="${esc(x.id)}" aria-label="${esc(x.title)} 재생"><img src="https://i.ytimg.com/vi/${esc(x.id)}/hqdefault.jpg" alt="" width="480" height="360" fetchpriority="low"><span class="yt-play" aria-hidden="true"></span></button>
+    <div class="hv-txt"><p class="hv-k"><span>${esc(ko(e.name, EVENT_KO))} 전에 보기</span></p>
+      <h2 class="hv-t" id="h-hv">${esc(x.title)}</h2>
+      <p class="hv-s"><span>${esc(x.channel)}</span> · <span>한국어 해설</span></p>
+      <a class="more" href="https://youtu.be/${esc(x.id)}" target="_blank" rel="noopener">YouTube에서 보기</a></div>
   </section>`;
 }
 // 지난 시즌 기록으로 가는 링크 (현재 시즌 화면에서만)

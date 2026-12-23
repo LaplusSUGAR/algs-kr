@@ -132,7 +132,15 @@
     "note": "GitHub Actions 예약 실행은 지연될 수 있음"
   },
   "_timeline": "일정표는 공식 대회 목록에서 자동으로 만든다(이름·날짜·공식 링크). 여기 timeline의 같은 key 줄(s1pl, s1po, s2pl, s2po, lcq, champs)은 장소(where)·링크(url)·이름을 덮어쓰고, 공식 목록에 없는 일정(Online Open)은 이 줄 그대로 넣는다.",
+  "_rulesVideos": "규칙 탭 '영상으로 보기' 목록. home 에 일정표 key(예: champs)를 적으면 그 대회 첫 경기 시작 전까지 홈 '다음 경기' 카드 바로 아래에 크게 띄운다(시작하면 홈에서 내려가고 규칙 탭에만 남음). home 이 여러 개면 가장 가까운 대회 것 하나만.",
   "rulesVideos": [
+    {
+      "id": "9B5Tq3Q4O6Q",
+      "title": "ALGS YEAR6 챔피언십에 대해 알아보자",
+      "channel": "LaplusSUGAR",
+      "topic": "champs",
+      "home": "champs"
+    },
     {
       "id": "u_8oTFzPJ_I",
       "title": "ALGS YEAR6 스플릿2 플레이오프에 대해 알아보자",

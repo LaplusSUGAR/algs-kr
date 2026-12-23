@@ -711,6 +711,7 @@
     ['ALGS를 처음 보는 사람도 경기를 따라갈 수 있도록 핵심 규칙만 모았습니다. 자세한 기준은 맨 아래 공식 규정이 우선합니다.', 'ALGSを初めて見る人でも試合を追えるよう、要点だけをまとめました。詳細は一番下の公式規定が優先します。', 'The key rules so newcomers can follow ALGS. The official rules at the bottom take precedence.'],
     ['영상으로 보기', '動画で見る', 'Watch'], ['YouTube에서 보기', 'YouTubeで見る', 'Watch on YouTube'], ['{x} 재생', '{1} を再生', 'Play: {1}'],
     ['ALGS YEAR{n} 스플릿{n} 플레이오프에 대해 알아보자', 'ALGS YEAR{1} スプリット{2} プレイオフを知ろう', 'ALGS Year {1} Split {2} Playoffs explained'],
+    ['ALGS YEAR{n} 챔피언십에 대해 알아보자', 'ALGS YEAR{1} チャンピオンシップを知ろう', 'ALGS Year {1} Championship explained'], ['챔피언십 전에 보기', 'チャンピオンシップの前に見よう', 'Watch before the Championship'], ['{t} 전에 보기', '{1} の前に見よう', 'Watch before the {1}'], ['한국어 해설', '韓国語解説', 'Korean commentary'],
     ['{n}분 만에 ALGS 룰 알아보기: 레전드 밴 시스템', '{1}分でわかるALGSルール: レジェンドBAN', 'ALGS rules in {1} min: Legend bans'], ['{n}분 만에 ALGS 룰 알아보기: POI 드래프트', '{1}分でわかるALGSルール: POIドラフト', 'ALGS rules in {1} min: POI draft'],
     ['한 시즌의 흐름', '1シーズンの流れ', 'How a season works'],
     ['지역별 프로리그에서 성적을 내 플레이오프(국제전)에 나가고, 시즌 내내 모은 챔피언십 포인트로 챔피언십 직행 여부가 정해집니다.', '地域ごとのプロリーグで結果を出してプレイオフ（国際大会）に出場し、シーズンを通して集めたチャンピオンシップポイントでチャンピオンシップ直行が決まります。', 'Teams earn Playoffs (international) spots in regional Pro Leagues, and Championship Points collected all season decide direct Championship spots.'],
