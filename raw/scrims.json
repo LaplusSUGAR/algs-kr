@@ -1,6 +1,6 @@
 {
   "season": "year-6",
-  "checked": "2026-12-24T10:17:42.123Z",
+  "checked": "2026-12-24T16:22:11.733Z",
   "rows": [
     {
       "id": "d30c10f2",
@@ -47,6 +47,14 @@
       "region": "INTERNATIONAL",
       "matchup": "BvC (+AvD)",
       "day": "2026-12-31",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "ff320bc7",
+      "region": "INTERNATIONAL",
+      "matchup": "Winner Round (+Elim R1)",
+      "day": "2027-01-01",
       "start": null,
       "status": "time-conflict"
     },
