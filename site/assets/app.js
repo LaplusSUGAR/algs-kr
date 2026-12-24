@@ -3331,7 +3331,7 @@ const vidSeen0 = store.get('vidSeen', null); // 이번 방문 전에 방송 탭�
 // 해외 선수 방송(l.intl: 전 팀 선수의 Twitch)은 별표한 팀·관심 팀 선수만 카드로 보여 준다. 나머지는 방송 탭 아래 목록과 팀·선수 화면의 LIVE 표시로
 // 스트리머·전 프로가 Apex가 아닌 게임을 방송 중인가 (방송 탭에는 게임 이름과 함께 보이고, 홈에는 올리지 않는다)
 // 대전제: 선수·코치·스트리머의 방송은 Apex를 하고 있을 때만 '방송 중'으로 친다.
-//   Twitch·치지직은 방송에 붙은 게임(카테고리)으로 판단한다. YouTube는 게임 표시를 알 수 없어, 선수 채널은 그대로 두고 스트리머 채널만 서버가 제목·태그로 거른다.
+//   Twitch·치지직은 방송에 붙은 게임(카테고리)으로 판단한다. YouTube는 게임 표시를 알 수 없어, 서버(Worker)가 선수·스트리머 채널의 방송·영상을 제목·태그·설명으로 거른다(12-24).
 const APEX_RE = /apex|에이펙스|에펙|エーペックス/i;
 const apexLive = (l) => !(l.kind === 'player' || l.kind === 'creator') || l.platform === 'youtube' || APEX_RE.test(l.game || '');
 const setStreams = (j) => { ST = { ...j, live: (j.live || []).filter(apexLive) }; };
