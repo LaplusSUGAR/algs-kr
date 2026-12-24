@@ -10,7 +10,8 @@ const decode = (s) => String(s || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<
 //   예약 실행은 2분 간격(wrangler.toml)이므로, 지금이 몇 번째 차례인지로 '이번에 받을 몫'을 정한다.
 const TURNS = { feed: 3, shorts: 15, channels: 5 }; // 2분 × 3 = 6분(피드), × 15 = 30분(쇼츠), × 5 = 10분(채널 목록)
 
-// 여러 게임을 다루는 채널(apexOnly)은 Apex 방송·영상만 내보낸다: Twitch는 게임 이름, YouTube는 제목·태그로 판단
+// 여러 게임을 다루는 채널(apexOnly: 선수·코치·스트리머·파트너 등, Apex 전용인 공식 중계만 빼고 전부)은 Apex 방송·영상만 내보낸다:
+//   Twitch·치지직은 게임(카테고리), YouTube 방송은 제목·태그, YouTube 영상은 제목·설명(해시태그 #ApexLegends 등)으로 판단
 const APEX = /apex|algs|エーペックス|エペ|에이펙스|에펙/i;
 const isApex = (...texts) => texts.some((t) => APEX.test(String(t || '')));
 
@@ -123,7 +124,7 @@ export async function collect({ env, fetch: rawFetch, store, now }) {
       anyId = true;
       const items = S.feeds[id]?.items || [], shorts = new Set(S.shorts[id]?.ids || []);
       items.slice(0, 4).forEach((v) => cand.push({ c, v })); // 방송 중인 영상은 피드 맨 앞쪽에 온다
-      for (const v of items) if (Date.parse(v.published) >= since && (!c.apexOnly || isApex(v.title)))
+      for (const v of items) if (Date.parse(v.published) >= since && (!c.apexOnly || (v.apex ?? isApex(v.title))))
         ytVideos.push({ ...meta(c), platform: 'youtube', id: v.id, title: v.title, published: v.published, thumb: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, channel: v.channel, ...(shorts.has(v.id) || /#shorts?\b/i.test(v.title) ? { short: true } : {}) });
     }
     if (!anyId) throw new Error('no channel id');
@@ -136,7 +137,7 @@ export async function collect({ env, fetch: rawFetch, store, now }) {
           const st = it.snippet?.liveBroadcastContent, { c } = byId.get(it.id) || {};
           if (!c) continue;
           if (st === 'live') liveIds.add(it.id);
-          if (st === 'live' && (!c.apexOnly || isApex(it.snippet.title, (it.snippet.tags || []).join(' ')))) { out.live.push({ ...meta(c), platform: 'youtube', title: it.snippet.title || '', viewers: it.liveStreamingDetails?.concurrentViewers != null ? Number(it.liveStreamingDetails.concurrentViewers) : null, started: it.liveStreamingDetails?.actualStartTime || null, thumb: `https://i.ytimg.com/vi/${it.id}/hqdefault.jpg`, url: `https://www.youtube.com/watch?v=${it.id}`, embed: { type: 'youtube', id: it.id } }); }
+          if (st === 'live' && (!c.apexOnly || isApex(it.snippet.title, (it.snippet.tags || []).join(' '), it.snippet.description))) { out.live.push({ ...meta(c), platform: 'youtube', title: it.snippet.title || '', viewers: it.liveStreamingDetails?.concurrentViewers != null ? Number(it.liveStreamingDetails.concurrentViewers) : null, started: it.liveStreamingDetails?.actualStartTime || null, thumb: `https://i.ytimg.com/vi/${it.id}/hqdefault.jpg`, url: `https://www.youtube.com/watch?v=${it.id}`, embed: { type: 'youtube', id: it.id } }); }
           if (st === 'upcoming') upcoming.add(it.id); // 예약만 된 방송은 최근 영상에서 뺀다
         }
       }
@@ -208,11 +209,12 @@ async function translateTitle(env, title) {
   throw last;
 }
 
-// YouTube 채널 공개 피드 → [{ id, title, published, channel }]
+// YouTube 채널 공개 피드 → [{ id, title, published, channel, apex }]
+//   apex: 제목이나 설명(해시태그 포함)에 Apex·ALGS 등이 있는가. 설명은 길어서 저장하지 않고 이 표시만 남긴다
 async function youtubeFeed({ id, f }) {
   const r = await f(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`, { headers: { 'User-Agent': UA } });
   if (!r.ok) throw new Error(`feed ${r.status}`);
   const xml = await r.text();
   const channel = decode((xml.match(/<author>\s*<name>([^<]*)<\/name>/) || [])[1] || '');
-  return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => ({ id: (e.match(/<yt:videoId>([^<]+)</) || [])[1], title: decode((e.match(/<title>([^<]*)</) || [])[1]), published: (e.match(/<published>([^<]+)</) || [])[1], channel })).filter((x) => x.id && x.published);
+  return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => ({ id: (e.match(/<yt:videoId>([^<]+)</) || [])[1], title: decode((e.match(/<title>([^<]*)</) || [])[1]), published: (e.match(/<published>([^<]+)</) || [])[1], channel, apex: isApex(decode((e.match(/<title>([^<]*)</) || [])[1]), decode((e.match(/<media:description>([^<]*)</) || [])[1])) })).filter((x) => x.id && x.published);
 }

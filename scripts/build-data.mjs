@@ -585,7 +585,7 @@ const streamIntl = []; // [twitch 로그인, 선수, 팀 약칭]
   for (const b of streams.broadcasts) add(`o:${b.key}`, b.label, 'official', Object.fromEntries((b.links || []).map(([n, u]) => [String(n).toLowerCase(), u])), b.apexOnly ? { apexOnly: true } : {});
   const seen = new Set(streamChannels.flatMap((c) => [c.twitch?.toLowerCase()].filter(Boolean)));
   for (const p of streams.partners) { const id = chanId.twitch(p.url); if (p.provider === 'twitch' && id && !seen.has(id.toLowerCase())) { seen.add(id.toLowerCase()); add(`x:${nameKey(p.name)}`, p.name, 'partner', { twitch: p.url }, { apexOnly: true }); } }
-  for (const p of streams.players) add(`p:${nameKey(p.name)}`, p.name, 'player', p.links || {}, { team: p.team, role: p.role });
+  for (const p of streams.players) add(`p:${nameKey(p.name)}`, p.name, 'player', p.links || {}, { team: p.team, role: p.role, apexOnly: true }); // 선수·코치도 Apex 방송·영상만 (YouTube는 제목·태그·설명으로)
   for (const c of streams.creators) add(`c:${nameKey(c.name)}`, c.name, 'creator', c.links, { apexOnly: true }); // 스트리머·전 프로는 Apex 방송일 때만 (YouTube는 제목·태그로)
   // 그 밖의 선수(해외 팀 포함, 현재 로스터 기준): 방송 중 여부만 본다. 화면에는 응원 팀 선수 방송과 팀·선수 화면의 LIVE 표시로 쓰인다
   //   채널: config/players.json 수동 입력 > 공식 사이트에 선수가 등록한 채널. YouTube·치지직을 수동으로 넣은 선수는 위 목록처럼 전부 확인하고, 나머지는 Twitch만 묶어서 확인한다
