@@ -1,6 +1,6 @@
 {
   "season": "year-6",
-  "checked": "2026-12-27T10:52:28.886Z",
+  "checked": "2026-12-27T16:55:15.674Z",
   "rows": [
     {
       "id": "d30c10f2",
@@ -79,6 +79,14 @@
       "region": "INTERNATIONAL",
       "matchup": "Open (Map Vote)",
       "day": "2027-01-03",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "aabef339",
+      "region": "INTERNATIONAL",
+      "matchup": "Open (Map Vote)",
+      "day": "2027-01-04",
       "start": null,
       "status": "time-conflict"
     },
