@@ -1,15 +1,7 @@
 {
   "season": "year-6",
-  "checked": "2026-12-28T17:03:30.818Z",
+  "checked": "2026-12-28T23:05:39.821Z",
   "rows": [
-    {
-      "id": "06216dec",
-      "region": "INTERNATIONAL",
-      "matchup": "AvB (+CvD)",
-      "day": "2026-12-29",
-      "start": null,
-      "status": "time-conflict"
-    },
     {
       "id": "1603fad1",
       "region": "INTERNATIONAL",
@@ -86,6 +78,14 @@
       "id": "bb261e22",
       "region": "INTERNATIONAL",
       "matchup": "CvD (+AvB)",
+      "day": "2027-01-05",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "60d3813d",
+      "region": "INTERNATIONAL",
+      "matchup": "AvB (+CvD)",
       "day": "2027-01-05",
       "start": null,
       "status": "time-conflict"
