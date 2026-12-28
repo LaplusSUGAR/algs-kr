@@ -1,15 +1,7 @@
 {
   "season": "year-6",
-  "checked": "2026-12-28T10:57:59.576Z",
+  "checked": "2026-12-28T17:03:30.818Z",
   "rows": [
-    {
-      "id": "d30c10f2",
-      "region": "INTERNATIONAL",
-      "matchup": "CvD (+AvB)",
-      "day": "2026-12-29",
-      "start": null,
-      "status": "time-conflict"
-    },
     {
       "id": "06216dec",
       "region": "INTERNATIONAL",
@@ -87,6 +79,14 @@
       "region": "INTERNATIONAL",
       "matchup": "Open (Map Vote)",
       "day": "2027-01-04",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "bb261e22",
+      "region": "INTERNATIONAL",
+      "matchup": "CvD (+AvB)",
+      "day": "2027-01-05",
       "start": null,
       "status": "time-conflict"
     },
