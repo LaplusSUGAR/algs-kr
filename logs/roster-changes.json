@@ -1,5 +1,19 @@
 [
  {
+  "at": "2026-12-30T12:58:05.980Z",
+  "team": "RIG",
+  "page": "REIGNITE",
+  "out": [
+   "Taida"
+  ],
+  "in": [],
+  "date": "2026-12-30",
+  "auto": 1,
+  "kind": "departure",
+  "teamName": "REIGNITE",
+  "region": "apac-n"
+ },
+ {
   "at": "2026-12-27T04:25:12.439Z",
   "team": "FNC",
   "page": "Fnatic",
