@@ -1,15 +1,7 @@
 {
   "season": "year-6",
-  "checked": "2026-12-31T15:57:50.089Z",
+  "checked": "2026-12-31T21:58:56.644Z",
   "rows": [
-    {
-      "id": "943e5598",
-      "region": "INTERNATIONAL",
-      "matchup": "Elim Round 2",
-      "day": "2027-01-01",
-      "start": null,
-      "status": "time-conflict"
-    },
     {
       "id": "9f2242d6",
       "region": "INTERNATIONAL",
@@ -86,6 +78,14 @@
       "id": "e4615543",
       "region": "INTERNATIONAL",
       "matchup": "Winner Round (+Elim R1)",
+      "day": "2027-01-08",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "b84837e9",
+      "region": "INTERNATIONAL",
+      "matchup": "Elim Round 2",
       "day": "2027-01-08",
       "start": null,
       "status": "time-conflict"
