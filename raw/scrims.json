@@ -1,15 +1,7 @@
 {
   "season": "year-6",
-  "checked": "2026-12-31T09:53:48.323Z",
+  "checked": "2026-12-31T15:57:50.089Z",
   "rows": [
-    {
-      "id": "ff320bc7",
-      "region": "INTERNATIONAL",
-      "matchup": "Winner Round (+Elim R1)",
-      "day": "2027-01-01",
-      "start": null,
-      "status": "time-conflict"
-    },
     {
       "id": "943e5598",
       "region": "INTERNATIONAL",
@@ -87,6 +79,14 @@
       "region": "INTERNATIONAL",
       "matchup": "BvC (+AvD)",
       "day": "2027-01-07",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "e4615543",
+      "region": "INTERNATIONAL",
+      "matchup": "Winner Round (+Elim R1)",
+      "day": "2027-01-08",
       "start": null,
       "status": "time-conflict"
     },
