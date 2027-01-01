@@ -1,15 +1,7 @@
 {
   "season": "year-6",
-  "checked": "2027-01-01T10:04:28.754Z",
+  "checked": "2027-01-01T16:09:05.395Z",
   "rows": [
-    {
-      "id": "9f2242d6",
-      "region": "INTERNATIONAL",
-      "matchup": "Match Point",
-      "day": "2027-01-02",
-      "start": null,
-      "status": "time-conflict"
-    },
     {
       "id": "a7016976",
       "region": "INTERNATIONAL",
@@ -87,6 +79,14 @@
       "region": "INTERNATIONAL",
       "matchup": "Elim Round 2",
       "day": "2027-01-08",
+      "start": null,
+      "status": "time-conflict"
+    },
+    {
+      "id": "831b49fd",
+      "region": "INTERNATIONAL",
+      "matchup": "Match Point",
+      "day": "2027-01-09",
       "start": null,
       "status": "time-conflict"
     },
